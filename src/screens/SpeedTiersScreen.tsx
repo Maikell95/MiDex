@@ -10,6 +10,7 @@ import {
   View,
 } from 'react-native';
 import { getUsageRanking, type RankedMon } from '../api/competitive';
+import { loadSpeciesList } from '../api/dex';
 import FormatBars from '../components/FormatBars';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
@@ -44,11 +45,18 @@ export default function SpeedTiersScreen({ navigation }: Props) {
     let cancelled = false;
     setMons(null);
     setError(false);
-    getUsageRanking(format)
-      .then((list) => {
+    Promise.all([getUsageRanking(format), loadSpeciesList()])
+      .then(([list, species]) => {
         if (cancelled) return;
-        const withSpeed: SpeedMon[] = list
-          .filter((m) => m.entry)
+        // Añadimos TODAS las megaevoluciones (con su Velocidad base y sprite correcto),
+        // aunque no tengan datos de uso en este formato, para ver sus speed tiers.
+        const byName = new Map(list.filter((m) => m.entry).map((m) => [m.name, m] as const));
+        for (const [, e] of species) {
+          if (e.forme?.startsWith('Mega') && !byName.has(e.name)) {
+            byName.set(e.name, { name: e.name, usage: 0, entry: e });
+          }
+        }
+        const withSpeed: SpeedMon[] = [...byName.values()]
           .map((m) => ({ ...m, base: m.entry!.baseStats.spe }))
           .sort((a, b) => b.base - a.base);
         setMons(withSpeed);

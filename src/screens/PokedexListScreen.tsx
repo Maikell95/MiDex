@@ -1,16 +1,20 @@
+import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
-import { loadSpeciesList } from '../api/dex';
+import { loadMoveLearners, loadMoveList, loadSpeciesList, type MoveListItem } from '../api/dex';
+import BottomSheet from '../components/BottomSheet';
 import PokemonCard from '../components/PokemonCard';
 import ScreenBackground from '../components/ScreenBackground';
+import TypeBadge from '../components/TypeBadge';
 import type { RootStackParamList } from '../navigation';
 import { colors } from '../theme';
 import type { DexEntry } from '../types';
@@ -23,22 +27,41 @@ export default function PokedexListScreen({ navigation }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  // Filtro por movimiento: qué especies lo aprenden.
+  const [moveFilter, setMoveFilter] = useState<MoveListItem | null>(null);
+  const [learners, setLearners] = useState<Map<string, Set<string>> | null>(null);
+  const [moveList, setMoveList] = useState<MoveListItem[]>([]);
+  const [pickingMove, setPickingMove] = useState(false);
+  const [moveQuery, setMoveQuery] = useState('');
 
   useEffect(() => {
     loadSpeciesList()
       .then(setSpecies)
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
+    // Índice inverso mov→especies y lista de movs (en segundo plano; se cachean).
+    loadMoveLearners().then(setLearners).catch(() => {});
+    loadMoveList().then(setMoveList).catch(() => {});
   }, []);
 
   const filtered = useMemo(() => {
+    let list = species;
+    if (moveFilter && learners) {
+      const set = learners.get(moveFilter.id);
+      list = set ? list.filter(([id]) => set.has(id)) : [];
+    }
     const q = query.trim().toLowerCase();
-    if (!q) return species;
+    if (!q) return list;
     const isNum = /^\d+$/.test(q);
-    return species.filter(([, e]) =>
+    return list.filter(([, e]) =>
       isNum ? String(e.num).includes(q) : e.name.toLowerCase().includes(q),
     );
-  }, [species, query]);
+  }, [species, query, moveFilter, learners]);
+
+  const filteredMoves = useMemo(() => {
+    const q = moveQuery.trim().toLowerCase();
+    return q ? moveList.filter((m) => m.nameEs.toLowerCase().includes(q) || m.id.includes(q)) : moveList;
+  }, [moveList, moveQuery]);
 
   const handlePress = useCallback(
     (id: string, entry: DexEntry) => navigation.navigate('Detalle', { id, entry }),
@@ -76,17 +99,40 @@ export default function PokedexListScreen({ navigation }: Props) {
 
   return (
     <ScreenBackground>
-      <TextInput
-        style={styles.search}
-        placeholder="Buscar por nombre o número…"
-        placeholderTextColor={colors.textDim}
-        value={query}
-        onChangeText={setQuery}
-        autoCorrect={false}
-      />
-      <Text style={styles.tierNote}>
-        Los tiers reflejan los últimos cambios del competitivo (Smogon/plataformas oficiales).
-      </Text>
+      <View style={styles.searchRow}>
+        <TextInput
+          style={[styles.search, { flex: 1 }]}
+          placeholder="Buscar por nombre o número…"
+          placeholderTextColor={colors.textDim}
+          value={query}
+          onChangeText={setQuery}
+          autoCorrect={false}
+        />
+        <Pressable
+          style={[styles.filterBtn, moveFilter && styles.filterBtnOn]}
+          onPress={() => { setMoveQuery(''); setPickingMove(true); }}
+        >
+          <Ionicons name="options" size={20} color={moveFilter ? '#fff' : colors.accent} />
+        </Pressable>
+      </View>
+
+      {moveFilter ? (
+        <View style={styles.filterChipRow}>
+          <View style={styles.filterChip}>
+            <Text style={styles.filterChipText}>Aprenden: {moveFilter.nameEs}</Text>
+            <TypeBadge type={moveFilter.type} bare />
+            <Text style={styles.filterCount}>{filtered.length}</Text>
+            <Pressable hitSlop={8} onPress={() => setMoveFilter(null)}>
+              <Ionicons name="close-circle" size={18} color={colors.accent} />
+            </Pressable>
+          </View>
+        </View>
+      ) : (
+        <Text style={styles.tierNote}>
+          Los tiers reflejan los últimos cambios del competitivo (Smogon/plataformas oficiales).
+        </Text>
+      )}
+
       <FlatList
         data={filtered}
         keyExtractor={([id]) => id}
@@ -100,24 +146,53 @@ export default function PokedexListScreen({ navigation }: Props) {
         renderItem={renderItem}
         ListEmptyComponent={
           <Text style={[styles.dim, { textAlign: 'center', marginTop: 40 }]}>
-            Sin resultados para “{query}”.
+            {moveFilter ? `Ningún Pokémon aprende ${moveFilter.nameEs}${query ? ` que coincida con “${query}”` : ''}.` : `Sin resultados para “${query}”.`}
           </Text>
         }
       />
+
+      {/* Hoja: elegir movimiento para filtrar */}
+      <BottomSheet visible={pickingMove} onClose={() => setPickingMove(false)}>
+        {(scroll) => (
+          <>
+            <Text style={styles.sheetTitle}>Filtrar por movimiento</Text>
+            <TextInput
+              style={styles.moveSearch}
+              placeholder="Buscar movimiento…"
+              placeholderTextColor={colors.textDim}
+              value={moveQuery}
+              onChangeText={setMoveQuery}
+            />
+            <FlatList
+              data={filteredMoves}
+              keyExtractor={(m) => m.id}
+              initialNumToRender={20}
+              keyboardShouldPersistTaps="handled"
+              {...scroll}
+              renderItem={({ item }) => (
+                <Pressable style={styles.moveOpt} onPress={() => { setMoveFilter(item); setPickingMove(false); }}>
+                  <Text style={styles.moveOptName} numberOfLines={1}>{item.nameEs}</Text>
+                  <TypeBadge type={item.type} small />
+                  <Text style={styles.moveOptBp}>{item.category === 'Status' ? '—' : item.basePower || '—'}</Text>
+                </Pressable>
+              )}
+            />
+          </>
+        )}
+      </BottomSheet>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.bg },
-  center: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  container: { flex: 1, backgroundColor: 'transparent' },
+  center: { flex: 1, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center', padding: 24 },
   dim: { color: colors.textDim, marginTop: 12, textAlign: 'center' },
   error: { color: colors.accent, fontWeight: '700', fontSize: 16 },
+  searchRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, marginBottom: 6 },
   search: {
     backgroundColor: colors.card,
     color: colors.text,
-    margin: 12,
-    marginBottom: 6,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 12,
@@ -125,7 +200,19 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     fontSize: 15,
   },
+  filterBtn: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
+  filterBtnOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  filterChipRow: { paddingHorizontal: 12, paddingBottom: 8 },
+  filterChip: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, borderRadius: 12, paddingLeft: 12, paddingRight: 8, paddingVertical: 8 },
+  filterChipText: { color: colors.text, fontWeight: '800', fontSize: 13 },
+  filterCount: { color: colors.accent, fontWeight: '900', fontSize: 13, marginLeft: 'auto' },
   tierNote: { color: colors.textDim, fontSize: 11, paddingHorizontal: 16, paddingBottom: 8, fontStyle: 'italic' },
   list: { padding: 8 },
   column: { gap: 10, paddingHorizontal: 4 },
+
+  sheetTitle: { color: colors.text, fontSize: 16, fontWeight: '800', paddingHorizontal: 4, paddingBottom: 8 },
+  moveSearch: { backgroundColor: colors.card, color: colors.text, marginBottom: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
+  moveOpt: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9, paddingHorizontal: 6, borderBottomWidth: 1, borderColor: colors.border },
+  moveOptName: { flex: 1, color: colors.text, fontSize: 15, fontWeight: '700' },
+  moveOptBp: { color: colors.textDim, fontSize: 12, width: 34, textAlign: 'right' },
 });

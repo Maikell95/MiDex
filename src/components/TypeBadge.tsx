@@ -12,10 +12,11 @@ const TYPE_ES: Record<string, string> = {
 };
 
 // `tera` muestra un rombo dentro del badge (para indicar el teratipo).
-export default function TypeBadge({ type, small, tera }: { type: string; small?: boolean; tera?: boolean }) {
+// `bare` quita los márgenes (para insertarla en chips/filas donde debe quedar centrada).
+export default function TypeBadge({ type, small, tera, bare }: { type: string; small?: boolean; tera?: boolean; bare?: boolean }) {
   const label = TYPE_ES[type.toLowerCase()] ?? type;
   return (
-    <View style={[styles.badge, { backgroundColor: typeColor(type) }, small && styles.small, tera && styles.row]}>
+    <View style={[styles.badge, { backgroundColor: typeColor(type) }, small && styles.small, tera && styles.row, bare && styles.bare]}>
       {tera ? <Ionicons name="diamond" size={small ? 9 : 11} color="#fff" style={styles.diamond} /> : null}
       <Text style={[styles.text, small && styles.textSmall]}>{label}</Text>
     </View>
@@ -31,6 +32,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   small: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 9, marginRight: 4 },
+  bare: { marginRight: 0, marginTop: 0 },
   row: { flexDirection: 'row', alignItems: 'center' },
   diamond: { marginRight: 3 },
   text: { color: '#fff', fontWeight: '700', fontSize: 12 },

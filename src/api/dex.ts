@@ -307,6 +307,61 @@ export async function getMovePool(entry: DexEntry): Promise<Set<string>> {
   return new Set(Object.keys(await mergedLearnset(entry)));
 }
 
+// Índice inverso: id de movimiento -> conjunto de ids de especie que lo aprenden
+// (respetando la herencia por evolución). Se calcula una vez y se cachea.
+let learnersPromise: Promise<Map<string, Set<string>>> | null = null;
+export function loadMoveLearners(): Promise<Map<string, Set<string>>> {
+  if (!learnersPromise) {
+    learnersPromise = Promise.all([loadLearnsets(), loadPokedex()]).then(([learnsets, dex]) => {
+      const index = new Map<string, Set<string>>();
+      for (const [id, e] of Object.entries(dex)) {
+        if (!e.num || e.num <= 0) continue;
+        // Recorre la cadena de pre-evoluciones acumulando sus movimientos (como mergedLearnset).
+        const guard = new Set<string>();
+        let cur: DexEntry | undefined = e;
+        const moveSet = new Set<string>();
+        while (cur) {
+          const cid = evoId(cur.name);
+          if (guard.has(cid)) break;
+          guard.add(cid);
+          const baseId = cur.baseSpecies ? evoId(cur.baseSpecies) : cid;
+          const ls = learnsets[cid]?.learnset ?? learnsets[baseId]?.learnset;
+          if (ls) for (const mv of Object.keys(ls)) moveSet.add(mv);
+          cur = cur.prevo ? dex[evoId(cur.prevo)] : undefined;
+        }
+        for (const mv of moveSet) {
+          let s = index.get(mv);
+          if (!s) index.set(mv, (s = new Set()));
+          s.add(id);
+        }
+      }
+      return index;
+    });
+  }
+  return learnersPromise;
+}
+
+// Lista de todos los movimientos (id + nombre ES + tipo) para el selector/buscador.
+export interface MoveListItem { id: string; nameEs: string; type: string; category: string; basePower: number }
+let moveListPromise: Promise<MoveListItem[]> | null = null;
+export function loadMoveList(): Promise<MoveListItem[]> {
+  if (!moveListPromise) {
+    moveListPromise = Promise.all([
+      loadMoves(),
+      loadMoveNamesEs().catch(() => new Map<number, import('./i18n').MoveEs>()),
+    ]).then(([moves, es]) => {
+      const out: MoveListItem[] = [];
+      for (const [id, m] of Object.entries(moves)) {
+        if (!m.num || m.num <= 0) continue; // fuera CAP/ficticios
+        out.push({ id, nameEs: es.get(m.num)?.name ?? m.name, type: m.type, category: m.category, basePower: m.basePower });
+      }
+      out.sort((a, b) => a.nameEs.localeCompare(b.nameEs));
+      return out;
+    });
+  }
+  return moveListPromise;
+}
+
 // Devuelve los movimientos que aprende (con datos del movimiento), incluyendo los heredados.
 export async function getLearnedMoves(id: string, entry: DexEntry): Promise<LearnedMove[]> {
   const [ls, moves, moveNamesEs] = await Promise.all([

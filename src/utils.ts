@@ -4,6 +4,12 @@ import type { DexEntry, StatKey } from './types';
 // (megaevoluciones tienen su propio id); si no, el número de Pokédex.
 // Con `shiny` devuelve la versión variocolor.
 export function artworkUrl(entry: DexEntry, shiny = false): string {
+  // Formas sin arte propio en PokéAPI (tipos de Arceus, etc.): usamos el sprite de
+  // Showdown por slug, que sí existe por forma (dex y dex-shiny).
+  if (entry.baseSpecies && entry.artId == null) {
+    const dir = shiny ? 'dex-shiny' : 'dex';
+    return `https://play.pokemonshowdown.com/sprites/${dir}/${spriteSlug(entry.name)}.png`;
+  }
   const id = entry.artId ?? entry.num;
   const base = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork';
   return shiny ? `${base}/shiny/${id}.png` : `${base}/${id}.png`;
@@ -34,9 +40,19 @@ export function spriteCandidates(entry: DexEntry, boxIcon = false): string[] {
 
   const out: string[] = [];
   if (boxIcon && !isForm) out.push(icon(entry.num)); // icono de caja para especies base
+  // Formas sin arte propio en PokéAPI (p. ej. los tipos de Arceus): PokéAPI solo tiene el
+  // sprite de la especie base, así que usamos el de Showdown por slug (correcto por forma).
+  if (entry.baseSpecies && entry.artId == null) {
+    out.push(`https://play.pokemonshowdown.com/sprites/dex/${spriteSlug(entry.name)}.png`);
+  }
   out.push(front(id), art(id)); // sprite frontal y artwork por id (forma o base)
   if (id !== entry.num) out.push(front(entry.num), art(entry.num)); // último recurso: base
   return out;
+}
+
+// Slug estilo Showdown para sprites de forma: "Arceus-Ground" -> "arceus-ground".
+function spriteSlug(name: string): string {
+  return name.toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 // #001, #025, #150...

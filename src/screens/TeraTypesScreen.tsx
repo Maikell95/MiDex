@@ -44,7 +44,7 @@ export default function TeraTypesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.bg },
+  container: { flex: 1, backgroundColor: 'transparent' },
   intro: { color: colors.textDim, fontSize: 13, lineHeight: 20, padding: 16 },
   card: {
     backgroundColor: colors.card,

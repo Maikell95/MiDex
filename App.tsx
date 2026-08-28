@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import AppBackground from './src/components/AppBackground';
 import UpdateBanner from './src/components/UpdateBanner';
 import CompetitiveDetailScreen from './src/screens/CompetitiveDetailScreen';
 import CompetitiveListScreen from './src/screens/CompetitiveListScreen';
@@ -36,7 +37,7 @@ const navTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    background: colors.bg,
+    background: 'transparent', // el fondo lo pinta AppBackground (global), detrás de todo
     card: colors.card,
     text: colors.text,
     border: colors.border,
@@ -50,7 +51,7 @@ const stackScreenOptions = {
   headerTintColor: colors.text,
   animation: 'ios_from_right' as const,
   gestureEnabled: true,
-  contentStyle: { backgroundColor: colors.bg },
+  contentStyle: { backgroundColor: 'transparent' },
 };
 
 function PokedexStack() {
@@ -151,6 +152,7 @@ export default function App() {
   return (
     <SafeAreaProvider style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style="light" />
+      <AppBackground />
       <NavigationContainer theme={navTheme}>
         <RootTabs />
       </NavigationContainer>
