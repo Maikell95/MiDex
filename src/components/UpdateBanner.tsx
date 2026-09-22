@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from '../rn';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { checkForUpdate, downloadAndInstall, type UpdateInfo } from '../api/update';
 import { colors } from '../theme';

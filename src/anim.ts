@@ -1,4 +1,4 @@
-import { LayoutAnimation } from 'react-native';
+import { LayoutAnimation } from './rn';
 
 // Transición de layout suave (muelle) para abrir/cerrar acordeones sin saltos.
 export function smoothLayout() {

@@ -11,7 +11,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { getLearnedMoves, loadSpeciesList } from '../api/dex';
 import { loadCompetitiveItems } from '../api/items';
 import BottomSheet from '../components/BottomSheet';
@@ -24,7 +24,7 @@ import { NATURES } from '../natures';
 import { colors } from '../theme';
 import { ALL_TYPES, defensiveMultipliers } from '../typeChart';
 import type { DexEntry, LearnedMove, StatKey } from '../types';
-import { spriteCandidates, toId } from '../utils';
+import { formatName, spriteCandidates, toId } from '../utils';
 
 const GEN = Generations.get(9);
 // @smogon/calc espera tipos capitalizados (Fire, Water…); nuestros tipos son en minúscula.
@@ -410,7 +410,7 @@ export default function DamageCalcScreen() {
               renderItem={({ item: [id, e] }) => (
                 <Pressable style={styles.opt} onPress={() => pickPokemon(id, e)}>
                   <PokeImage sources={spriteCandidates(e)} style={styles.optSprite} />
-                  <Text style={styles.optName}>{e.name}</Text>
+                  <Text style={styles.optName}>{formatName(e.name)}</Text>
                   {e.types.map((t) => <TypeBadge key={t} type={t} small />)}
                 </Pressable>
               )}
@@ -562,7 +562,7 @@ function SideCard({
         {side.entry ? (
           <>
             <PokeImage sources={spriteCandidates(side.entry)} style={styles.pickSprite} />
-            <Text style={styles.pickName}>{side.name}</Text>
+            <Text style={styles.pickName}>{formatName(side.name)}</Text>
             {side.entry.types.map((t) => <TypeBadge key={t} type={t} small />)}
           </>
         ) : (

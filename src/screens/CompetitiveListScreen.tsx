@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '../rn';
 import { getUsageRanking, type RankedMon } from '../api/competitive';
 import FormatBars from '../components/FormatBars';
 import PokeImage from '../components/PokeImage';
@@ -9,7 +9,7 @@ import ScreenBackground from '../components/ScreenBackground';
 import type { CompetitiveStackParamList } from '../navigation';
 import { colors } from '../theme';
 import { useFormats } from '../useFormats';
-import { dexNumber, spriteCandidates } from '../utils';
+import { dexNumber, formatName, spriteCandidates } from '../utils';
 
 type Props = NativeStackScreenProps<CompetitiveStackParamList, 'Meta'>;
 
@@ -69,7 +69,7 @@ export default function CompetitiveListScreen({ navigation }: Props) {
           <View style={styles.sprite} />
         )}
         <View style={styles.info}>
-          <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
+          <Text style={styles.name} numberOfLines={1}>{formatName(item.name)}</Text>
           {item.entry ? <Text style={styles.num}>{dexNumber(item.entry.num)}</Text> : null}
         </View>
         <View style={styles.usageWrap}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from '../rn';
 import { tierColor } from '../theme';
 
 export default function TierBadge({ tier }: { tier?: string }) {

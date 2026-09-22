@@ -6,7 +6,7 @@ import {
   ScrollView,
   StyleSheet,
   View,
-} from 'react-native';
+} from '../rn';
 import { colors } from '../theme';
 import type { DexEntry } from '../types';
 import { artworkUrl } from '../utils';

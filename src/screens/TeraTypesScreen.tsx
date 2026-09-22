@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from '../rn';
 import TypeBadge from '../components/TypeBadge';
 import { TERA, TERA_INTRO, TERA_ORDER } from '../teraChart';
 import { colors, typeColor } from '../theme';

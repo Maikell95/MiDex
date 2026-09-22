@@ -7,7 +7,7 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
+} from '../rn';
 import { smoothLayout } from '../anim';
 import { defaultFormatForTier } from '../api/competitive';
 import { getEvolutionStages, getLearnedMoves, type EvoNode } from '../api/dex';
@@ -25,7 +25,7 @@ import TypeBadge from '../components/TypeBadge';
 import type { RootStackParamList } from '../navigation';
 import { colors, tierColor, typeColor } from '../theme';
 import type { LearnedMove } from '../types';
-import { abilityList, dexNumber, statTotal, stripHtml, toId } from '../utils';
+import { abilityList, dexNumber, formatName, statTotal, stripHtml, toId } from '../utils';
 import { STAT_ORDER } from '../utils';
 
 // Nota: en la New Architecture (Fabric) LayoutAnimation ya está activo por defecto,
@@ -156,7 +156,7 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
           <TierBadge tier={entry.tier} />
         </View>
         <ArtworkCarousel entry={entry} />
-        <Text style={styles.name}>{entry.name}</Text>
+        <Text style={styles.name}>{formatName(entry.name)}</Text>
         <View style={styles.types}>
           {entry.types.map((t) => (
             <TypeBadge key={t} type={t} />

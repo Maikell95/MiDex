@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from '../rn';
 
 // Antes dibujaba el degradado + Poké Ball por pantalla. Ahora el fondo es GLOBAL
 // (ver AppBackground, montado en la raíz), así que esto es un contenedor transparente

@@ -105,11 +105,12 @@ async function freshFormArt(): Promise<Record<string, number>> {
 let formArtPromise: Promise<Map<string, number>> | null = null;
 export function loadFormArtIds(): Promise<Map<string, number>> {
   if (!formArtPromise) {
-    formArtPromise = offlineJson<Record<string, number>>(
-      'formArt',
-      () => require('../../assets/data/formArt.json'),
-      freshFormArt,
-    ).then((obj) => new Map(Object.entries(obj).map(([k, v]) => [k, Number(v)])));
+    const bundled = require('../../assets/data/formArt.json') as Record<string, number>;
+    formArtPromise = offlineJson<Record<string, number>>('formArt', () => bundled, freshFormArt)
+      // Fusionamos el bundle como respaldo: la caché/fresh gana, pero el bundle rellena lo que
+      // falte (p. ej. los mapeos de arte de megas que una versión online no incluya). Así no se
+      // pierde la imagen de esas megas al refrescar la caché.
+      .then((obj) => new Map(Object.entries({ ...bundled, ...obj }).map(([k, v]) => [k, Number(v)])));
   }
   return formArtPromise;
 }

@@ -10,7 +10,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import {
   autoTeam,
   getFormatsForGen,
@@ -32,7 +32,7 @@ import { getTeam, HAZARD_REMOVAL, HAZARD_SETTERS, upsertTeam, type SavedTeam, ty
 import { colors } from '../theme';
 import type { StatKey } from '../types';
 import { ALL_TYPES, defensiveMultipliers } from '../typeChart';
-import { spriteCandidates, STAT_ORDER } from '../utils';
+import { formatName, spriteCandidates, STAT_ORDER } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'TeamEdit'>;
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -91,7 +91,15 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
     if (!team) return;
     setBuilding(true);
     try {
-      const names = await autoTeam(team.format, team.members.map((m) => m.entry.name));
+      const names = await autoTeam(
+        team.format,
+        team.members.map((m) => ({
+          name: m.entry.name,
+          ability: m.set?.ability,
+          moves: (m.set?.moves ?? []).filter(Boolean).map((mv) => mv!.id),
+          tera: m.set?.tera,
+        })),
+      );
       const resolve = await loadEntryResolver();
       const existing = new Map(team.members.map((m) => [m.id, m]));
       const members = names
@@ -214,6 +222,14 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
           ) : null}
         </View>
 
+        {/* Combate de práctica con este equipo (vs IA) */}
+        {team.members.some((m) => (m.set?.moves ?? []).some(Boolean)) ? (
+          <Pressable style={styles.battleBtn} onPress={() => navigation.navigate('Battle', { teamId })}>
+            <Ionicons name="flash" size={18} color="#fff" />
+            <Text style={styles.battleText}>Combatir (práctica vs IA)</Text>
+          </Pressable>
+        ) : null}
+
         {/* Miembros (lista con movs, mejores stats y naturaleza) */}
         <View style={styles.countRow}>
           <Text style={styles.count}>{team.members.length}/6</Text>
@@ -242,7 +258,7 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
               <PokeImage sources={spriteCandidates(m.entry)} style={styles.mSprite} />
               <View style={styles.mInfo}>
                 <View style={styles.mTop}>
-                  <Text style={styles.mName} numberOfLines={1}>{m.entry.name}</Text>
+                  <Text style={styles.mName} numberOfLines={1}>{formatName(m.entry.name)}</Text>
                   {(() => {
                     const it = resolveItem(itemIdx, m.set?.item);
                     return it ? <ItemIcon spritenum={it.spritenum} slug={it.slug} size={20} /> : null;
@@ -311,7 +327,7 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
               {suggList.map((s) => (
                 <Pressable key={s.name} style={styles.sug} onPress={() => addByName(s.name, s.entry!)}>
                   <PokeImage sources={spriteCandidates(s.entry!)} style={styles.sugSprite} />
-                  <Text style={styles.sugName} numberOfLines={1}>{s.name}</Text>
+                  <Text style={styles.sugName} numberOfLines={1}>{formatName(s.name)}</Text>
                   <Text style={styles.sugUse}>{(s.usage * 100).toFixed(0)}%</Text>
                 </Pressable>
               ))}
@@ -386,6 +402,8 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   autoText: { color: '#fff', fontWeight: '800', fontSize: 14 },
+  battleBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#7C3AED', borderRadius: 12, paddingVertical: 12, marginTop: 10 },
+  battleText: { color: '#fff', fontWeight: '900', fontSize: 15 },
   clearBtn: {
     justifyContent: 'center',
     paddingHorizontal: 16,

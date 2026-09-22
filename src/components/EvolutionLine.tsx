@@ -1,9 +1,9 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from '../rn';
 import type { EvoNode } from '../api/dex';
 import { colors, typeColor } from '../theme';
 import type { DexEntry } from '../types';
-import { spriteCandidates } from '../utils';
+import { formatName, spriteCandidates } from '../utils';
 import PokeImage from './PokeImage';
 
 // Usa la MISMA imagen que las tarjetas de la lista (sprite frontal -> artwork),
@@ -42,7 +42,7 @@ export default function EvolutionLine({
                 >
                   <MiniSprite entry={node.entry} />
                   <Text style={[styles.name, active && styles.nameActive]} numberOfLines={1}>
-                    {node.entry.name}
+                    {formatName(node.entry.name)}
                   </Text>
                   {node.method ? (
                     <Text style={styles.method} numberOfLines={2}>

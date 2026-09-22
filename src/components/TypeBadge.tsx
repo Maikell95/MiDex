@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from '../rn';
 import { typeColor } from '../theme';
 
 const TYPE_ES: Record<string, string> = {

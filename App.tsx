@@ -2,9 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { DarkTheme, NavigationContainer, getFocusedRouteNameFromRoute } from '@react-navigation/native';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
+import { View } from './src/rn';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FONTS } from './src/themedText';
+import { formatName } from './src/utils';
 import AppBackground from './src/components/AppBackground';
 import UpdateBanner from './src/components/UpdateBanner';
 import CompetitiveDetailScreen from './src/screens/CompetitiveDetailScreen';
@@ -18,6 +22,7 @@ import PokemonDetailScreen from './src/screens/PokemonDetailScreen';
 import SpeedTiersScreen from './src/screens/SpeedTiersScreen';
 import TeamBuilderScreen from './src/screens/TeamBuilderScreen';
 import TeamListScreen from './src/screens/TeamListScreen';
+import BattleScreen from './src/screens/BattleScreen';
 import TeamMemberEditScreen from './src/screens/TeamMemberEditScreen';
 import TeamPickerScreen from './src/screens/TeamPickerScreen';
 import TeraTypesScreen from './src/screens/TeraTypesScreen';
@@ -47,7 +52,7 @@ const navTheme = {
 
 const stackScreenOptions = {
   headerStyle: { backgroundColor: colors.card },
-  headerTitleStyle: { fontWeight: '800' as const },
+  headerTitleStyle: { fontWeight: '800' as const, fontFamily: FONTS.extrabold },
   headerTintColor: colors.text,
   animation: 'ios_from_right' as const,
   gestureEnabled: true,
@@ -61,7 +66,7 @@ function PokedexStack() {
       <PokeStack.Screen
         name="Detalle"
         component={PokemonDetailScreen}
-        options={({ route }) => ({ title: route.params.entry.name })}
+        options={({ route }) => ({ title: formatName(route.params.entry.name) })}
       />
     </PokeStack.Navigator>
   );
@@ -74,6 +79,7 @@ function TeamStackScreen() {
       <TeamStack.Screen name="TeamEdit" component={TeamBuilderScreen} options={{ title: 'Editar equipo' }} />
       <TeamStack.Screen name="TeamPicker" component={TeamPickerScreen} options={{ title: 'Añadir Pokémon' }} />
       <TeamStack.Screen name="TeamMemberEdit" component={TeamMemberEditScreen} options={{ title: 'Set del Pokémon' }} />
+      <TeamStack.Screen name="Battle" component={BattleScreen} options={{ title: 'Combate' }} />
     </TeamStack.Navigator>
   );
 }
@@ -85,7 +91,7 @@ function CompetitiveStack() {
       <CompStack.Screen
         name="CompetitiveDetail"
         component={CompetitiveDetailScreen}
-        options={({ route }) => ({ title: route.params.name })}
+        options={({ route }) => ({ title: formatName(route.params.name) })}
       />
       <CompStack.Screen
         name="TeraTypes"
@@ -131,7 +137,7 @@ function RootTabs() {
           paddingBottom: insets.bottom,
         },
         tabBarIndicatorStyle: { top: 0, height: 3, backgroundColor: colors.accent },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', textTransform: 'none', margin: 0 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', textTransform: 'none', margin: 0, fontFamily: FONTS.bold },
         tabBarIconStyle: { height: 26, marginBottom: 0 },
         tabBarIcon: ({ color }) => {
           if (route.name === 'PokedexTab') return <PokedexTabIcon size={22} color={color} />;
@@ -149,6 +155,17 @@ function RootTabs() {
 }
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Inter_400Regular: require('./assets/fonts/Inter_400Regular.ttf'),
+    Inter_500Medium: require('./assets/fonts/Inter_500Medium.ttf'),
+    Poppins_600SemiBold: require('./assets/fonts/Poppins_600SemiBold.ttf'),
+    Poppins_700Bold: require('./assets/fonts/Poppins_700Bold.ttf'),
+    Poppins_800ExtraBold: require('./assets/fonts/Poppins_800ExtraBold.ttf'),
+  });
+
+  // Evita el "flash" de la fuente del sistema: esperamos a que carguen las tipografías.
+  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
+
   return (
     <SafeAreaProvider style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style="light" />

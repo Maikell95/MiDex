@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet } from 'react-native';
+import { Animated, StyleSheet } from '../rn';
 import { colors } from '../theme';
 
 // Flecha que rota suavemente al abrir/cerrar (en vez de saltar de ▼ a ▲).

@@ -6,7 +6,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { loadGmaxList, type GmaxInfo } from '../api/gmax';
 import { translateEs } from '../api/translate';
 import PokeImage from '../components/PokeImage';

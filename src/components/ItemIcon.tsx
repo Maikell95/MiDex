@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from '../rn';
 import {
   ITEM_COLS,
   ITEM_ICON,

@@ -183,12 +183,76 @@ export async function getUsageRanking(format: string): Promise<RankedMon[]> {
   return list.sort((a, b) => b.usage - a.usage);
 }
 
+// --- Arquetipos (sol / lluvia / arena / trick room) ---
+// Semilla para detectar el arquetipo desde los miembros ya elegidos (con su set).
+export interface ArchSeed { name: string; ability?: string; moves?: string[]; tera?: string }
+
+interface ArchDef {
+  key: 'sun' | 'rain' | 'sand' | 'trickroom';
+  label: string;
+  setters: Set<string>; // habilidades que ACTIVAN la condición (ids)
+  abusers: Set<string>; // habilidades que se benefician (ids)
+  keyMoves: Set<string>; // movimientos clave (ids)
+  defaultSetters: string[]; // especies invocadoras de respaldo
+}
+const S = (arr: string[]) => new Set(arr);
+const ARCHETYPES: ArchDef[] = [
+  {
+    key: 'sun', label: 'Sol',
+    setters: S(['drought', 'orichalcumpulse', 'desolateland']),
+    abusers: S(['chlorophyll', 'solarpower', 'flowergift', 'leafguard', 'protosynthesis']),
+    keyMoves: S(['solarbeam', 'solarblade', 'growth', 'morningsun', 'synthesis', 'weatherball']),
+    defaultSetters: ['Torkoal', 'Ninetales', 'Groudon'],
+  },
+  {
+    key: 'rain', label: 'Lluvia',
+    setters: S(['drizzle', 'primordialsea']),
+    abusers: S(['swiftswim', 'raindish', 'dryskin', 'hydration']),
+    keyMoves: S(['thunder', 'hurricane', 'weatherball']),
+    defaultSetters: ['Pelipper', 'Politoed', 'Kyogre'],
+  },
+  {
+    key: 'sand', label: 'Arena',
+    setters: S(['sandstream', 'sandspit']),
+    abusers: S(['sandrush', 'sandforce', 'sandveil']),
+    keyMoves: S([]),
+    defaultSetters: ['Tyranitar', 'Hippowdon', 'Gigalith'],
+  },
+  {
+    key: 'trickroom', label: 'Trick Room',
+    setters: S([]),
+    abusers: S([]),
+    keyMoves: S(['trickroom']),
+    defaultSetters: ['Cresselia', 'Hatterene', 'Porygon2', 'Indeedee', 'Dusclops'],
+  },
+];
+const abilityIdsOf = (e?: DexEntry): string[] => Object.values(e?.abilities ?? {}).filter(Boolean).map(toId);
+
+function detectArchetype(seeds: ArchSeed[]): ArchDef | null {
+  const score = new Map<string, number>();
+  for (const s of seeds) {
+    const ab = toId(s.ability ?? '');
+    const moves = (s.moves ?? []).map(toId);
+    for (const a of ARCHETYPES) {
+      let sc = 0;
+      if (ab && a.setters.has(ab)) sc += 3;
+      if (ab && a.abusers.has(ab)) sc += 2;
+      for (const mv of moves) if (a.keyMoves.has(mv)) sc += a.key === 'trickroom' ? 3 : 1;
+      if (sc) score.set(a.key, (score.get(a.key) ?? 0) + sc);
+    }
+  }
+  let bestKey: string | null = null;
+  let bestScore = 0;
+  for (const [k, v] of score) if (v > bestScore) { bestScore = v; bestKey = k; }
+  return bestKey ? ARCHETYPES.find((a) => a.key === bestKey) ?? null : null;
+}
+
 // Arma un equipo competitivo analizando los ~50 Pokémon más usados del tier. En cada paso
-// elige el que mejor CUBRE las amenazas del meta (usando los datos de counters), sumando
-// sinergia (teammates), penalizando debilidades de tipo apiladas y favoreciendo el uso.
-// Además, al añadir un Pokémon, sus propios counters pasan a ser amenazas a cubrir
-// ("counters sobre counters"), para maximizar la cobertura real.
-export async function autoTeam(format: string, currentNames: string[]): Promise<string[]> {
+// elige el que mejor CUBRE las amenazas del meta (counters), suma sinergia (teammates),
+// penaliza debilidades de tipo apiladas y favorece el uso. Además detecta el ARQUETIPO de
+// los Pokémon ya elegidos (sol/lluvia/arena/trick room por habilidad/movs): garantiza un
+// invocador y prioriza a los abusadores más usados de ese arquetipo.
+export async function autoTeam(format: string, current: ArchSeed[]): Promise<string[]> {
   const [stats, resolve] = await Promise.all([loadStats(format), loadEntryResolver()]);
   const pokes = stats.pokemon;
 
@@ -201,7 +265,29 @@ export async function autoTeam(format: string, currentNames: string[]): Promise<
   const sorted = Object.entries(pokes).sort((a, b) => (b[1].usage?.weighted ?? 0) - (a[1].usage?.weighted ?? 0));
   const pool = sorted.filter(([n]) => resolve(n)).slice(0, 50).map(([n]) => n);
 
-  const team = currentNames.filter((n) => resolve(n));
+  const team = current.map((s) => s.name).filter((n) => resolve(n));
+
+  // Arquetipo detectado en los miembros ya elegidos (por habilidad/tera/movs).
+  const arch = detectArchetype(current);
+  if (arch) {
+    const hasSetter =
+      arch.key === 'trickroom'
+        ? current.some((s) => (s.moves ?? []).map(toId).includes('trickroom'))
+        : current.some((s) => arch.setters.has(toId(s.ability ?? '')));
+    if (!hasSetter && team.length < 6) {
+      // Busca el invocador MÁS USADO del meta con la habilidad correspondiente; si no, uno por defecto.
+      let setter: string | undefined;
+      if (arch.setters.size) {
+        for (const [n] of sorted) {
+          if (team.includes(n)) continue;
+          const e = resolve(n);
+          if (e && abilityIdsOf(e).some((ab) => arch.setters.has(ab))) { setter = n; break; }
+        }
+      }
+      if (!setter) setter = arch.defaultSetters.find((d) => !team.includes(d) && resolve(d));
+      if (setter) team.push(setter);
+    }
+  }
 
   // Amenazas a cubrir: top 20 por uso (peso = uso). Se ampliará con los counters de cada pick.
   const threats = new Map<string, number>();
@@ -237,6 +323,8 @@ export async function autoTeam(format: string, currentNames: string[]): Promise<
       for (const m of team) score += (teammatesOf(m)[C] ?? 0) * 20; // sinergia
       const mult = defensiveMultipliers(typesOf(C));
       for (const t of ALL_TYPES) if (mult[t] >= 2) score -= (wc[t] ?? 0) * 8; // penaliza apilar debilidad
+      // Sesgo de arquetipo: prioriza abusadores (Clorofila, Nado Rápido, etc.) más usados.
+      if (arch && abilityIdsOf(resolve(C)).some((ab) => arch.abusers.has(ab))) score += 150 + usageOf(C) * 40;
       if (score > bestScore) {
         bestScore = score;
         best = C;

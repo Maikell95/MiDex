@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from '../rn';
 import {
   formatLabel,
   getCompetitive,
@@ -15,7 +15,7 @@ import { loadCompetitiveLocale, type CompLocale } from '../localize';
 import type { CompetitiveStackParamList } from '../navigation';
 import { colors, typeColor } from '../theme';
 import type { DexEntry } from '../types';
-import { dexNumber, spriteCandidates, stripHtml } from '../utils';
+import { dexNumber, formatName, spriteCandidates, stripHtml } from '../utils';
 
 type Props = NativeStackScreenProps<CompetitiveStackParamList, 'CompetitiveDetail'>;
 
@@ -146,7 +146,7 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
           </Pressable>
         ) : null}
         <View style={{ flex: 1 }}>
-          <Text style={styles.name}>{name}</Text>
+          <Text style={styles.name}>{formatName(name)}</Text>
           <View style={styles.fmtBadge}>
             <Text style={styles.fmtBadgeText}>{formatLabel(format)}</Text>
           </View>
@@ -293,7 +293,7 @@ function SpriteRow({
           ) : (
             <View style={styles.mateSprite} />
           )}
-          <Text style={styles.mateName} numberOfLines={1}>{it.name}</Text>
+          <Text style={styles.mateName} numberOfLines={1}>{formatName(it.name)}</Text>
           {showPct ? <Text style={styles.matePct}>{Math.round(it.pct * 100)}%</Text> : null}
         </Pressable>
       ))}

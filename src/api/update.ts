@@ -9,7 +9,7 @@
 import * as Application from 'expo-application';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as IntentLauncher from 'expo-intent-launcher';
-import { Platform } from 'react-native';
+import { Platform } from '../rn';
 
 const REPO = 'Maikell95/MiDex-Repo-Of';
 

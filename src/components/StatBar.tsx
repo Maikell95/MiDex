@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from '../rn';
 import { colors, statColor, statLabels } from '../theme';
 
 const MAX_STAT = 255; // máximo teórico de un stat base

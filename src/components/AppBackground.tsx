@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from '../rn';
 import { colors } from '../theme';
 import PokeballIcon from './PokeballIcon';
 

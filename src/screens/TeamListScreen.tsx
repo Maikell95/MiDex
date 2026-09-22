@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useState } from 'react';
-import { FlatList, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Modal, Pressable, StyleSheet, Text, View } from '../rn';
 import { formatLabel } from '../api/competitive';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
@@ -12,6 +12,8 @@ import { colors } from '../theme';
 import { spriteCandidates } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'Team'>;
+
+const hasMoves = (t: SavedTeam) => t.members.some((m) => (m.set?.moves ?? []).some(Boolean));
 
 export default function TeamListScreen({ navigation }: Props) {
   const [teams, setTeams] = useState<SavedTeam[]>([]);
@@ -69,6 +71,15 @@ export default function TeamListScreen({ navigation }: Props) {
                 <Text style={styles.dim}>Equipo vacío</Text>
               )}
             </View>
+            {hasMoves(item) ? (
+              <Pressable
+                style={({ pressed }) => [styles.battleBtn, pressed && { opacity: 0.8 }]}
+                onPress={() => navigation.navigate('Battle', { teamId: item.id })}
+              >
+                <Ionicons name="flash" size={17} color="#fff" />
+                <Text style={styles.battleTxt}>Combatir vs IA</Text>
+              </Pressable>
+            ) : null}
           </Pressable>
         )}
       />
@@ -129,6 +140,8 @@ const styles = StyleSheet.create({
   sprites: { flexDirection: 'row', flexWrap: 'wrap' },
   sprite: { width: 44, height: 44 },
   dim: { color: colors.textDim, fontSize: 13, fontStyle: 'italic' },
+  battleBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, alignSelf: 'stretch', marginTop: 12, backgroundColor: colors.accent, borderRadius: 12, paddingVertical: 11 },
+  battleTxt: { color: '#fff', fontWeight: '800', fontSize: 15 },
 
   backdrop: { flex: 1, backgroundColor: '#000b', alignItems: 'center', justifyContent: 'center', padding: 28 },
   dialog: {

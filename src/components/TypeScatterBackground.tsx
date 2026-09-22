@@ -1,6 +1,6 @@
 import { FontAwesome5, Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from '../rn';
 import { colors, typeColor } from '../theme';
 import { TYPE_ICON } from '../typeIcons';
 

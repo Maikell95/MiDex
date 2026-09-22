@@ -8,7 +8,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { getUsageRanking, type RankedMon } from '../api/competitive';
 import { loadSpeciesList } from '../api/dex';
 import FormatBars from '../components/FormatBars';
@@ -17,7 +17,7 @@ import ScreenBackground from '../components/ScreenBackground';
 import type { CompetitiveStackParamList } from '../navigation';
 import { colors } from '../theme';
 import { useFormats } from '../useFormats';
-import { spriteCandidates } from '../utils';
+import { formatName, spriteCandidates } from '../utils';
 
 type Props = NativeStackScreenProps<CompetitiveStackParamList, 'SpeedTiers'>;
 
@@ -137,7 +137,7 @@ export default function SpeedTiersScreen({ navigation }: Props) {
               ) : (
                 <View style={styles.sprite} />
               )}
-              <Text style={styles.name} numberOfLines={1}>{item.name}</Text>
+              <Text style={styles.name} numberOfLines={1}>{formatName(item.name)}</Text>
               <View style={styles.stats}>
                 <Text style={styles.base}>{item.base}</Text>
                 <Text style={styles.sub}>

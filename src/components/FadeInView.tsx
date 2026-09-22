@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleProp, ViewStyle } from 'react-native';
+import { Animated, StyleProp, ViewStyle } from '../rn';
 
 // Envuelve contenido que aparece (p. ej. al expandir un acordeón) con un fundido
 // suave + ligero desplazamiento vertical, en vez de un pop brusco.

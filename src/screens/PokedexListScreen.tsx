@@ -9,7 +9,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { loadMoveLearners, loadMoveList, loadSpeciesList, type MoveListItem } from '../api/dex';
 import BottomSheet from '../components/BottomSheet';
 import PokemonCard from '../components/PokemonCard';

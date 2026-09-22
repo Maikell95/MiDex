@@ -45,7 +45,9 @@ export function spriteCandidates(entry: DexEntry, boxIcon = false): string[] {
   if (entry.baseSpecies && entry.artId == null) {
     out.push(`https://play.pokemonshowdown.com/sprites/dex/${spriteSlug(entry.name)}.png`);
   }
-  out.push(front(id), art(id)); // sprite frontal y artwork por id (forma o base)
+  // Preferimos SIEMPRE el sprite pixel pequeño (`front`); el artwork HD queda como respaldo.
+  // Así la Pokédex y las miniaturas se ven en pixel-art (el HD se reserva para la foto grande).
+  out.push(front(id), art(id));
   if (id !== entry.num) out.push(front(entry.num), art(entry.num)); // último recurso: base
   return out;
 }
@@ -55,9 +57,40 @@ function spriteSlug(name: string): string {
   return name.toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+// Candidatas para la Pokédex: SIEMPRE en pixel-art. Primero el GIF animado (gen5ani de
+// Showdown); si no existe, el estático `gen5` (mismo estilo pixel, cubre gen 6+ y formas); y
+// luego los sprites pequeños de PokéAPI (también pixel) vía spriteCandidates. El artwork HD
+// queda solo como último recurso (para que nunca falte imagen), no como opción principal: el
+// HD se reserva para la foto grande deslizable del detalle.
+// Slug estilo Showdown: especie base -> sin guiones; forma -> base + '-' + resto (sin guiones).
+export function animatedSpriteCandidates(entry: DexEntry): string[] {
+  let slug: string;
+  if (entry.baseSpecies) {
+    const suffix = entry.name.slice(entry.baseSpecies.length);
+    slug = suffix ? `${toId(entry.baseSpecies)}-${toId(suffix)}` : toId(entry.name);
+  } else {
+    slug = toId(entry.name);
+  }
+  const SD = 'https://play.pokemonshowdown.com/sprites';
+  return [
+    `${SD}/gen5ani/${slug}.gif`,
+    `${SD}/gen5/${slug}.png`,
+    ...spriteCandidates(entry),
+  ];
+}
+
 // #001, #025, #150...
 export function dexNumber(num: number): string {
   return `#${String(num).padStart(3, '0')}`;
+}
+
+// Nombre para MOSTRAR: cambia los guiones de forma por espacios ("Charizard-Mega-X" ->
+// "Charizard Mega X"). No se usa para lógica interna (combate/calc esperan el guion).
+// Se conservan las especies cuyo nombre real lleva guion.
+const KEEP_HYPHEN = new Set(['Ho-Oh', 'Porygon-Z', 'Jangmo-o', 'Hakamo-o', 'Kommo-o']);
+export function formatName(name: string): string {
+  if (!name || KEEP_HYPHEN.has(name)) return name;
+  return name.replace(/-/g, ' ');
 }
 
 export const STAT_ORDER: StatKey[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];

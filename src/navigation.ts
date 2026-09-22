@@ -12,6 +12,7 @@ export type TeamStackParamList = {
   TeamEdit: { teamId: string };
   TeamPicker: { teamId: string };
   TeamMemberEdit: { teamId: string; memberId: string };
+  Battle: { teamId: string };
 };
 
 // Stack de la pestaña Competitivo.

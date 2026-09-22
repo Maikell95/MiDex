@@ -8,7 +8,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { loadSpeciesList } from '../api/dex';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
@@ -17,7 +17,7 @@ import type { TeamStackParamList } from '../navigation';
 import { getTeam, upsertTeam } from '../team';
 import { colors } from '../theme';
 import type { DexEntry } from '../types';
-import { dexNumber, spriteCandidates } from '../utils';
+import { dexNumber, formatName, spriteCandidates } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'TeamPicker'>;
 type Species = [string, DexEntry];
@@ -82,7 +82,7 @@ export default function TeamPickerScreen({ navigation, route }: Props) {
           >
             <PokeImage sources={spriteCandidates(e)} style={styles.sprite} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.name}>{e.name}</Text>
+              <Text style={styles.name}>{formatName(e.name)}</Text>
               <Text style={styles.num}>{dexNumber(e.num)}</Text>
             </View>
             <View style={styles.types}>

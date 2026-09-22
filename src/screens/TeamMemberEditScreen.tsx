@@ -9,7 +9,7 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
+} from '../rn';
 import { getCompetitive, type CompSet } from '../api/competitive';
 import { getLearnedMoves } from '../api/dex';
 import { loadItemIndex, resolveItem, type ItemIndex } from '../api/itemIndex';
@@ -26,7 +26,7 @@ import { defaultSet, getTeam, HAZARD_REMOVAL_IDS, HAZARD_SETTER_IDS, upsertTeam,
 import { colors, typeColor } from '../theme';
 import type { LearnedMove, StatKey } from '../types';
 import { ALL_TYPES } from '../typeChart';
-import { abilityList, spriteCandidates, STAT_ORDER, toId } from '../utils';
+import { abilityList, formatName, spriteCandidates, STAT_ORDER, toId } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'TeamMemberEdit'>;
 
@@ -144,7 +144,7 @@ export default function TeamMemberEditScreen({ route }: Props) {
       ability: arr(recommended.ability)[0],
       item: arr(recommended.item)[0],
       nature: arr(recommended.nature)[0] ?? set.nature,
-      tera: arr(recommended.teratypes)[0],
+      tera: arr(recommended.teratypes)[0]?.toLowerCase(), // la UI usa tipos en minúscula
       evs: (recommended.evs ?? {}) as Partial<Record<StatKey, number>>,
     });
   };
@@ -178,7 +178,7 @@ export default function TeamMemberEditScreen({ route }: Props) {
         <View style={styles.head}>
           <PokeImage sources={spriteCandidates(entry)} style={styles.sprite} />
           <View style={{ flex: 1 }}>
-            <Text style={styles.name}>{entry.name}</Text>
+            <Text style={styles.name}>{formatName(entry.name)}</Text>
             <View style={styles.types}>
               {entry.types.map((t) => <TypeBadge key={t} type={t} small />)}
               {set.tera ? <TypeBadge type={set.tera} small tera /> : null}

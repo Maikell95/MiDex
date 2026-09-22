@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from '../rn';
 import { GENS, type FormatInfo } from '../api/competitive';
 import { colors } from '../theme';
 

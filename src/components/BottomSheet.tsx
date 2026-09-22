@@ -9,7 +9,7 @@ import {
   Pressable,
   StyleSheet,
   View,
-} from 'react-native';
+} from '../rn';
 import { colors } from '../theme';
 
 const SCREEN_H = Dimensions.get('window').height;

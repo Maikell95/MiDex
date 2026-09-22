@@ -1,1 +1,1556 @@
-{"stench":{"name":"Hedor","flavorEs":"Puede amedrentar al rival al atacarlo debido al mal olor que emana.","effectEn":"Has a 10% chance of making target Pokémon flinch with each hit."},"drizzle":{"name":"Llovizna","flavorEs":"Hace que llueva al entrar en combate.","effectEn":"Summons rain that lasts indefinitely upon entering battle."},"speedboost":{"name":"Impulso","flavorEs":"Aumenta su Velocidad en cada turno.","effectEn":"Raises Speed one stage after each turn."},"battlearmor":{"name":"Armadura Batalla","flavorEs":"La robusta coraza que lo protege bloquea los golpes críticos.","effectEn":"Protects against critical hits."},"sturdy":{"name":"Robustez","flavorEs":"Evita que el rival pueda debilitarlo de un solo golpe cuando tiene los PS al máximo. También evita los movimientos fulminantes.","effectEn":"Prevents being KOed from full HP, leaving 1 HP instead.  Protects against the one-hit KO moves regardless of HP."},"damp":{"name":"Humedad","flavorEs":"Aumenta la humedad del entorno y evita que se puedan utilizar movimientos explosivos, tales como Autodestrucción.","effectEn":"Prevents Self-Destruct, Explosion, and Aftermath from working while the Pokémon is in battle."},"limber":{"name":"Flexibilidad","flavorEs":"Evita ser paralizado gracias a la flexibilidad de su cuerpo.","effectEn":"Prevents paralysis."},"sandveil":{"name":"Velo Arena","flavorEs":"Aumenta su Evasión durante las tormentas de arena.","effectEn":"Increases evasion to 1.25× during a sandstorm.  Protects against sandstorm damage."},"static":{"name":"Electricidad Estática","flavorEs":"La electricidad estática que lo envuelve puede paralizar al mínimo contacto.","effectEn":"Has a 30% chance of paralyzing attacking Pokémon on contact."},"voltabsorb":{"name":"Absorbe Electricidad","flavorEs":"Si le alcanza un movimiento de tipo Eléctrico, recupera PS en vez de sufrir daño.","effectEn":"Absorbs Electric moves, healing for 1/4 max HP."},"waterabsorb":{"name":"Absorbe Agua","flavorEs":"Si le alcanza un movimiento de tipo Agua, recupera PS en vez de sufrir daño.","effectEn":"Absorbs Water moves, healing for 1/4 max HP."},"oblivious":{"name":"Despiste","flavorEs":"Su indiferencia evita que sea provocado o caiga presa del enamoramiento.","effectEn":"Prevents infatuation and protects against Captivate."},"cloudnine":{"name":"Aclimatación","flavorEs":"Anula todos los efectos del tiempo atmosférico.","effectEn":"Negates all effects of weather, but does not prevent the weather itself."},"compoundeyes":{"name":"Ojo Compuesto","flavorEs":"Aumenta la precisión de sus movimientos.","effectEn":"Increases moves' accuracy to 1.3×."},"insomnia":{"name":"Insomnio","flavorEs":"Su resistencia al sueño le impide quedarse dormido.","effectEn":"Prevents sleep."},"colorchange":{"name":"Cambio Color","flavorEs":"Adopta el tipo del último movimiento del que es blanco.","effectEn":"Changes type to match when hit by a damaging move."},"immunity":{"name":"Inmunidad","flavorEs":"Su sistema inmunitario evita el envenenamiento.","effectEn":"Prevents poison."},"flashfire":{"name":"Absorbe Fuego","flavorEs":"Si le alcanza algún movimiento de tipo Fuego, potencia sus propios movimientos de dicho tipo.","effectEn":"Protects against Fire moves.  Once one has been blocked, the Pokémon's own Fire moves inflict 1.5× damage until it leaves battle."},"shielddust":{"name":"Polvo Escudo","flavorEs":"El polvo de escamas que lo envuelve lo protege de los efectos secundarios de los ataques recibidos.","effectEn":"Protects against incoming moves' extra effects."},"owntempo":{"name":"Ritmo Propio","flavorEs":"Como le gusta hacer las cosas a su manera, los rivales no logran confundirlo.","effectEn":"Prevents confusion."},"suctioncups":{"name":"Ventosas","flavorEs":"Sus ventosas se aferran al suelo, con lo cual anula movimientos y objetos que fuerzan el relevo.","effectEn":"Prevents being forced out of battle by other Pokémon's moves."},"intimidate":{"name":"Intimidación","flavorEs":"Al entrar en combate amilana al rival de tal manera que su Ataque disminuye.","effectEn":"Lowers opponents' Attack one stage upon entering battle."},"shadowtag":{"name":"Sombra Trampa","flavorEs":"Impide que el enemigo huya o sea cambiado por otro.","effectEn":"Prevents opponents from fleeing or switching out."},"roughskin":{"name":"Piel Tosca","flavorEs":"Hiere con su piel áspera al rival que lo ataque con un movimiento de contacto.","effectEn":"Damages attacking Pokémon for 1/8 their max HP on contact."},"wonderguard":{"name":"Superguarda","flavorEs":"Gracias a un poder misterioso, solo le hacen daño los movimientos supereficaces.","effectEn":"Protects against damaging moves that are not super effective."},"levitate":{"name":"Levitación","flavorEs":"Su capacidad de flotar sobre el suelo le proporciona inmunidad frente a los movimientos de tipo Tierra.","effectEn":"Evades Ground moves."},"effectspore":{"name":"Efecto Espora","flavorEs":"Puede dormir, envenenar o paralizar al Pokémon con el que entre en contacto al recibir un ataque.","effectEn":"Has a 30% chance of inflcting either paralysis, poison, or sleep on attacking Pokémon on contact."},"synchronize":{"name":"Sincronía","flavorEs":"Contagia el envenenamiento, las quemaduras o la parálisis al Pokémon que le cause ese estado.","effectEn":"Copies burns, paralysis, and poison received onto the Pokémon that inflicted them."},"clearbody":{"name":"Cuerpo Puro","flavorEs":"Evita que bajen sus características a causa de movimientos o habilidades de otros Pokémon.","effectEn":"Prevents stats from being lowered by other Pokémon."},"naturalcure":{"name":"Cura Natural","flavorEs":"Cura sus problemas de estado al cambiarse con otro Pokémon.","effectEn":"Cures any major status ailment upon switching out."},"lightningrod":{"name":"Pararrayos","flavorEs":"Atrae y neutraliza los movimientos de tipo Eléctrico, que además le suben el Ataque Especial.","effectEn":"Redirects single-target Electric moves to this Pokémon where possible.  Absorbs Electric moves, raising Special Attack one stage."},"serenegrace":{"name":"Dicha","flavorEs":"Aumenta la probabilidad de que los movimientos causen efectos secundarios.","effectEn":"Doubles the chance of moves' extra effects occurring."},"swiftswim":{"name":"Nado Rápido","flavorEs":"Sube su Velocidad cuando llueve.","effectEn":"Doubles Speed during rain."},"chlorophyll":{"name":"Clorofila","flavorEs":"Sube su Velocidad cuando hace sol.","effectEn":"Doubles Speed during strong sunlight."},"illuminate":{"name":"Iluminación","flavorEs":"Aumenta la probabilidad de encontrar Pokémon al iluminar el entorno.","effectEn":"Doubles the wild encounter rate."},"trace":{"name":"Calco","flavorEs":"Al entrar en combate copia la habilidad del rival.","effectEn":"Copies an opponent's ability upon entering battle."},"hugepower":{"name":"Potencia","flavorEs":"Duplica la potencia de sus ataques físicos.","effectEn":"Doubles Attack in battle."},"poisonpoint":{"name":"Punto Tóxico","flavorEs":"Puede envenenar al mínimo contacto.","effectEn":"Has a 30% chance of poisoning attacking Pokémon on contact."},"innerfocus":{"name":"Fuerza Mental","flavorEs":"Gracias a su profunda concentración, no se amedrenta ante los ataques del rival.","effectEn":"Prevents flinching."},"magmaarmor":{"name":"Escudo Magma","flavorEs":"Gracias al magma candente que lo envuelve, no puede ser congelado.","effectEn":"Prevents freezing."},"waterveil":{"name":"Velo Agua","flavorEs":"Evita las quemaduras gracias a la capa de agua que lo envuelve.","effectEn":"Prevents burns."},"magnetpull":{"name":"Imán","flavorEs":"Su magnetismo atrae a los Pokémon de tipo Acero y les impide huir.","effectEn":"Prevents Steel opponents from fleeing or switching out."},"soundproof":{"name":"Insonorizar","flavorEs":"Su aislamiento acústico lo protege de movimientos que usan sonido.","effectEn":"Protects against sound-based moves."},"raindish":{"name":"Cura Lluvia","flavorEs":"Recupera PS de forma gradual cuando llueve.","effectEn":"Heals for 1/16 max HP after each turn during rain."},"sandstream":{"name":"Chorro Arena","flavorEs":"Crea una tormenta de arena al entrar en combate.","effectEn":"Summons a sandstorm that lasts indefinitely upon entering battle."},"pressure":{"name":"Presión","flavorEs":"Presiona al rival para que sus PP se acaben antes.","effectEn":"Increases the PP cost of moves targetting the Pokémon by one."},"thickfat":{"name":"Sebo","flavorEs":"Gracias a la gruesa capa de grasa que lo protege, reduce a la mitad el daño que recibe de ataques de tipo Fuego o Hielo.","effectEn":"Halves damage from Fire and Ice moves."},"earlybird":{"name":"Madrugar","flavorEs":"Si se duerme, tardará la mitad de tiempo en despertarse.","effectEn":"Makes sleep pass twice as quickly."},"flamebody":{"name":"Cuerpo Llama","flavorEs":"Puede quemar al mínimo contacto.","effectEn":"Has a 30% chance of burning attacking Pokémon on contact."},"runaway":{"name":"Fuga","flavorEs":"Puede escaparse de todos los Pokémon salvajes.","effectEn":"Ensures success fleeing from wild battles."},"keeneye":{"name":"Vista Lince","flavorEs":"Su aguda vista evita que le disminuya la Precisión.","effectEn":"Prevents accuracy from being lowered."},"hypercutter":{"name":"Corte Fuerte","flavorEs":"Evita que el rival le baje el Ataque.","effectEn":"Prevents Attack from being lowered by other Pokémon."},"pickup":{"name":"Recogida","flavorEs":"Puede recoger objetos que el rival haya usado, o bien otros que encuentre en plena aventura.","effectEn":"Picks up other Pokémon's used and Flung held items.  May also pick up an item after battle."},"truant":{"name":"Ausente","flavorEs":"Al ejecutar un movimiento, descansará en el turno siguiente.","effectEn":"Skips every second turn."},"hustle":{"name":"Entusiasmo","flavorEs":"Aumenta su Ataque, pero reduce su Precisión.","effectEn":"Strengthens physical moves to inflict 1.5× damage, but decreases their accuracy to 0.8×."},"cutecharm":{"name":"Gran Encanto","flavorEs":"Puede causar enamoramiento al rival que lo toque.","effectEn":"Has a 30% chance of infatuating attacking Pokémon on contact."},"plus":{"name":"Más","flavorEs":"Potencia su Ataque Especial si un Pokémon aliado tiene la habilidad Más o Menos.","effectEn":"Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."},"minus":{"name":"Menos","flavorEs":"Potencia su Ataque Especial si un Pokémon aliado tiene la habilidad Más o Menos.","effectEn":"Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."},"forecast":{"name":"Predicción","flavorEs":"Cambia a tipo Agua, Fuego o Hielo en función del tiempo atmosférico.","effectEn":"Changes Castform's type and form to match the weather."},"stickyhold":{"name":"Viscosidad","flavorEs":"Los objetos se quedan pegados a su cuerpo, por lo que no pueden robárselos.","effectEn":"Prevents a held item from being removed by other Pokémon."},"shedskin":{"name":"Mudar","flavorEs":"Puede curar sus problemas de estado al mudar la piel.","effectEn":"Has a 33% chance of curing any major status ailment after each turn."},"guts":{"name":"Agallas","flavorEs":"Si sufre un problema de estado, se viene arriba y aumenta su Ataque.","effectEn":"Increases Attack to 1.5× with a major status ailment."},"marvelscale":{"name":"Escama Especial","flavorEs":"Sube su Defensa si sufre un problema de estado.","effectEn":"Increases Defense to 1.5× with a major status ailment."},"liquidooze":{"name":"Lodo Líquido","flavorEs":"Exuda una sustancia tóxica de intenso hedor que hiere a quienes intentan drenarle PS.","effectEn":"Damages opponents using leeching moves for as much as they would heal."},"overgrow":{"name":"Espesura","flavorEs":"Potencia sus movimientos de tipo Planta cuando le quedan pocos PS.","effectEn":"Strengthens Grass moves to inflict 1.5× damage at 1/3 max HP or less."},"blaze":{"name":"Mar Llamas","flavorEs":"Potencia sus movimientos de tipo Fuego cuando le quedan pocos PS.","effectEn":"Strengthens Fire moves to inflict 1.5× damage at 1/3 max HP or less."},"torrent":{"name":"Torrente","flavorEs":"Potencia sus movimientos de tipo Agua cuando le quedan pocos PS.","effectEn":"Strengthens Water moves to inflict 1.5× damage at 1/3 max HP or less."},"swarm":{"name":"Enjambre","flavorEs":"Potencia sus movimientos de tipo Bicho cuando le quedan pocos PS.","effectEn":"Strengthens Bug moves to inflict 1.5× damage at 1/3 max HP or less."},"rockhead":{"name":"Cabeza Roca","flavorEs":"No puede dañarse con sus propios movimientos.","effectEn":"Protects against recoil damage."},"drought":{"name":"Sequía","flavorEs":"Cuando entra en combate, el tiempo pasa a ser soleado.","effectEn":"Summons strong sunlight that lasts indefinitely upon entering battle."},"arenatrap":{"name":"Trampa Arena","flavorEs":"Evita que el rival huya.","effectEn":"Prevents opponents from fleeing or switching out.  Eluded by Flying-types and Pokémon in the air."},"vitalspirit":{"name":"Espíritu Vital","flavorEs":"Su determinación le impide quedarse dormido.","effectEn":"Prevents sleep."},"whitesmoke":{"name":"Humo Blanco","flavorEs":"El humo blanco que lo protege evita que otros Pokémon le bajen las características.","effectEn":"Prevents stats from being lowered by other Pokémon."},"purepower":{"name":"Energía Pura","flavorEs":"Duplica la potencia de sus ataques físicos gracias al yoga.","effectEn":"Doubles Attack in battle."},"shellarmor":{"name":"Caparazón","flavorEs":"La robusta coraza que lo protege bloquea los golpes críticos.","effectEn":"Protects against critical hits."},"airlock":{"name":"Bucle Aire","flavorEs":"Neutraliza todos los efectos del tiempo atmosférico.","effectEn":"Negates all effects of weather, but does not prevent the weather itself."},"tangledfeet":{"name":"Tumbos","flavorEs":"Sube su Evasión si está confuso.","effectEn":"Doubles evasion when confused."},"motordrive":{"name":"Electromotor","flavorEs":"Si le alcanza un movimiento de tipo Eléctrico, le sube la Velocidad en vez de sufrir daño.","effectEn":"Absorbs Electric moves, raising Speed one stage."},"rivalry":{"name":"Rivalidad","flavorEs":"Si el objetivo es del mismo sexo, su competitividad le lleva a infligir más daño. Si es del sexo contrario, en cambio, el daño será menor.","effectEn":"Increases damage inflicted to 1.25× against Pokémon of the same gender, but decreases damage to 0.75× against the opposite gender."},"steadfast":{"name":"Impasible","flavorEs":"Cada vez que se amedrenta sube su Velocidad, debido a su voluntad inquebrantable.","effectEn":"Raises Speed one stage upon flinching."},"snowcloak":{"name":"Manto Níveo","flavorEs":"Sube la Evasión cuando graniza.","effectEn":"Increases evasion to 1.25× during hail.  Protects against hail damage."},"gluttony":{"name":"Gula","flavorEs":"Cuando sus PS se ven reducidos a la mitad, engulle la baya que normalmente solo se comería cuando le quedasen pocos PS.","effectEn":"Makes the Pokémon eat any held Berry triggered by low HP below 1/2 its max HP."},"angerpoint":{"name":"Irascible","flavorEs":"Si recibe un golpe crítico, monta en cólera y sube su Ataque hasta el máximo.","effectEn":"Raises Attack to the maximum of six stages upon receiving a critical hit."},"unburden":{"name":"Liviano","flavorEs":"Sube su Velocidad si usa o pierde el objeto que lleva.","effectEn":"Doubles Speed upon using or losing a held item."},"heatproof":{"name":"Ignífugo","flavorEs":"Su cuerpo, resistente al calor, reduce a la mitad el daño recibido por movimientos de tipo Fuego.","effectEn":"Halves damage from Fire moves and burns."},"simple":{"name":"Simple","flavorEs":"Duplica los cambios en las características.","effectEn":"Doubles the Pokémon's stat modifiers.  These doubled modifiers are still capped at -6 or 6 stages."},"dryskin":{"name":"Piel Seca","flavorEs":"Pierde PS si hace sol y los recupera si llueve o recibe un movimiento de tipo Agua. Los movimientos de tipo Fuego, por su parte, le hacen más daño de lo normal.","effectEn":"Causes 1/8 max HP in damage each turn during strong sunlight, but heals for 1/8 max HP during rain.  Increases damage from Fire moves to 1.25×, but absorbs Water moves, healing for 1/4 max HP."},"download":{"name":"Descarga","flavorEs":"Compara la Defensa y la Defensa Especial del rival para ver cuál es inferior y aumenta su propio Ataque o Ataque Especial según sea lo más eficaz.","effectEn":"Raises the attack stat corresponding to the opponents' weaker defense one stage upon entering battle."},"ironfist":{"name":"Puño Férreo","flavorEs":"Aumenta la potencia de los puñetazos.","effectEn":"Strengthens punch-based moves to 1.2× their power."},"poisonheal":{"name":"Antídoto","flavorEs":"Si resulta envenenado, recupera PS en vez de perderlos.","effectEn":"Heals for 1/8 max HP after each turn when poisoned in place of damage."},"adaptability":{"name":"Adaptable","flavorEs":"Potencia aún más los movimientos cuyo tipo coincida con el suyo.","effectEn":"Increases the same-type attack bonus from 1.5× to 2×."},"skilllink":{"name":"Encadenado","flavorEs":"Ejecuta siempre los movimientos múltiples con el número máximo de golpes.","effectEn":"Extends two-to-five-hit moves and Triple Kick to their full length every time."},"hydration":{"name":"Hidratación","flavorEs":"Cura los problemas de estado si está lloviendo.","effectEn":"Cures any major status ailment after each turn during rain."},"solarpower":{"name":"Poder Solar","flavorEs":"Si hace sol, aumenta su Ataque Especial, pero pierde PS en cada turno.","effectEn":"Increases Special Attack to 1.5× but costs 1/8 max HP after each turn during strong sunlight."},"quickfeet":{"name":"Pies Rápidos","flavorEs":"Aumenta la Velocidad si sufre problemas de estado.","effectEn":"Increases Speed to 1.5× with a major status ailment."},"normalize":{"name":"Normalidad","flavorEs":"Hace que todos sus movimientos se vuelvan de tipo Normal y aumenten ligeramente su potencia.","effectEn":"Makes the Pokémon's moves all act Normal-type."},"sniper":{"name":"Francotirador","flavorEs":"Potencia los golpes críticos que asesta aún más de lo normal.","effectEn":"Strengthens critical hits to inflict 3× damage rather than 2×."},"magicguard":{"name":"Muro Mágico","flavorEs":"Solo recibe daño de ataques.","effectEn":"Protects against damage not directly caused by a move."},"noguard":{"name":"Indefenso","flavorEs":"Al quedar ambos expuestos, tanto sus movimientos como los del rival acertarán siempre.","effectEn":"Ensures all moves used by and against the Pokémon hit."},"stall":{"name":"Rezagado","flavorEs":"Ejecuta su movimiento tras todos los demás.","effectEn":"Makes the Pokémon move last within its move's priority bracket."},"technician":{"name":"Experto","flavorEs":"Potencia sus movimientos más débiles.","effectEn":"Strengthens moves of 60 base power or less to 1.5× their power."},"leafguard":{"name":"Defensa Hoja","flavorEs":"Evita los problemas de estado si hace sol.","effectEn":"Protects against major status ailments during strong sunlight."},"klutz":{"name":"Zoquete","flavorEs":"No puede usar objetos equipados.","effectEn":"Prevents the Pokémon from using its held item in battle."},"moldbreaker":{"name":"Rompemoldes","flavorEs":"Las habilidades del objetivo no afectan a los movimientos que emplea.","effectEn":"Bypasses targets' abilities if they could hinder or prevent a move."},"superluck":{"name":"Afortunado","flavorEs":"Su buena suerte aumenta la probabilidad de asestar golpes críticos.","effectEn":"Raises moves' critical hit rates one stage."},"aftermath":{"name":"Detonación","flavorEs":"Daña al agresor que le ha dado el golpe de gracia con un movimiento de contacto.","effectEn":"Damages the attacker for 1/4 its max HP when knocked out by a contact move."},"anticipation":{"name":"Anticipación","flavorEs":"Prevé los movimientos peligrosos del rival.","effectEn":"Notifies all trainers upon entering battle if an opponent has a super-effective move, Self-Destruct, Explosion, or a one-hit KO move."},"forewarn":{"name":"Alerta","flavorEs":"Indica el movimiento más potente del rival al entrar en combate.","effectEn":"Reveals the opponents' strongest move upon entering battle."},"unaware":{"name":"Ignorante","flavorEs":"Pasa por alto las mejoras en las características del rival al atacar.","effectEn":"Ignores other Pokémon's stat modifiers for damage and accuracy calculation."},"tintedlens":{"name":"Cromolente","flavorEs":"Potencia los movimientos que no son muy eficaces, que infligen ahora un daño normal.","effectEn":"Doubles damage inflicted with not-very-effective moves."},"filter":{"name":"Filtro","flavorEs":"Mitiga el daño que le infligen los movimientos supereficaces.","effectEn":"Decreases damage taken from super-effective moves by 1/4."},"slowstart":{"name":"Inicio Lento","flavorEs":"Baja a la mitad su Ataque y su Velocidad durante cinco turnos.","effectEn":"Halves Attack and Speed for five turns upon entering battle."},"scrappy":{"name":"Intrépido","flavorEs":"Puede alcanzar a Pokémon de tipo Fantasma con movimientos de tipo Normal o Lucha.","effectEn":"Lets the Pokémon's Normal and Fighting moves hit Ghost Pokémon."},"stormdrain":{"name":"Colector","flavorEs":"Atrae y neutraliza los movimientos de tipo Agua, que además le suben el Ataque Especial.","effectEn":"Redirects single-target Water moves to this Pokémon where possible.  Absorbs Water moves, raising Special Attack one stage."},"icebody":{"name":"Gélido","flavorEs":"Recupera PS de forma gradual cuando hay tormentas de granizo.","effectEn":"Heals for 1/16 max HP after each turn during hail.  Protects against hail damage."},"solidrock":{"name":"Roca Sólida","flavorEs":"Mitiga el daño que le infligen los movimientos supereficaces.","effectEn":"Decreases damage taken from super-effective moves by 1/4."},"snowwarning":{"name":"Nevada","flavorEs":"Invoca una tormenta de granizo al entrar en combate.","effectEn":"Summons hail that lasts indefinitely upon entering battle."},"honeygather":{"name":"Recogemiel","flavorEs":"Puede que encuentre Miel una vez concluido el combate.","effectEn":"The Pokémon may pick up Honey after battle."},"frisk":{"name":"Cacheo","flavorEs":"Puede ver el objeto que lleva el rival al entrar en combate.","effectEn":"Reveals an opponent's held item upon entering battle."},"reckless":{"name":"Audaz","flavorEs":"Potencia los movimientos que también dañan al usuario.","effectEn":"Strengthens recoil moves to 1.2× their power."},"multitype":{"name":"Multitipo","flavorEs":"Cambia su tipo al de la tabla o al del Cristal Z que lleve.","effectEn":"Changes Arceus's type and form to match its held Plate."},"flowergift":{"name":"Don Floral","flavorEs":"Si hace sol, aumenta su Ataque y su Defensa Especial, así como los de sus aliados.","effectEn":"Increases friendly Pokémon's Attack and Special Defense to 1.5× during strong sunlight."},"baddreams":{"name":"Mal Sueño","flavorEs":"Inflige daño a cualquier rival que esté dormido.","effectEn":"Damages sleeping opponents for 1/8 their max HP after each turn."},"pickpocket":{"name":"Hurto","flavorEs":"Si el rival usa un movimiento de contacto al atacar, le roba el objeto.","effectEn":"Steals attacking Pokémon's held items on contact."},"sheerforce":{"name":"Potencia Bruta","flavorEs":"Sube la potencia de sus movimientos en detrimento de los efectos secundarios, que se ven anulados.","effectEn":"Strengthens moves with extra effects to 1.3× their power, but prevents their extra effects."},"contrary":{"name":"Respondón","flavorEs":"Invierte los cambios en las características: bajan cuando les toca subir y suben cuando les toca bajar.","effectEn":"Inverts stat changes."},"unnerve":{"name":"Nerviosismo","flavorEs":"Pone nervioso al rival y le impide usar bayas.","effectEn":"Prevents opposing Pokémon from eating held Berries."},"defiant":{"name":"Competitivo","flavorEs":"Sube mucho su Ataque cuando el rival le baja las características.","effectEn":"Raises Attack two stages upon having any stat lowered."},"defeatist":{"name":"Flaqueza","flavorEs":"Se debilita tanto cuando sus PS se ven reducidos a la mitad que su Ataque y su Ataque Especial bajan.","effectEn":"Halves Attack and Special Attack at 50% max HP or less."},"cursedbody":{"name":"Cuerpo Maldito","flavorEs":"Puede anular el movimiento usado en su contra.","effectEn":"Has a 30% chance of Disabling any move that hits the Pokémon."},"healer":{"name":"Alma Cura","flavorEs":"A veces cura los problemas de estado de un aliado.","effectEn":"Has a 30% chance of curing each adjacent ally of any major status ailment after each turn."},"friendguard":{"name":"Compiescolta","flavorEs":"Reduce el daño que sufren los aliados.","effectEn":"Decreases all direct damage taken by friendly Pokémon to 0.75×."},"weakarmor":{"name":"Armadura Frágil","flavorEs":"Al recibir daño de un ataque físico, le baja la Defensa, pero le sube mucho la Velocidad.","effectEn":"Raises Speed and lowers Defense by one stage each upon being hit by a physical move."},"heavymetal":{"name":"Metal Pesado","flavorEs":"Duplica su peso.","effectEn":"Doubles the Pokémon's weight."},"lightmetal":{"name":"Metal Liviano","flavorEs":"Reduce a la mitad su peso.","effectEn":"Halves the Pokémon's weight."},"multiscale":{"name":"Multiescamas","flavorEs":"Reduce el daño que sufre si sus PS están al máximo.","effectEn":"Halves damage taken from full HP."},"toxicboost":{"name":"Ímpetu Tóxico","flavorEs":"Aumenta la potencia de sus ataques físicos cuando está envenenado.","effectEn":"Increases Attack to 1.5× when poisoned."},"flareboost":{"name":"Ímpetu Ardiente","flavorEs":"Aumenta la potencia de sus ataques especiales cuando sufre quemaduras.","effectEn":"Increases Special Attack to 1.5× when burned."},"harvest":{"name":"Cosecha","flavorEs":"Puede reutilizar varias veces una misma baya.","effectEn":"Has a 50% chance of restoring a used Berry after each turn if the Pokémon has held no items in the meantime."},"telepathy":{"name":"Telepatía","flavorEs":"Elude los ataques de los aliados durante el combate.","effectEn":"Protects against friendly Pokémon's damaging moves."},"moody":{"name":"Veleta","flavorEs":"Una característica le sube mucho en cada turno, pero le baja otra.","effectEn":"Raises a random stat two stages and lowers another one stage after each turn."},"overcoat":{"name":"Funda","flavorEs":"No le afectan las tormentas de arena, el granizo y los movimientos con polvos.","effectEn":"Protects against damage from weather."},"poisontouch":{"name":"Toque Tóxico","flavorEs":"Puede envenenar al objetivo con solo tocarlo.","effectEn":"Has a 30% chance of poisoning target Pokémon upon contact."},"regenerator":{"name":"Regeneración","flavorEs":"Recupera unos pocos PS al ser cambiado por otro Pokémon.","effectEn":"Heals for 1/3 max HP upon switching out."},"bigpecks":{"name":"Sacapecho","flavorEs":"Impide que el rival le baje la Defensa.","effectEn":"Protects against Defense drops."},"sandrush":{"name":"Ímpetu Arena","flavorEs":"Aumenta su Velocidad durante las tormentas de arena.","effectEn":"Doubles Speed during a sandstorm.  Protects against sandstorm damage."},"wonderskin":{"name":"Piel Milagro","flavorEs":"Presenta una mayor resistencia ante los movimientos de estado.","effectEn":"Lowers incoming non-damaging moves' base accuracy to exactly 50%."},"analytic":{"name":"Cálculo Final","flavorEs":"Aumenta la potencia de su movimiento si es el último en atacar.","effectEn":"Strengthens moves to 1.3× their power when moving last."},"illusion":{"name":"Ilusión","flavorEs":"Adopta el aspecto del último Pokémon del equipo al entrar en combate para desconcertar al rival.","effectEn":"Takes the appearance of the last conscious party Pokémon upon being sent out until hit by a damaging move."},"imposter":{"name":"Impostor","flavorEs":"Se transforma en el Pokémon que tiene enfrente.","effectEn":"Transforms upon entering battle."},"infiltrator":{"name":"Allanamiento","flavorEs":"Ataca sorteando la barrera o el sustituto del rival.","effectEn":"Bypasses Light Screen, Reflect, and Safeguard."},"mummy":{"name":"Momia","flavorEs":"Contagia la habilidad Momia al rival que entre en contacto con él.","effectEn":"Changes attacking Pokémon's abilities to Mummy on contact."},"moxie":{"name":"Autoestima","flavorEs":"Al debilitar a un objetivo, su confianza se refuerza de tal manera que aumenta su Ataque.","effectEn":"Raises Attack one stage upon KOing a Pokémon."},"justified":{"name":"Justiciero","flavorEs":"Si le alcanza un movimiento de tipo Siniestro, aumenta el Ataque debido a su integridad.","effectEn":"Raises Attack one stage upon taking damage from a Dark move."},"rattled":{"name":"Cobardía","flavorEs":"Si le alcanza un movimiento de tipo Siniestro, Bicho o Fantasma, el miedo hace que le suba la Velocidad.","effectEn":"Raises Speed one stage upon being hit by a Dark, Ghost, or Bug move."},"magicbounce":{"name":"Espejo Mágico","flavorEs":"Puede devolver los movimientos de estado lanzados por el rival, sin verse afectado por ellos.","effectEn":"Reflects most non-damaging moves back at their user."},"sapsipper":{"name":"Herbívoro","flavorEs":"Neutraliza los movimientos de tipo Planta y sube su Ataque.","effectEn":"Absorbs Grass moves, raising Attack one stage."},"prankster":{"name":"Bromista","flavorEs":"Sus movimientos de estado tienen prioridad alta.","effectEn":"Raises non-damaging moves' priority by one stage."},"sandforce":{"name":"Poder Arena","flavorEs":"Potencia los movimientos de tipo Tierra, Acero y Roca durante las tormentas de arena.","effectEn":"Strengthens Rock, Ground, and Steel moves to 1.3× their power during a sandstorm.  Protects against sandstorm damage."},"ironbarbs":{"name":"Punta Acero","flavorEs":"Inflige daño al rival si este le golpea con un movimiento de contacto.","effectEn":"Damages attacking Pokémon for 1/8 their max HP on contact."},"zenmode":{"name":"Modo Daruma","flavorEs":"Cambia de forma si sus PS se ven reducidos a la mitad.","effectEn":"Changes Darmanitan's form after each turn depending on its HP: Zen Mode below 50% max HP, and Standard Mode otherwise."},"victorystar":{"name":"Tinovictoria","flavorEs":"Sube su Precisión y la de sus aliados.","effectEn":"Increases moves' accuracy to 1.1× for friendly Pokémon."},"turboblaze":{"name":"Turbollama","flavorEs":"Las habilidades del objetivo no afectan a los movimientos que emplea.","effectEn":"Bypasses targets' abilities if they could hinder or prevent moves."},"teravolt":{"name":"Terravoltaje","flavorEs":"Las habilidades del objetivo no afectan a los movimientos que emplea.","effectEn":"Bypasses targets' abilities if they could hinder or prevent moves."},"aromaveil":{"name":"Velo Aroma","flavorEs":"Se protege a sí mismo y a sus aliados de ataques que impiden elegir movimientos.","effectEn":"Protects allies against moves that affect their mental state."},"flowerveil":{"name":"Velo Flor","flavorEs":"Evita que los Pokémon de tipo Planta aliados sufran problemas de estado o que les bajen sus características.","effectEn":"Protects friendly Grass Pokémon from having their stats lowered by other Pokémon."},"cheekpouch":{"name":"Carrillo","flavorEs":"Recupera PS al comer cualquier baya.","effectEn":"Restores HP upon eating a Berry, in addition to the Berry's effect."},"protean":{"name":"Mutatipo","flavorEs":"Cambia su tipo al del movimiento que va a usar.","effectEn":"Changes the bearer's type to match each move it uses."},"furcoat":{"name":"Pelaje Recio","flavorEs":"Reduce a la mitad el daño que recibe de ataques físicos del rival.","effectEn":"Halves damage from physical attacks."},"magician":{"name":"Prestidigitador","flavorEs":"Roba el objeto del Pokémon al que alcance con un movimiento.","effectEn":"Steals the target's held item when the bearer uses a damaging move."},"bulletproof":{"name":"Antibalas","flavorEs":"No le afectan las bombas ni algunos proyectiles.","effectEn":"Protects against bullet, ball, and bomb-based moves."},"competitive":{"name":"Tenacidad","flavorEs":"Aumenta mucho su Ataque Especial cuando el rival le baja cualquiera de sus características.","effectEn":"Raises Special Attack by two stages upon having any stat lowered."},"strongjaw":{"name":"Mandíbula Fuerte","flavorEs":"Su robusta mandíbula le confiere una mordedura potente.","effectEn":"Strengthens biting moves to 1.5× their power."},"refrigerate":{"name":"Piel Helada","flavorEs":"Convierte los movimientos de tipo Normal en tipo Hielo y aumenta ligeramente su potencia.","effectEn":"Turns the bearer's Normal moves into Ice moves and strengthens them to 1.3× their power."},"sweetveil":{"name":"Velo Dulce","flavorEs":"No cae dormido y evita también que sus aliados se duerman.","effectEn":"Prevents friendly Pokémon from sleeping."},"stancechange":{"name":"Cambio Táctico","flavorEs":"Adopta la Forma Filo al lanzar un ataque, o bien la Forma Escudo si usa el movimiento Escudo Real.","effectEn":"Changes Aegislash to Blade Forme before using a damaging move, or Shield Forme before using King’s Shield."},"galewings":{"name":"Alas Vendaval","flavorEs":"Da prioridad a los movimientos de tipo Volador si sus PS están al máximo.","effectEn":"Raises Flying moves' priority by one stage."},"megalauncher":{"name":"Megadisparador","flavorEs":"Aumenta la potencia de algunos movimientos de pulsos y auras.","effectEn":"Strengthens aura and pulse moves to 1.5× their power."},"grasspelt":{"name":"Manto Frondoso","flavorEs":"Aumenta su Defensa si hay un campo de hierba en el terreno de combate.","effectEn":"Boosts Defense while Grassy Terrain is in effect."},"symbiosis":{"name":"Simbiosis","flavorEs":"Pasa su objeto a un aliado que ya haya utilizado el suyo.","effectEn":"Passes the bearer's held item to an ally when the ally uses up its item."},"toughclaws":{"name":"Garra Dura","flavorEs":"Aumenta la potencia de los movimientos de contacto.","effectEn":"Strengthens moves that make contact to 1.33× their power."},"pixilate":{"name":"Piel Feérica","flavorEs":"Convierte los movimientos de tipo Normal en tipo Hada y aumenta ligeramente su potencia.","effectEn":"Turns the bearer's Normal moves into Fairy moves and strengthens them to 1.3× their power."},"gooey":{"name":"Baba","flavorEs":"Baja la Velocidad del rival cuando este le ataca con un movimiento de contacto.","effectEn":"Lowers attacking Pokémon's Speed by one stage on contact."},"aerilate":{"name":"Piel Celeste","flavorEs":"Convierte los movimientos de tipo Normal en tipo Volador y aumenta ligeramente su potencia.","effectEn":"Turns the bearer's Normal moves into Flying moves and strengthens them to 1.3× their power."},"parentalbond":{"name":"Amor Filial","flavorEs":"Une fuerzas con su cría y ataca dos veces.","effectEn":"Lets the bearer hit twice with damaging moves.  The second hit has half power."},"darkaura":{"name":"Aura Oscura","flavorEs":"Aumenta la potencia de todos los movimientos de tipo Siniestro.","effectEn":"Strengthens Dark moves to 1.33× their power for all friendly and opposing Pokémon."},"fairyaura":{"name":"Aura Feérica","flavorEs":"Aumenta la potencia de todos los movimientos de tipo Hada.","effectEn":"Strengthens Fairy moves to 1.33× their power for all friendly and opposing Pokémon."},"aurabreak":{"name":"Rompeaura","flavorEs":"Invierte los efectos de las auras, por lo que baja la potencia de ciertos movimientos en vez de subirla.","effectEn":"Makes Dark Aura and Fairy Aura weaken moves of their respective types."},"primordialsea":{"name":"Mar del Albor","flavorEs":"Altera el clima para anular los ataques de tipo Fuego.","effectEn":"Creates heavy rain, which has all the properties of Rain Dance, cannot be replaced, and causes damaging Fire moves to fail."},"desolateland":{"name":"Tierra del Ocaso","flavorEs":"Altera el clima para anular los ataques de tipo Agua.","effectEn":"Creates extremely harsh sunlight, which has all the properties of Sunny Day, cannot be replaced, and causes damaging Water moves to fail."},"deltastream":{"name":"Ráfaga Delta","flavorEs":"Altera el clima para anular las vulnerabilidades del tipo Volador.","effectEn":"Creates a mysterious air current, which cannot be replaced and causes moves to never be super effective against Flying Pokémon."},"stamina":{"name":"Firmeza","flavorEs":"Aumenta su Defensa al recibir un ataque.","effectEn":"Raises this Pokémon's Defense by one stage when it takes damage from a move."},"wimpout":{"name":"Huida","flavorEs":"Se asusta y abandona el terreno de combate cuando sus PS se ven reducidos a la mitad.","effectEn":"This Pokémon automatically switches out when its HP drops below half."},"emergencyexit":{"name":"Retirada","flavorEs":"Abandona el terreno de combate cuando sus PS se ven reducidos a la mitad para evitar males mayores.","effectEn":"This Pokémon automatically switches out when its HP drops below half."},"watercompaction":{"name":"Hidrorrefuerzo","flavorEs":"Aumenta mucho su Defensa si le alcanza un movimiento de tipo Agua.","effectEn":"Raises this Pokémon's Defense by two stages when it's hit by a Water move."},"merciless":{"name":"Ensañamiento","flavorEs":"Hace que sus movimientos asesten siempre un golpe crítico si el rival está envenenado.","effectEn":"This Pokémon's moves critical hit against poisoned targets."},"shieldsdown":{"name":"Escudo Limitado","flavorEs":"Rompe su coraza cuando sus PS se ven reducidos a la mitad y adopta una forma ofensiva.","effectEn":"Transforms this Minior between Core Form and Meteor Form.  Prevents major status ailments and drowsiness while in Meteor Form."},"stakeout":{"name":"Vigilante","flavorEs":"Si el objetivo de su ataque es sustituido por otro, duplica el daño que infligirá.","effectEn":"This Pokémon's moves have double power against Pokémon that switched in this turn."},"waterbubble":{"name":"Pompa","flavorEs":"Reduce el daño que le provocan los movimientos de tipo Fuego y es inmune a las quemaduras.","effectEn":"Halves damage from Fire moves, doubles damage of Water moves, and prevents burns."},"steelworker":{"name":"Acero Templado","flavorEs":"Potencia los movimientos de tipo Acero.","effectEn":"This Pokémon's Steel moves have 1.5× power."},"berserk":{"name":"Cólera","flavorEs":"Aumenta su Ataque Especial si sus PS se ven reducidos a la mitad debido a algún ataque.","effectEn":"Raises this Pokémon's Special Attack by one stage every time its HP drops below half."},"slushrush":{"name":"Quitanieves","flavorEs":"Aumenta su Velocidad si está granizando.","effectEn":"During Hail, this Pokémon has double Speed."},"longreach":{"name":"Remoto","flavorEs":"Puede usar cualquier movimiento sin entrar en contacto con el rival.","effectEn":"This Pokémon's moves do not make contact."},"liquidvoice":{"name":"Voz Fluida","flavorEs":"Hace que todos sus movimientos que usan sonido pasen a ser de tipo Agua.","effectEn":"Sound-based moves become Water-type."},"triage":{"name":"Primer Auxilio","flavorEs":"Da prioridad a los movimientos que restauran PS.","effectEn":"This Pokémon's healing moves have their priority increased by 3."},"galvanize":{"name":"Piel Eléctrica","flavorEs":"Convierte los movimientos de tipo Normal en tipo Eléctrico y aumenta ligeramente su potencia.","effectEn":"This Pokémon's Normal moves are Electric and have their power increased to 1.2×."},"surgesurfer":{"name":"Cola Surf","flavorEs":"Duplica su Velocidad si hay un campo eléctrico en el terreno de combate.","effectEn":"Doubles this Pokémon's Speed on Electric Terrain."},"schooling":{"name":"Banco","flavorEs":"Forma bancos con sus congéneres cuando tiene muchos PS, lo cual le otorga más fuerza. Cuando le quedan pocos PS, el banco se dispersa.","effectEn":"Wishiwashi becomes Schooling Form when its HP is 25% or higher."},"disguise":{"name":"Disfraz","flavorEs":"Puede eludir un ataque valiéndose de la tela que le cubre el cuerpo una vez por combate.","effectEn":"Prevents the first instance of battle damage."},"battlebond":{"name":"Fuerte Afecto","flavorEs":"Al derrotar a un rival, los vínculos con su Entrenador se refuerzan y se convierte en Greninja Ash. Su Shuriken de Agua también se ve potenciado.","effectEn":"Transforms this Pokémon into Ash-Greninja after fainting an opponent.  Water Shuriken's power is 20 and always hits three times."},"powerconstruct":{"name":"Agrupamiento","flavorEs":"Cuando sus PS se ven reducidos a la mitad, las células se reagrupan y adopta su Forma Completa.","effectEn":"Transforms 10% or 50% Zygarde into Complete Forme when its HP is below 50%."},"corrosion":{"name":"Corrosión","flavorEs":"Puede envenenar incluso a rivales de tipo Acero o Veneno.","effectEn":"This Pokémon can inflict poison on Poison and Steel Pokémon."},"comatose":{"name":"Letargo Perenne","flavorEs":"No despierta jamás de su profundo letargo e incluso ataca dormido.","effectEn":"This Pokémon always  acts as though it were Asleep."},"queenlymajesty":{"name":"Regia Presencia","flavorEs":"Intimida al objetivo y le impide usar movimientos con prioridad.","effectEn":"Opposing Pokémon cannot use priority attacks."},"innardsout":{"name":"Revés","flavorEs":"Al caer debilitado, inflige al rival un daño equivalente a los PS que le quedaran.","effectEn":"When this Pokémon faints from an opponent's move, that opponent takes damage equal to the HP this Pokémon had remaining."},"dancer":{"name":"Pareja de Baile","flavorEs":"Puede copiar inmediatamente cualquier movimiento de baile que haya usado otro Pokémon presente en el combate.","effectEn":"Whenever another Pokémon uses a dance move, this Pokémon will use the same move immediately afterwards."},"battery":{"name":"Batería","flavorEs":"Potencia los ataques especiales de los aliados.","effectEn":"Ally Pokémon's moves have their power increased to 1.3×."},"fluffy":{"name":"Peluche","flavorEs":"Reduce a la mitad el daño provocado por los movimientos de contacto, pero duplica el infligido por los de tipo Fuego.","effectEn":"Damage from contact moves is halved.  Damage from Fire moves is doubled."},"dazzling":{"name":"Cuerpo Vívido","flavorEs":"Desconcierta al rival y le impide utilizar movimientos con prioridad en su contra.","effectEn":"Opposing Pokémon cannot use priority attacks."},"soulheart":{"name":"Coránima","flavorEs":"Aumenta su Ataque Especial cada vez que un Pokémon cae debilitado.","effectEn":"This Pokémon's Special Attack rises by one stage every time any Pokémon faints."},"tanglinghair":{"name":"Rizos Rebeldes","flavorEs":"Baja la Velocidad del rival cuando este le ataca con un movimiento de contacto.","effectEn":"When this Pokémon takes regular damage from a contact move, the attacking Pokémon's Speed lowers by one stage."},"receiver":{"name":"Receptor","flavorEs":"Adquiere la habilidad de un aliado debilitado.","effectEn":"When an ally faints, this Pokémon gains its Ability."},"powerofalchemy":{"name":"Reacción Química","flavorEs":"Reacciona copiando la habilidad de un aliado debilitado.","effectEn":"When an ally faints, this Pokémon gains its Ability."},"beastboost":{"name":"Ultraimpulso","flavorEs":"Si derrota a un rival en ese turno, aumenta su característica más fuerte.","effectEn":"Raises this Pokémon's highest stat by one stage when it faints another Pokémon."},"rkssystem":{"name":"Sistema Alfa","flavorEs":"Cambia su tipo según el disco que lleve instalado.","effectEn":"Changes this Pokémon's type to match its held Memory."},"electricsurge":{"name":"Electrogénesis","flavorEs":"Crea un campo eléctrico al entrar en combate.","effectEn":"When this Pokémon enters battle, it changes the terrain to Electric Terrain."},"psychicsurge":{"name":"Psicogénesis","flavorEs":"Crea un campo psíquico al entrar en combate.","effectEn":"When this Pokémon enters battle, it changes the terrain to Psychic Terrain."},"mistysurge":{"name":"Nebulogénesis","flavorEs":"Crea un campo de niebla al entrar en combate.","effectEn":"When this Pokémon enters battle, it changes the terrain to Misty Terrain."},"grassysurge":{"name":"Herbogénesis","flavorEs":"Crea un campo de hierba al entrar en combate.","effectEn":"When this Pokémon enters battle, it changes the terrain to Grassy Terrain."},"fullmetalbody":{"name":"Guardia Metálica","flavorEs":"Evita que bajen sus características a causa de movimientos o habilidades de otros Pokémon.","effectEn":"Other Pokémon cannot lower this Pokémon's stats."},"shadowshield":{"name":"Guardia Espectro","flavorEs":"Reduce el daño que sufre si sus PS están al máximo.","effectEn":"When this Pokémon has full HP, regular damage from moves is halved."},"prismarmor":{"name":"Armadura Prisma","flavorEs":"Mitiga el daño que le infligen los movimientos supereficaces.","effectEn":"Reduces super-effective damage to 0.75×."},"neuroforce":{"name":"Fuerza Cerebral","flavorEs":"Potencia los ataques supereficaces.","effectEn":"Increases super-effective damage dealt to 1.25×."},"intrepidsword":{"name":"Espada Indómita","flavorEs":"Aumenta su Ataque al entrar en combate.","effectEn":"Boosts Attack in battle."},"dauntlessshield":{"name":"Escudo Recio","flavorEs":"Aumenta su Defensa al entrar en combate.","effectEn":"Boosts Defense in battle."},"libero":{"name":"Líbero","flavorEs":"Cambia su tipo al del movimiento que va a usar.","effectEn":"Libero changes the Pokémon's type to that of its previously used attack."},"ballfetch":{"name":"Recogebolas","flavorEs":"Si no lleva equipado ningún objeto, recupera la Poké Ball del primer intento de captura fallido.","effectEn":"If the Pokémon is not holding an item, it will fetch the Poké Ball from the first failed throw of the battle."},"cottondown":{"name":"Pelusa","flavorEs":"Al ser alcanzado por un ataque, suelta una pelusa de algodón que reduce la Velocidad de todos los demás Pokémon.","effectEn":"When Ignores moves and abilities that draw in moves."},"propellertail":{"name":"Hélice Caudal","flavorEs":"Impide que el rival pueda atraer ataques hacia sí mismo por efecto de su habilidad o sus movimientos.","effectEn":"Ignores moves and abilities that draw in moves."},"mirrorarmor":{"name":"Coraza Reflejo","flavorEs":"Refleja los efectos que reducen las características.","effectEn":"Reflects any stat-lowering effects."},"gulpmissile":{"name":"Tragamisil","flavorEs":"Tras usar Surf o Buceo, emerge con una presa en la boca. Al recibir daño, ataca escupiéndola al rival.","effectEn":"If a Cramorant with Gulp Missile uses Surf or Dive, it catches prey and changes its form depending on its remaining HP."},"stalwart":{"name":"Acérrimo","flavorEs":"Impide que el rival pueda atraer ataques hacia sí mismo por efecto de su habilidad o sus movimientos.","effectEn":"Ignores moves and abilities that draw in moves."},"steamengine":{"name":"Combustible","flavorEs":"Si le alcanza un movimiento de tipo Fuego o Agua, le sube muchísimo la Velocidad.","effectEn":"Boosts the Speed stat drastically when the Pokémon is hit by a Fire- or Water-type move."},"punkrock":{"name":"Punk Rock","flavorEs":"Potencia los movimientos que usan sonido y reduce a la mitad el daño que le infligen dichos movimientos.","effectEn":"Boosts sound-based moves and halves damage from the same moves."},"sandspit":{"name":"Expulsarena","flavorEs":"Provoca una tormenta de arena al recibir un ataque.","effectEn":"Creates a sandstorm when hit by an attack."},"icescales":{"name":"Escama de Hielo","flavorEs":"Las gélidas escamas que protegen su cuerpo reducen a la mitad el daño que le infligen los ataques especiales.","effectEn":"Halves damage from Special moves."},"ripen":{"name":"Maduración","flavorEs":"Hace madurar las bayas, por lo que duplica sus efectos.","effectEn":"Doubles the effect of berries."},"iceface":{"name":"Cara de Hielo","flavorEs":"Absorbe el daño de un ataque físico con el hielo de la cabeza, tras lo cual cambia de forma. El hielo se regenerará la próxima vez que granice.","effectEn":"The Pokémon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokémon’s appearance. The ice will be restored when it snows."},"powerspot":{"name":"Fuente Energía","flavorEs":"Potencia los movimientos de los Pokémon adyacentes.","effectEn":"Just being next to the Pokémon powers up moves."},"mimicry":{"name":"Mimetismo","flavorEs":"Cambia su tipo según el campo que haya en el terreno de combate.","effectEn":"Changes type depending on the terrain."},"screencleaner":{"name":"Antibarrera","flavorEs":"Anula los efectos de Pantalla de Luz, Reflejo y Velo Aurora tanto de rivales como de aliados al entrar en combate.","effectEn":"Nullifies effects of Light Screen, Reflect, and Aurora Veil."},"steelyspirit":{"name":"Alma Acerada","flavorEs":"Potencia los movimientos de tipo Acero de los aliados.","effectEn":"Powers up ally Pokémon's Steel-type moves."},"perishbody":{"name":"Cuerpo Mortal","flavorEs":"Si le alcanza un movimiento de contacto, se debilitará al cabo de 3 turnos, así como su agresor, a menos que abandonen el terreno de combate.","effectEn":"When hit by a move that makes direct contact, the Pokémon and the attacker will faint after three turns unless they switch out of battle."},"wanderingspirit":{"name":"Alma Errante","flavorEs":"Si le alcanza un movimiento de contacto, intercambia su habilidad con la del agresor.","effectEn":"Swaps abilities with opponents on contact."},"gorillatactics":{"name":"Monotema","flavorEs":"Potencia su Ataque, pero solo puede usar el primer movimiento escogido.","effectEn":"Boosts the Pokémon's Attack stat but only allows the use of the first selected move."},"neutralizinggas":{"name":"Gas Reactivo","flavorEs":"Anula los efectos de las habilidades de los demás Pokémon presentes mientras esté en el terreno de combate.","effectEn":"Neutralizes abilities of all Pokémon in battle."},"pastelveil":{"name":"Velo Pastel","flavorEs":"Se protege a sí mismo y a sus aliados del envenenamiento.","effectEn":"Prevents the Pokémon and its allies from being poisoned."},"hungerswitch":{"name":"Mutapetito","flavorEs":"Alterna entre su Forma Saciada y Forma Voraz al final de cada turno.","effectEn":"Causes Morpeko to change its form each turn, alternating between Full Belly Mode and Hangry Mode"},"quickdraw":{"name":"Mano Rápida","flavorEs":"A veces, puede atacar el primero.","effectEn":"Enables the Pokémon to move first occasionally."},"unseenfist":{"name":"Puño Invisible","flavorEs":"Si usa un movimiento de contacto, puede infligir daño al objetivo aunque este se proteja.","effectEn":"Contact moves can strike through Protect/Detect."},"curiousmedicine":{"name":"Medicina Extraña","flavorEs":"Al entrar en combate, rezuma una substancia medicinal por la caracola que revierte los cambios en las características de los aliados.","effectEn":"Resets all stat changes upon entering battlefield."},"transistor":{"name":"Transistor","flavorEs":"Potencia los movimientos de tipo Eléctrico.","effectEn":"Powers up Electric-type moves."},"dragonsmaw":{"name":"Mandíbula Dragón","flavorEs":"Potencia los movimientos de tipo Dragón.","effectEn":"Powers up Dragon-type moves."},"chillingneigh":{"name":"Relincho Blanco","flavorEs":"Al derrotar a un objetivo, emite un relincho gélido y aumenta su Ataque.","effectEn":"Boosts Attack after knocking out a Pokémon."},"grimneigh":{"name":"Relincho Negro","flavorEs":"Al derrotar a un objetivo, emite un relincho aterrador y aumenta su Ataque Especial.","effectEn":"Boosts Special Attack after knocking out a Pokémon."},"asoneglastrier":{"name":"Unidad Ecuestre","flavorEs":"El Pokémon tiene dos habilidades: Relincho Blanco de Glastrier y Nerviosismo de Calyrex.","effectEn":"Combination of the Unnerve and Chilling Neigh Abilities."},"asonespectrier":{"name":"Unidad Ecuestre","flavorEs":"El Pokémon tiene dos habilidades: Relincho Negro de Spectrier y Nerviosismo de Calyrex.","effectEn":"Combination of the Unnerve and Grim Neigh Abilities."},"lingeringaroma":{"name":"Olor Persistente","effectEn":"Contact changes the attacker's Ability to Lingering Aroma."},"seedsower":{"name":"Disemillar","effectEn":"Turns the ground into Grassy Terrain when the Pokémon is hit by an attack."},"thermalexchange":{"name":"Termoconversión","effectEn":"Raises Attack when hit by a Fire-type move. Cannot be burned."},"angershell":{"name":"Coraza Ira","effectEn":"When the Pokémon's HP drops below half, Anger Shell lowers its Defense and Special Defense but its Attack, Special Attack and Speed are raised."},"purifyingsalt":{"name":"Sal Purificadora","effectEn":"Protects from status conditions and halves damage from Ghost-type moves."},"wellbakedbody":{"name":"Cuerpo Horneado","effectEn":"Immune to Fire-type moves, and Defense is sharply boosted."},"windrider":{"name":"Surcavientos","effectEn":"Gives immunity to wind moves, and causes the Pokémon's Attack to increase by one stage when hit by one."},"guarddog":{"name":"Perro Guardián","effectEn":"Boosts Attack if intimidated, and prevents being forced to switch out."},"rockypayload":{"name":"Transportarrocas","effectEn":"Powers up Rock-type moves."},"windpower":{"name":"Energía Eólica","effectEn":"When hit by a wind move, the power of the next Electric-type move it uses is doubled."},"zerotohero":{"name":"Cambio Heroico","effectEn":"Transforms into its Hero Form when switching out."},"commander":{"name":"Comandar","effectEn":"Goes inside the mouth of an ally Dondozo if one is on the field."},"electromorphosis":{"name":"Dinamo","effectEn":"When hit by an attack, the power of the next Electric-type move it uses is doubled."},"protosynthesis":{"name":"Paleosíntesis","effectEn":"Raises highest stat in harsh sunlight, or if holding Booster Energy."},"quarkdrive":{"name":"Carga Cuark","effectEn":"Raises highest stat on Electric Terrain, or if holding Booster Energy."},"goodasgold":{"name":"Cuerpo Áureo","effectEn":"Gives immunity to status moves."},"vesselofruin":{"name":"Caldero Debacle","effectEn":"Lowers Special Attack of all Pokémon except itself."},"swordofruin":{"name":"Espada Debacle","effectEn":"Lowers Defense of all Pokémon except itself."},"tabletsofruin":{"name":"Tablilla Debacle","effectEn":"Lowers Attack of all Pokémon except itself."},"beadsofruin":{"name":"Abalorio Debacle","effectEn":"Lowers Special Defense of all Pokémon except itself."},"orichalcumpulse":{"name":"Latido Oricalco","effectEn":"Turns the sunlight harsh when entering battle, and boosts Attack while active."},"hadronengine":{"name":"Motor Hadrónico","effectEn":"Creates an Electric Terrain when entering battle, and boosts Special Attack while active."},"opportunist":{"name":"Oportunista","effectEn":"Copies stat boosts by the opponent."},"cudchew":{"name":"Rumia","effectEn":"Causes the Pokémon to reuse an already consumed Berry at the end of the next turn."},"sharpness":{"name":"Cortante","effectEn":"Powers up slicing moves."},"supremeoverlord":{"name":"General Supremo","effectEn":"Attack and Special Attack are boosted for each party Pokémon that has been defeated."},"costar":{"name":"Unísono","effectEn":"Copies ally's stat changes on entering battle."},"toxicdebris":{"name":"Capa Tóxica","effectEn":"Scatters poison spikes at the feet of the opposing team when the Pokémon takes damage from physical moves."},"armortail":{"name":"Cola Armadura","effectEn":"Prevents the opponent from using any moves that have priority, such as Quick Attack."},"eartheater":{"name":"Geofagia","effectEn":"Restores HP when hit by a Ground-type move."},"myceliummight":{"name":"Poder Fúngico","effectEn":"Status moves go last, but are not affected by the opponent's ability."},"mindseye":{"name":"Ojo Mental","effectEn":"The Pokémon ignores changes to opponents' evasiveness, its accuracy can't be lowered, and it can hit Ghost types with Normal- and Fighting-type moves."},"supersweetsyrup":{"name":"Néctar Dulce","effectEn":"Once per battle, when a Pokémon with Supersweet Syrup enters the battle, it lowers the evasion stat of all adjacent opponents by one stage."},"hospitality":{"name":"Hospitalidad","effectEn":"When a Pokémon with Hospitality enters a battle, it restores HP for an ally by 25%."},"toxicchain":{"name":"Cadena Tóxica","effectEn":"May cause bad poisoning when the Pokémon hits an opponent with a move."},"embodyaspect":{"name":"Evocarrecuerdos","effectEn":"Embody Aspect boosts a particular stat, depending on the form of a Terastallized Ogerpon"},"terashift":{"name":"Teracambio","effectEn":"When Terapagos enters the battle, it turns into its Terastal Form until the end of the battle."},"terashell":{"name":"Teracaparazón","effectEn":"All damage-dealing moves that hit the Pokémon when its HP is full will not be very effective."},"teraformzero":{"name":"Teraformación 0","effectEn":"As soon as Terapagos assumes its Stellar Form, it will immediately neutralize weather and terrain effects."},"poisonpuppeteer":{"name":"Títere Tóxico","effectEn":"Pokémon poisoned by Pecharunt's moves will also become confused."},"piercingdrill":{"name":"Piercing Drill","flavorEs":"Los movimientos de contacto de este Pokémon ignoran la protección del objetivo, pero infligen 1/4 del daño habitual."},"dragonize":{"name":"Dragonize","flavorEs":"Convierte los movimientos de tipo Normal de este Pokémon en tipo Dragón y aumenta su potencia ×1,2."},"megasol":{"name":"Mega Sol","flavorEs":"Los movimientos de este Pokémon actúan como si el sol (Día Soleado) estuviera activo."},"spicyspray":{"name":"Spicy Spray","flavorEs":"Si este Pokémon recibe un ataque, el atacante sufre quemadura."},"eelevate":{"name":"Eelevate","flavorEs":"Inmuniza a este Pokémon contra los ataques de tipo Tierra (y contra Púas, Púas Tóxicas, Red Viscosa y Trampa Arena). Además, cuando debilita a un rival, sube 1 nivel su mejor característica."},"firemane":{"name":"Fire Mane","flavorEs":"Multiplica ×1,5 la característica ofensiva de este Pokémon cuando usa un ataque de tipo Fuego."}}
+{
+ "stench": {
+  "name": "Hedor",
+  "flavorEs": "Puede amedrentar al rival al atacarlo debido al mal olor que emana.",
+  "effectEn": "Has a 10% chance of making target Pokémon flinch with each hit."
+ },
+ "drizzle": {
+  "name": "Llovizna",
+  "flavorEs": "Hace que llueva al entrar en combate.",
+  "effectEn": "Summons rain that lasts indefinitely upon entering battle."
+ },
+ "speedboost": {
+  "name": "Impulso",
+  "flavorEs": "Aumenta su Velocidad en cada turno.",
+  "effectEn": "Raises Speed one stage after each turn."
+ },
+ "battlearmor": {
+  "name": "Armadura Batalla",
+  "flavorEs": "La robusta coraza que lo protege bloquea los golpes críticos.",
+  "effectEn": "Protects against critical hits."
+ },
+ "sturdy": {
+  "name": "Robustez",
+  "flavorEs": "Evita que el rival pueda debilitarlo de un solo golpe cuando tiene los PS al máximo. También evita los movimientos fulminantes.",
+  "effectEn": "Prevents being KOed from full HP, leaving 1 HP instead.  Protects against the one-hit KO moves regardless of HP."
+ },
+ "damp": {
+  "name": "Humedad",
+  "flavorEs": "Aumenta la humedad del entorno y evita que se puedan utilizar movimientos explosivos, tales como Autodestrucción.",
+  "effectEn": "Prevents Self-Destruct, Explosion, and Aftermath from working while the Pokémon is in battle."
+ },
+ "limber": {
+  "name": "Flexibilidad",
+  "flavorEs": "Evita ser paralizado gracias a la flexibilidad de su cuerpo.",
+  "effectEn": "Prevents paralysis."
+ },
+ "sandveil": {
+  "name": "Velo Arena",
+  "flavorEs": "Aumenta su Evasión durante las tormentas de arena.",
+  "effectEn": "Increases evasion to 1.25× during a sandstorm.  Protects against sandstorm damage."
+ },
+ "static": {
+  "name": "Electricidad Estática",
+  "flavorEs": "La electricidad estática que lo envuelve puede paralizar al mínimo contacto.",
+  "effectEn": "Has a 30% chance of paralyzing attacking Pokémon on contact."
+ },
+ "voltabsorb": {
+  "name": "Absorbe Electricidad",
+  "flavorEs": "Si le alcanza un movimiento de tipo Eléctrico, recupera PS en vez de sufrir daño.",
+  "effectEn": "Absorbs Electric moves, healing for 1/4 max HP."
+ },
+ "waterabsorb": {
+  "name": "Absorbe Agua",
+  "flavorEs": "Si le alcanza un movimiento de tipo Agua, recupera PS en vez de sufrir daño.",
+  "effectEn": "Absorbs Water moves, healing for 1/4 max HP."
+ },
+ "oblivious": {
+  "name": "Despiste",
+  "flavorEs": "Su indiferencia evita que sea provocado o caiga presa del enamoramiento.",
+  "effectEn": "Prevents infatuation and protects against Captivate."
+ },
+ "cloudnine": {
+  "name": "Aclimatación",
+  "flavorEs": "Anula todos los efectos del tiempo atmosférico.",
+  "effectEn": "Negates all effects of weather, but does not prevent the weather itself."
+ },
+ "compoundeyes": {
+  "name": "Ojo Compuesto",
+  "flavorEs": "Aumenta la precisión de sus movimientos.",
+  "effectEn": "Increases moves' accuracy to 1.3×."
+ },
+ "insomnia": {
+  "name": "Insomnio",
+  "flavorEs": "Su resistencia al sueño le impide quedarse dormido.",
+  "effectEn": "Prevents sleep."
+ },
+ "colorchange": {
+  "name": "Cambio Color",
+  "flavorEs": "Adopta el tipo del último movimiento del que es blanco.",
+  "effectEn": "Changes type to match when hit by a damaging move."
+ },
+ "immunity": {
+  "name": "Inmunidad",
+  "flavorEs": "Su sistema inmunitario evita el envenenamiento.",
+  "effectEn": "Prevents poison."
+ },
+ "flashfire": {
+  "name": "Absorbe Fuego",
+  "flavorEs": "Si le alcanza algún movimiento de tipo Fuego, potencia sus propios movimientos de dicho tipo.",
+  "effectEn": "Protects against Fire moves.  Once one has been blocked, the Pokémon's own Fire moves inflict 1.5× damage until it leaves battle."
+ },
+ "shielddust": {
+  "name": "Polvo Escudo",
+  "flavorEs": "El polvo de escamas que lo envuelve lo protege de los efectos secundarios de los ataques recibidos.",
+  "effectEn": "Protects against incoming moves' extra effects."
+ },
+ "owntempo": {
+  "name": "Ritmo Propio",
+  "flavorEs": "Como le gusta hacer las cosas a su manera, los rivales no logran confundirlo.",
+  "effectEn": "Prevents confusion."
+ },
+ "suctioncups": {
+  "name": "Ventosas",
+  "flavorEs": "Sus ventosas se aferran al suelo, con lo cual anula movimientos y objetos que fuerzan el relevo.",
+  "effectEn": "Prevents being forced out of battle by other Pokémon's moves."
+ },
+ "intimidate": {
+  "name": "Intimidación",
+  "flavorEs": "Al entrar en combate amilana al rival de tal manera que su Ataque disminuye.",
+  "effectEn": "Lowers opponents' Attack one stage upon entering battle."
+ },
+ "shadowtag": {
+  "name": "Sombra Trampa",
+  "flavorEs": "Impide que el enemigo huya o sea cambiado por otro.",
+  "effectEn": "Prevents opponents from fleeing or switching out."
+ },
+ "roughskin": {
+  "name": "Piel Tosca",
+  "flavorEs": "Hiere con su piel áspera al rival que lo ataque con un movimiento de contacto.",
+  "effectEn": "Damages attacking Pokémon for 1/8 their max HP on contact."
+ },
+ "wonderguard": {
+  "name": "Superguarda",
+  "flavorEs": "Gracias a un poder misterioso, solo le hacen daño los movimientos supereficaces.",
+  "effectEn": "Protects against damaging moves that are not super effective."
+ },
+ "levitate": {
+  "name": "Levitación",
+  "flavorEs": "Su capacidad de flotar sobre el suelo le proporciona inmunidad frente a los movimientos de tipo Tierra.",
+  "effectEn": "Evades Ground moves."
+ },
+ "effectspore": {
+  "name": "Efecto Espora",
+  "flavorEs": "Puede dormir, envenenar o paralizar al Pokémon con el que entre en contacto al recibir un ataque.",
+  "effectEn": "Has a 30% chance of inflcting either paralysis, poison, or sleep on attacking Pokémon on contact."
+ },
+ "synchronize": {
+  "name": "Sincronía",
+  "flavorEs": "Contagia el envenenamiento, las quemaduras o la parálisis al Pokémon que le cause ese estado.",
+  "effectEn": "Copies burns, paralysis, and poison received onto the Pokémon that inflicted them."
+ },
+ "clearbody": {
+  "name": "Cuerpo Puro",
+  "flavorEs": "Evita que bajen sus características a causa de movimientos o habilidades de otros Pokémon.",
+  "effectEn": "Prevents stats from being lowered by other Pokémon."
+ },
+ "naturalcure": {
+  "name": "Cura Natural",
+  "flavorEs": "Cura sus problemas de estado al cambiarse con otro Pokémon.",
+  "effectEn": "Cures any major status ailment upon switching out."
+ },
+ "lightningrod": {
+  "name": "Pararrayos",
+  "flavorEs": "Atrae y neutraliza los movimientos de tipo Eléctrico, que además le suben el Ataque Especial.",
+  "effectEn": "Redirects single-target Electric moves to this Pokémon where possible.  Absorbs Electric moves, raising Special Attack one stage."
+ },
+ "serenegrace": {
+  "name": "Dicha",
+  "flavorEs": "Aumenta la probabilidad de que los movimientos causen efectos secundarios.",
+  "effectEn": "Doubles the chance of moves' extra effects occurring."
+ },
+ "swiftswim": {
+  "name": "Nado Rápido",
+  "flavorEs": "Sube su Velocidad cuando llueve.",
+  "effectEn": "Doubles Speed during rain."
+ },
+ "chlorophyll": {
+  "name": "Clorofila",
+  "flavorEs": "Sube su Velocidad cuando hace sol.",
+  "effectEn": "Doubles Speed during strong sunlight."
+ },
+ "illuminate": {
+  "name": "Iluminación",
+  "flavorEs": "Aumenta la probabilidad de encontrar Pokémon al iluminar el entorno.",
+  "effectEn": "Doubles the wild encounter rate."
+ },
+ "trace": {
+  "name": "Calco",
+  "flavorEs": "Al entrar en combate copia la habilidad del rival.",
+  "effectEn": "Copies an opponent's ability upon entering battle."
+ },
+ "hugepower": {
+  "name": "Potencia",
+  "flavorEs": "Duplica la potencia de sus ataques físicos.",
+  "effectEn": "Doubles Attack in battle."
+ },
+ "poisonpoint": {
+  "name": "Punto Tóxico",
+  "flavorEs": "Puede envenenar al mínimo contacto.",
+  "effectEn": "Has a 30% chance of poisoning attacking Pokémon on contact."
+ },
+ "innerfocus": {
+  "name": "Fuerza Mental",
+  "flavorEs": "Gracias a su profunda concentración, no se amedrenta ante los ataques del rival.",
+  "effectEn": "Prevents flinching."
+ },
+ "magmaarmor": {
+  "name": "Escudo Magma",
+  "flavorEs": "Gracias al magma candente que lo envuelve, no puede ser congelado.",
+  "effectEn": "Prevents freezing."
+ },
+ "waterveil": {
+  "name": "Velo Agua",
+  "flavorEs": "Evita las quemaduras gracias a la capa de agua que lo envuelve.",
+  "effectEn": "Prevents burns."
+ },
+ "magnetpull": {
+  "name": "Imán",
+  "flavorEs": "Su magnetismo atrae a los Pokémon de tipo Acero y les impide huir.",
+  "effectEn": "Prevents Steel opponents from fleeing or switching out."
+ },
+ "soundproof": {
+  "name": "Insonorizar",
+  "flavorEs": "Su aislamiento acústico lo protege de movimientos que usan sonido.",
+  "effectEn": "Protects against sound-based moves."
+ },
+ "raindish": {
+  "name": "Cura Lluvia",
+  "flavorEs": "Recupera PS de forma gradual cuando llueve.",
+  "effectEn": "Heals for 1/16 max HP after each turn during rain."
+ },
+ "sandstream": {
+  "name": "Chorro Arena",
+  "flavorEs": "Crea una tormenta de arena al entrar en combate.",
+  "effectEn": "Summons a sandstorm that lasts indefinitely upon entering battle."
+ },
+ "pressure": {
+  "name": "Presión",
+  "flavorEs": "Presiona al rival para que sus PP se acaben antes.",
+  "effectEn": "Increases the PP cost of moves targetting the Pokémon by one."
+ },
+ "thickfat": {
+  "name": "Sebo",
+  "flavorEs": "Gracias a la gruesa capa de grasa que lo protege, reduce a la mitad el daño que recibe de ataques de tipo Fuego o Hielo.",
+  "effectEn": "Halves damage from Fire and Ice moves."
+ },
+ "earlybird": {
+  "name": "Madrugar",
+  "flavorEs": "Si se duerme, tardará la mitad de tiempo en despertarse.",
+  "effectEn": "Makes sleep pass twice as quickly."
+ },
+ "flamebody": {
+  "name": "Cuerpo Llama",
+  "flavorEs": "Puede quemar al mínimo contacto.",
+  "effectEn": "Has a 30% chance of burning attacking Pokémon on contact."
+ },
+ "runaway": {
+  "name": "Fuga",
+  "flavorEs": "Puede escaparse de todos los Pokémon salvajes.",
+  "effectEn": "Ensures success fleeing from wild battles."
+ },
+ "keeneye": {
+  "name": "Vista Lince",
+  "flavorEs": "Su aguda vista evita que le disminuya la Precisión.",
+  "effectEn": "Prevents accuracy from being lowered."
+ },
+ "hypercutter": {
+  "name": "Corte Fuerte",
+  "flavorEs": "Evita que el rival le baje el Ataque.",
+  "effectEn": "Prevents Attack from being lowered by other Pokémon."
+ },
+ "pickup": {
+  "name": "Recogida",
+  "flavorEs": "Puede recoger objetos que el rival haya usado, o bien otros que encuentre en plena aventura.",
+  "effectEn": "Picks up other Pokémon's used and Flung held items.  May also pick up an item after battle."
+ },
+ "truant": {
+  "name": "Ausente",
+  "flavorEs": "Al ejecutar un movimiento, descansará en el turno siguiente.",
+  "effectEn": "Skips every second turn."
+ },
+ "hustle": {
+  "name": "Entusiasmo",
+  "flavorEs": "Aumenta su Ataque, pero reduce su Precisión.",
+  "effectEn": "Strengthens physical moves to inflict 1.5× damage, but decreases their accuracy to 0.8×."
+ },
+ "cutecharm": {
+  "name": "Gran Encanto",
+  "flavorEs": "Puede causar enamoramiento al rival que lo toque.",
+  "effectEn": "Has a 30% chance of infatuating attacking Pokémon on contact."
+ },
+ "plus": {
+  "name": "Más",
+  "flavorEs": "Potencia su Ataque Especial si un Pokémon aliado tiene la habilidad Más o Menos.",
+  "effectEn": "Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."
+ },
+ "minus": {
+  "name": "Menos",
+  "flavorEs": "Potencia su Ataque Especial si un Pokémon aliado tiene la habilidad Más o Menos.",
+  "effectEn": "Increases Special Attack to 1.5× when a friendly Pokémon has Plus or Minus."
+ },
+ "forecast": {
+  "name": "Predicción",
+  "flavorEs": "Cambia a tipo Agua, Fuego o Hielo en función del tiempo atmosférico.",
+  "effectEn": "Changes Castform's type and form to match the weather."
+ },
+ "stickyhold": {
+  "name": "Viscosidad",
+  "flavorEs": "Los objetos se quedan pegados a su cuerpo, por lo que no pueden robárselos.",
+  "effectEn": "Prevents a held item from being removed by other Pokémon."
+ },
+ "shedskin": {
+  "name": "Mudar",
+  "flavorEs": "Puede curar sus problemas de estado al mudar la piel.",
+  "effectEn": "Has a 33% chance of curing any major status ailment after each turn."
+ },
+ "guts": {
+  "name": "Agallas",
+  "flavorEs": "Si sufre un problema de estado, se viene arriba y aumenta su Ataque.",
+  "effectEn": "Increases Attack to 1.5× with a major status ailment."
+ },
+ "marvelscale": {
+  "name": "Escama Especial",
+  "flavorEs": "Sube su Defensa si sufre un problema de estado.",
+  "effectEn": "Increases Defense to 1.5× with a major status ailment."
+ },
+ "liquidooze": {
+  "name": "Lodo Líquido",
+  "flavorEs": "Exuda una sustancia tóxica de intenso hedor que hiere a quienes intentan drenarle PS.",
+  "effectEn": "Damages opponents using leeching moves for as much as they would heal."
+ },
+ "overgrow": {
+  "name": "Espesura",
+  "flavorEs": "Potencia sus movimientos de tipo Planta cuando le quedan pocos PS.",
+  "effectEn": "Strengthens Grass moves to inflict 1.5× damage at 1/3 max HP or less."
+ },
+ "blaze": {
+  "name": "Mar Llamas",
+  "flavorEs": "Potencia sus movimientos de tipo Fuego cuando le quedan pocos PS.",
+  "effectEn": "Strengthens Fire moves to inflict 1.5× damage at 1/3 max HP or less."
+ },
+ "torrent": {
+  "name": "Torrente",
+  "flavorEs": "Potencia sus movimientos de tipo Agua cuando le quedan pocos PS.",
+  "effectEn": "Strengthens Water moves to inflict 1.5× damage at 1/3 max HP or less."
+ },
+ "swarm": {
+  "name": "Enjambre",
+  "flavorEs": "Potencia sus movimientos de tipo Bicho cuando le quedan pocos PS.",
+  "effectEn": "Strengthens Bug moves to inflict 1.5× damage at 1/3 max HP or less."
+ },
+ "rockhead": {
+  "name": "Cabeza Roca",
+  "flavorEs": "No puede dañarse con sus propios movimientos.",
+  "effectEn": "Protects against recoil damage."
+ },
+ "drought": {
+  "name": "Sequía",
+  "flavorEs": "Cuando entra en combate, el tiempo pasa a ser soleado.",
+  "effectEn": "Summons strong sunlight that lasts indefinitely upon entering battle."
+ },
+ "arenatrap": {
+  "name": "Trampa Arena",
+  "flavorEs": "Evita que el rival huya.",
+  "effectEn": "Prevents opponents from fleeing or switching out.  Eluded by Flying-types and Pokémon in the air."
+ },
+ "vitalspirit": {
+  "name": "Espíritu Vital",
+  "flavorEs": "Su determinación le impide quedarse dormido.",
+  "effectEn": "Prevents sleep."
+ },
+ "whitesmoke": {
+  "name": "Humo Blanco",
+  "flavorEs": "El humo blanco que lo protege evita que otros Pokémon le bajen las características.",
+  "effectEn": "Prevents stats from being lowered by other Pokémon."
+ },
+ "purepower": {
+  "name": "Energía Pura",
+  "flavorEs": "Duplica la potencia de sus ataques físicos gracias al yoga.",
+  "effectEn": "Doubles Attack in battle."
+ },
+ "shellarmor": {
+  "name": "Caparazón",
+  "flavorEs": "La robusta coraza que lo protege bloquea los golpes críticos.",
+  "effectEn": "Protects against critical hits."
+ },
+ "airlock": {
+  "name": "Bucle Aire",
+  "flavorEs": "Neutraliza todos los efectos del tiempo atmosférico.",
+  "effectEn": "Negates all effects of weather, but does not prevent the weather itself."
+ },
+ "tangledfeet": {
+  "name": "Tumbos",
+  "flavorEs": "Sube su Evasión si está confuso.",
+  "effectEn": "Doubles evasion when confused."
+ },
+ "motordrive": {
+  "name": "Electromotor",
+  "flavorEs": "Si le alcanza un movimiento de tipo Eléctrico, le sube la Velocidad en vez de sufrir daño.",
+  "effectEn": "Absorbs Electric moves, raising Speed one stage."
+ },
+ "rivalry": {
+  "name": "Rivalidad",
+  "flavorEs": "Si el objetivo es del mismo sexo, su competitividad le lleva a infligir más daño. Si es del sexo contrario, en cambio, el daño será menor.",
+  "effectEn": "Increases damage inflicted to 1.25× against Pokémon of the same gender, but decreases damage to 0.75× against the opposite gender."
+ },
+ "steadfast": {
+  "name": "Impasible",
+  "flavorEs": "Cada vez que se amedrenta sube su Velocidad, debido a su voluntad inquebrantable.",
+  "effectEn": "Raises Speed one stage upon flinching."
+ },
+ "snowcloak": {
+  "name": "Manto Níveo",
+  "flavorEs": "Sube la Evasión cuando graniza.",
+  "effectEn": "Increases evasion to 1.25× during hail.  Protects against hail damage."
+ },
+ "gluttony": {
+  "name": "Gula",
+  "flavorEs": "Cuando sus PS se ven reducidos a la mitad, engulle la baya que normalmente solo se comería cuando le quedasen pocos PS.",
+  "effectEn": "Makes the Pokémon eat any held Berry triggered by low HP below 1/2 its max HP."
+ },
+ "angerpoint": {
+  "name": "Irascible",
+  "flavorEs": "Si recibe un golpe crítico, monta en cólera y sube su Ataque hasta el máximo.",
+  "effectEn": "Raises Attack to the maximum of six stages upon receiving a critical hit."
+ },
+ "unburden": {
+  "name": "Liviano",
+  "flavorEs": "Sube su Velocidad si usa o pierde el objeto que lleva.",
+  "effectEn": "Doubles Speed upon using or losing a held item."
+ },
+ "heatproof": {
+  "name": "Ignífugo",
+  "flavorEs": "Su cuerpo, resistente al calor, reduce a la mitad el daño recibido por movimientos de tipo Fuego.",
+  "effectEn": "Halves damage from Fire moves and burns."
+ },
+ "simple": {
+  "name": "Simple",
+  "flavorEs": "Duplica los cambios en las características.",
+  "effectEn": "Doubles the Pokémon's stat modifiers.  These doubled modifiers are still capped at -6 or 6 stages."
+ },
+ "dryskin": {
+  "name": "Piel Seca",
+  "flavorEs": "Pierde PS si hace sol y los recupera si llueve o recibe un movimiento de tipo Agua. Los movimientos de tipo Fuego, por su parte, le hacen más daño de lo normal.",
+  "effectEn": "Causes 1/8 max HP in damage each turn during strong sunlight, but heals for 1/8 max HP during rain.  Increases damage from Fire moves to 1.25×, but absorbs Water moves, healing for 1/4 max HP."
+ },
+ "download": {
+  "name": "Descarga",
+  "flavorEs": "Compara la Defensa y la Defensa Especial del rival para ver cuál es inferior y aumenta su propio Ataque o Ataque Especial según sea lo más eficaz.",
+  "effectEn": "Raises the attack stat corresponding to the opponents' weaker defense one stage upon entering battle."
+ },
+ "ironfist": {
+  "name": "Puño Férreo",
+  "flavorEs": "Aumenta la potencia de los puñetazos.",
+  "effectEn": "Strengthens punch-based moves to 1.2× their power."
+ },
+ "poisonheal": {
+  "name": "Antídoto",
+  "flavorEs": "Si resulta envenenado, recupera PS en vez de perderlos.",
+  "effectEn": "Heals for 1/8 max HP after each turn when poisoned in place of damage."
+ },
+ "adaptability": {
+  "name": "Adaptable",
+  "flavorEs": "Potencia aún más los movimientos cuyo tipo coincida con el suyo.",
+  "effectEn": "Increases the same-type attack bonus from 1.5× to 2×."
+ },
+ "skilllink": {
+  "name": "Encadenado",
+  "flavorEs": "Ejecuta siempre los movimientos múltiples con el número máximo de golpes.",
+  "effectEn": "Extends two-to-five-hit moves and Triple Kick to their full length every time."
+ },
+ "hydration": {
+  "name": "Hidratación",
+  "flavorEs": "Cura los problemas de estado si está lloviendo.",
+  "effectEn": "Cures any major status ailment after each turn during rain."
+ },
+ "solarpower": {
+  "name": "Poder Solar",
+  "flavorEs": "Si hace sol, aumenta su Ataque Especial, pero pierde PS en cada turno.",
+  "effectEn": "Increases Special Attack to 1.5× but costs 1/8 max HP after each turn during strong sunlight."
+ },
+ "quickfeet": {
+  "name": "Pies Rápidos",
+  "flavorEs": "Aumenta la Velocidad si sufre problemas de estado.",
+  "effectEn": "Increases Speed to 1.5× with a major status ailment."
+ },
+ "normalize": {
+  "name": "Normalidad",
+  "flavorEs": "Hace que todos sus movimientos se vuelvan de tipo Normal y aumenten ligeramente su potencia.",
+  "effectEn": "Makes the Pokémon's moves all act Normal-type."
+ },
+ "sniper": {
+  "name": "Francotirador",
+  "flavorEs": "Potencia los golpes críticos que asesta aún más de lo normal.",
+  "effectEn": "Strengthens critical hits to inflict 3× damage rather than 2×."
+ },
+ "magicguard": {
+  "name": "Muro Mágico",
+  "flavorEs": "Solo recibe daño de ataques.",
+  "effectEn": "Protects against damage not directly caused by a move."
+ },
+ "noguard": {
+  "name": "Indefenso",
+  "flavorEs": "Al quedar ambos expuestos, tanto sus movimientos como los del rival acertarán siempre.",
+  "effectEn": "Ensures all moves used by and against the Pokémon hit."
+ },
+ "stall": {
+  "name": "Rezagado",
+  "flavorEs": "Ejecuta su movimiento tras todos los demás.",
+  "effectEn": "Makes the Pokémon move last within its move's priority bracket."
+ },
+ "technician": {
+  "name": "Experto",
+  "flavorEs": "Potencia sus movimientos más débiles.",
+  "effectEn": "Strengthens moves of 60 base power or less to 1.5× their power."
+ },
+ "leafguard": {
+  "name": "Defensa Hoja",
+  "flavorEs": "Evita los problemas de estado si hace sol.",
+  "effectEn": "Protects against major status ailments during strong sunlight."
+ },
+ "klutz": {
+  "name": "Zoquete",
+  "flavorEs": "No puede usar objetos equipados.",
+  "effectEn": "Prevents the Pokémon from using its held item in battle."
+ },
+ "moldbreaker": {
+  "name": "Rompemoldes",
+  "flavorEs": "Las habilidades del objetivo no afectan a los movimientos que emplea.",
+  "effectEn": "Bypasses targets' abilities if they could hinder or prevent a move."
+ },
+ "superluck": {
+  "name": "Afortunado",
+  "flavorEs": "Su buena suerte aumenta la probabilidad de asestar golpes críticos.",
+  "effectEn": "Raises moves' critical hit rates one stage."
+ },
+ "aftermath": {
+  "name": "Detonación",
+  "flavorEs": "Daña al agresor que le ha dado el golpe de gracia con un movimiento de contacto.",
+  "effectEn": "Damages the attacker for 1/4 its max HP when knocked out by a contact move."
+ },
+ "anticipation": {
+  "name": "Anticipación",
+  "flavorEs": "Prevé los movimientos peligrosos del rival.",
+  "effectEn": "Notifies all trainers upon entering battle if an opponent has a super-effective move, Self-Destruct, Explosion, or a one-hit KO move."
+ },
+ "forewarn": {
+  "name": "Alerta",
+  "flavorEs": "Indica el movimiento más potente del rival al entrar en combate.",
+  "effectEn": "Reveals the opponents' strongest move upon entering battle."
+ },
+ "unaware": {
+  "name": "Ignorante",
+  "flavorEs": "Pasa por alto las mejoras en las características del rival al atacar.",
+  "effectEn": "Ignores other Pokémon's stat modifiers for damage and accuracy calculation."
+ },
+ "tintedlens": {
+  "name": "Cromolente",
+  "flavorEs": "Potencia los movimientos que no son muy eficaces, que infligen ahora un daño normal.",
+  "effectEn": "Doubles damage inflicted with not-very-effective moves."
+ },
+ "filter": {
+  "name": "Filtro",
+  "flavorEs": "Mitiga el daño que le infligen los movimientos supereficaces.",
+  "effectEn": "Decreases damage taken from super-effective moves by 1/4."
+ },
+ "slowstart": {
+  "name": "Inicio Lento",
+  "flavorEs": "Baja a la mitad su Ataque y su Velocidad durante cinco turnos.",
+  "effectEn": "Halves Attack and Speed for five turns upon entering battle."
+ },
+ "scrappy": {
+  "name": "Intrépido",
+  "flavorEs": "Puede alcanzar a Pokémon de tipo Fantasma con movimientos de tipo Normal o Lucha.",
+  "effectEn": "Lets the Pokémon's Normal and Fighting moves hit Ghost Pokémon."
+ },
+ "stormdrain": {
+  "name": "Colector",
+  "flavorEs": "Atrae y neutraliza los movimientos de tipo Agua, que además le suben el Ataque Especial.",
+  "effectEn": "Redirects single-target Water moves to this Pokémon where possible.  Absorbs Water moves, raising Special Attack one stage."
+ },
+ "icebody": {
+  "name": "Gélido",
+  "flavorEs": "Recupera PS de forma gradual cuando hay tormentas de granizo.",
+  "effectEn": "Heals for 1/16 max HP after each turn during hail.  Protects against hail damage."
+ },
+ "solidrock": {
+  "name": "Roca Sólida",
+  "flavorEs": "Mitiga el daño que le infligen los movimientos supereficaces.",
+  "effectEn": "Decreases damage taken from super-effective moves by 1/4."
+ },
+ "snowwarning": {
+  "name": "Nevada",
+  "flavorEs": "Invoca una tormenta de granizo al entrar en combate.",
+  "effectEn": "Summons hail that lasts indefinitely upon entering battle."
+ },
+ "honeygather": {
+  "name": "Recogemiel",
+  "flavorEs": "Puede que encuentre Miel una vez concluido el combate.",
+  "effectEn": "The Pokémon may pick up Honey after battle."
+ },
+ "frisk": {
+  "name": "Cacheo",
+  "flavorEs": "Puede ver el objeto que lleva el rival al entrar en combate.",
+  "effectEn": "Reveals an opponent's held item upon entering battle."
+ },
+ "reckless": {
+  "name": "Audaz",
+  "flavorEs": "Potencia los movimientos que también dañan al usuario.",
+  "effectEn": "Strengthens recoil moves to 1.2× their power."
+ },
+ "multitype": {
+  "name": "Multitipo",
+  "flavorEs": "Cambia su tipo al de la tabla o al del Cristal Z que lleve.",
+  "effectEn": "Changes Arceus's type and form to match its held Plate."
+ },
+ "flowergift": {
+  "name": "Don Floral",
+  "flavorEs": "Si hace sol, aumenta su Ataque y su Defensa Especial, así como los de sus aliados.",
+  "effectEn": "Increases friendly Pokémon's Attack and Special Defense to 1.5× during strong sunlight."
+ },
+ "baddreams": {
+  "name": "Mal Sueño",
+  "flavorEs": "Inflige daño a cualquier rival que esté dormido.",
+  "effectEn": "Damages sleeping opponents for 1/8 their max HP after each turn."
+ },
+ "pickpocket": {
+  "name": "Hurto",
+  "flavorEs": "Si el rival usa un movimiento de contacto al atacar, le roba el objeto.",
+  "effectEn": "Steals attacking Pokémon's held items on contact."
+ },
+ "sheerforce": {
+  "name": "Potencia Bruta",
+  "flavorEs": "Sube la potencia de sus movimientos en detrimento de los efectos secundarios, que se ven anulados.",
+  "effectEn": "Strengthens moves with extra effects to 1.3× their power, but prevents their extra effects."
+ },
+ "contrary": {
+  "name": "Respondón",
+  "flavorEs": "Invierte los cambios en las características: bajan cuando les toca subir y suben cuando les toca bajar.",
+  "effectEn": "Inverts stat changes."
+ },
+ "unnerve": {
+  "name": "Nerviosismo",
+  "flavorEs": "Pone nervioso al rival y le impide usar bayas.",
+  "effectEn": "Prevents opposing Pokémon from eating held Berries."
+ },
+ "defiant": {
+  "name": "Competitivo",
+  "flavorEs": "Sube mucho su Ataque cuando el rival le baja las características.",
+  "effectEn": "Raises Attack two stages upon having any stat lowered."
+ },
+ "defeatist": {
+  "name": "Flaqueza",
+  "flavorEs": "Se debilita tanto cuando sus PS se ven reducidos a la mitad que su Ataque y su Ataque Especial bajan.",
+  "effectEn": "Halves Attack and Special Attack at 50% max HP or less."
+ },
+ "cursedbody": {
+  "name": "Cuerpo Maldito",
+  "flavorEs": "Puede anular el movimiento usado en su contra.",
+  "effectEn": "Has a 30% chance of Disabling any move that hits the Pokémon."
+ },
+ "healer": {
+  "name": "Alma Cura",
+  "flavorEs": "A veces cura los problemas de estado de un aliado.",
+  "effectEn": "Has a 30% chance of curing each adjacent ally of any major status ailment after each turn."
+ },
+ "friendguard": {
+  "name": "Compiescolta",
+  "flavorEs": "Reduce el daño que sufren los aliados.",
+  "effectEn": "Decreases all direct damage taken by friendly Pokémon to 0.75×."
+ },
+ "weakarmor": {
+  "name": "Armadura Frágil",
+  "flavorEs": "Al recibir daño de un ataque físico, le baja la Defensa, pero le sube mucho la Velocidad.",
+  "effectEn": "Raises Speed and lowers Defense by one stage each upon being hit by a physical move."
+ },
+ "heavymetal": {
+  "name": "Metal Pesado",
+  "flavorEs": "Duplica su peso.",
+  "effectEn": "Doubles the Pokémon's weight."
+ },
+ "lightmetal": {
+  "name": "Metal Liviano",
+  "flavorEs": "Reduce a la mitad su peso.",
+  "effectEn": "Halves the Pokémon's weight."
+ },
+ "multiscale": {
+  "name": "Multiescamas",
+  "flavorEs": "Reduce el daño que sufre si sus PS están al máximo.",
+  "effectEn": "Halves damage taken from full HP."
+ },
+ "toxicboost": {
+  "name": "Ímpetu Tóxico",
+  "flavorEs": "Aumenta la potencia de sus ataques físicos cuando está envenenado.",
+  "effectEn": "Increases Attack to 1.5× when poisoned."
+ },
+ "flareboost": {
+  "name": "Ímpetu Ardiente",
+  "flavorEs": "Aumenta la potencia de sus ataques especiales cuando sufre quemaduras.",
+  "effectEn": "Increases Special Attack to 1.5× when burned."
+ },
+ "harvest": {
+  "name": "Cosecha",
+  "flavorEs": "Puede reutilizar varias veces una misma baya.",
+  "effectEn": "Has a 50% chance of restoring a used Berry after each turn if the Pokémon has held no items in the meantime."
+ },
+ "telepathy": {
+  "name": "Telepatía",
+  "flavorEs": "Elude los ataques de los aliados durante el combate.",
+  "effectEn": "Protects against friendly Pokémon's damaging moves."
+ },
+ "moody": {
+  "name": "Veleta",
+  "flavorEs": "Una característica le sube mucho en cada turno, pero le baja otra.",
+  "effectEn": "Raises a random stat two stages and lowers another one stage after each turn."
+ },
+ "overcoat": {
+  "name": "Funda",
+  "flavorEs": "No le afectan las tormentas de arena, el granizo y los movimientos con polvos.",
+  "effectEn": "Protects against damage from weather."
+ },
+ "poisontouch": {
+  "name": "Toque Tóxico",
+  "flavorEs": "Puede envenenar al objetivo con solo tocarlo.",
+  "effectEn": "Has a 30% chance of poisoning target Pokémon upon contact."
+ },
+ "regenerator": {
+  "name": "Regeneración",
+  "flavorEs": "Recupera unos pocos PS al ser cambiado por otro Pokémon.",
+  "effectEn": "Heals for 1/3 max HP upon switching out."
+ },
+ "bigpecks": {
+  "name": "Sacapecho",
+  "flavorEs": "Impide que el rival le baje la Defensa.",
+  "effectEn": "Protects against Defense drops."
+ },
+ "sandrush": {
+  "name": "Ímpetu Arena",
+  "flavorEs": "Aumenta su Velocidad durante las tormentas de arena.",
+  "effectEn": "Doubles Speed during a sandstorm.  Protects against sandstorm damage."
+ },
+ "wonderskin": {
+  "name": "Piel Milagro",
+  "flavorEs": "Presenta una mayor resistencia ante los movimientos de estado.",
+  "effectEn": "Lowers incoming non-damaging moves' base accuracy to exactly 50%."
+ },
+ "analytic": {
+  "name": "Cálculo Final",
+  "flavorEs": "Aumenta la potencia de su movimiento si es el último en atacar.",
+  "effectEn": "Strengthens moves to 1.3× their power when moving last."
+ },
+ "illusion": {
+  "name": "Ilusión",
+  "flavorEs": "Adopta el aspecto del último Pokémon del equipo al entrar en combate para desconcertar al rival.",
+  "effectEn": "Takes the appearance of the last conscious party Pokémon upon being sent out until hit by a damaging move."
+ },
+ "imposter": {
+  "name": "Impostor",
+  "flavorEs": "Se transforma en el Pokémon que tiene enfrente.",
+  "effectEn": "Transforms upon entering battle."
+ },
+ "infiltrator": {
+  "name": "Allanamiento",
+  "flavorEs": "Ataca sorteando la barrera o el sustituto del rival.",
+  "effectEn": "Bypasses Light Screen, Reflect, and Safeguard."
+ },
+ "mummy": {
+  "name": "Momia",
+  "flavorEs": "Contagia la habilidad Momia al rival que entre en contacto con él.",
+  "effectEn": "Changes attacking Pokémon's abilities to Mummy on contact."
+ },
+ "moxie": {
+  "name": "Autoestima",
+  "flavorEs": "Al debilitar a un objetivo, su confianza se refuerza de tal manera que aumenta su Ataque.",
+  "effectEn": "Raises Attack one stage upon KOing a Pokémon."
+ },
+ "justified": {
+  "name": "Justiciero",
+  "flavorEs": "Si le alcanza un movimiento de tipo Siniestro, aumenta el Ataque debido a su integridad.",
+  "effectEn": "Raises Attack one stage upon taking damage from a Dark move."
+ },
+ "rattled": {
+  "name": "Cobardía",
+  "flavorEs": "Si le alcanza un movimiento de tipo Siniestro, Bicho o Fantasma, el miedo hace que le suba la Velocidad.",
+  "effectEn": "Raises Speed one stage upon being hit by a Dark, Ghost, or Bug move."
+ },
+ "magicbounce": {
+  "name": "Espejo Mágico",
+  "flavorEs": "Puede devolver los movimientos de estado lanzados por el rival, sin verse afectado por ellos.",
+  "effectEn": "Reflects most non-damaging moves back at their user."
+ },
+ "sapsipper": {
+  "name": "Herbívoro",
+  "flavorEs": "Neutraliza los movimientos de tipo Planta y sube su Ataque.",
+  "effectEn": "Absorbs Grass moves, raising Attack one stage."
+ },
+ "prankster": {
+  "name": "Bromista",
+  "flavorEs": "Sus movimientos de estado tienen prioridad alta.",
+  "effectEn": "Raises non-damaging moves' priority by one stage."
+ },
+ "sandforce": {
+  "name": "Poder Arena",
+  "flavorEs": "Potencia los movimientos de tipo Tierra, Acero y Roca durante las tormentas de arena.",
+  "effectEn": "Strengthens Rock, Ground, and Steel moves to 1.3× their power during a sandstorm.  Protects against sandstorm damage."
+ },
+ "ironbarbs": {
+  "name": "Punta Acero",
+  "flavorEs": "Inflige daño al rival si este le golpea con un movimiento de contacto.",
+  "effectEn": "Damages attacking Pokémon for 1/8 their max HP on contact."
+ },
+ "zenmode": {
+  "name": "Modo Daruma",
+  "flavorEs": "Cambia de forma si sus PS se ven reducidos a la mitad.",
+  "effectEn": "Changes Darmanitan's form after each turn depending on its HP: Zen Mode below 50% max HP, and Standard Mode otherwise."
+ },
+ "victorystar": {
+  "name": "Tinovictoria",
+  "flavorEs": "Sube su Precisión y la de sus aliados.",
+  "effectEn": "Increases moves' accuracy to 1.1× for friendly Pokémon."
+ },
+ "turboblaze": {
+  "name": "Turbollama",
+  "flavorEs": "Las habilidades del objetivo no afectan a los movimientos que emplea.",
+  "effectEn": "Bypasses targets' abilities if they could hinder or prevent moves."
+ },
+ "teravolt": {
+  "name": "Terravoltaje",
+  "flavorEs": "Las habilidades del objetivo no afectan a los movimientos que emplea.",
+  "effectEn": "Bypasses targets' abilities if they could hinder or prevent moves."
+ },
+ "aromaveil": {
+  "name": "Velo Aroma",
+  "flavorEs": "Se protege a sí mismo y a sus aliados de ataques que impiden elegir movimientos.",
+  "effectEn": "Protects allies against moves that affect their mental state."
+ },
+ "flowerveil": {
+  "name": "Velo Flor",
+  "flavorEs": "Evita que los Pokémon de tipo Planta aliados sufran problemas de estado o que les bajen sus características.",
+  "effectEn": "Protects friendly Grass Pokémon from having their stats lowered by other Pokémon."
+ },
+ "cheekpouch": {
+  "name": "Carrillo",
+  "flavorEs": "Recupera PS al comer cualquier baya.",
+  "effectEn": "Restores HP upon eating a Berry, in addition to the Berry's effect."
+ },
+ "protean": {
+  "name": "Mutatipo",
+  "flavorEs": "Cambia su tipo al del movimiento que va a usar.",
+  "effectEn": "Changes the bearer's type to match each move it uses."
+ },
+ "furcoat": {
+  "name": "Pelaje Recio",
+  "flavorEs": "Reduce a la mitad el daño que recibe de ataques físicos del rival.",
+  "effectEn": "Halves damage from physical attacks."
+ },
+ "magician": {
+  "name": "Prestidigitador",
+  "flavorEs": "Roba el objeto del Pokémon al que alcance con un movimiento.",
+  "effectEn": "Steals the target's held item when the bearer uses a damaging move."
+ },
+ "bulletproof": {
+  "name": "Antibalas",
+  "flavorEs": "No le afectan las bombas ni algunos proyectiles.",
+  "effectEn": "Protects against bullet, ball, and bomb-based moves."
+ },
+ "competitive": {
+  "name": "Tenacidad",
+  "flavorEs": "Aumenta mucho su Ataque Especial cuando el rival le baja cualquiera de sus características.",
+  "effectEn": "Raises Special Attack by two stages upon having any stat lowered."
+ },
+ "strongjaw": {
+  "name": "Mandíbula Fuerte",
+  "flavorEs": "Su robusta mandíbula le confiere una mordedura potente.",
+  "effectEn": "Strengthens biting moves to 1.5× their power."
+ },
+ "refrigerate": {
+  "name": "Piel Helada",
+  "flavorEs": "Convierte los movimientos de tipo Normal en tipo Hielo y aumenta ligeramente su potencia.",
+  "effectEn": "Turns the bearer's Normal moves into Ice moves and strengthens them to 1.3× their power."
+ },
+ "sweetveil": {
+  "name": "Velo Dulce",
+  "flavorEs": "No cae dormido y evita también que sus aliados se duerman.",
+  "effectEn": "Prevents friendly Pokémon from sleeping."
+ },
+ "stancechange": {
+  "name": "Cambio Táctico",
+  "flavorEs": "Adopta la Forma Filo al lanzar un ataque, o bien la Forma Escudo si usa el movimiento Escudo Real.",
+  "effectEn": "Changes Aegislash to Blade Forme before using a damaging move, or Shield Forme before using King’s Shield."
+ },
+ "galewings": {
+  "name": "Alas Vendaval",
+  "flavorEs": "Da prioridad a los movimientos de tipo Volador si sus PS están al máximo.",
+  "effectEn": "Raises Flying moves' priority by one stage."
+ },
+ "megalauncher": {
+  "name": "Megadisparador",
+  "flavorEs": "Aumenta la potencia de algunos movimientos de pulsos y auras.",
+  "effectEn": "Strengthens aura and pulse moves to 1.5× their power."
+ },
+ "grasspelt": {
+  "name": "Manto Frondoso",
+  "flavorEs": "Aumenta su Defensa si hay un campo de hierba en el terreno de combate.",
+  "effectEn": "Boosts Defense while Grassy Terrain is in effect."
+ },
+ "symbiosis": {
+  "name": "Simbiosis",
+  "flavorEs": "Pasa su objeto a un aliado que ya haya utilizado el suyo.",
+  "effectEn": "Passes the bearer's held item to an ally when the ally uses up its item."
+ },
+ "toughclaws": {
+  "name": "Garra Dura",
+  "flavorEs": "Aumenta la potencia de los movimientos de contacto.",
+  "effectEn": "Strengthens moves that make contact to 1.33× their power."
+ },
+ "pixilate": {
+  "name": "Piel Feérica",
+  "flavorEs": "Convierte los movimientos de tipo Normal en tipo Hada y aumenta ligeramente su potencia.",
+  "effectEn": "Turns the bearer's Normal moves into Fairy moves and strengthens them to 1.3× their power."
+ },
+ "gooey": {
+  "name": "Baba",
+  "flavorEs": "Baja la Velocidad del rival cuando este le ataca con un movimiento de contacto.",
+  "effectEn": "Lowers attacking Pokémon's Speed by one stage on contact."
+ },
+ "aerilate": {
+  "name": "Piel Celeste",
+  "flavorEs": "Convierte los movimientos de tipo Normal en tipo Volador y aumenta ligeramente su potencia.",
+  "effectEn": "Turns the bearer's Normal moves into Flying moves and strengthens them to 1.3× their power."
+ },
+ "parentalbond": {
+  "name": "Amor Filial",
+  "flavorEs": "Une fuerzas con su cría y ataca dos veces.",
+  "effectEn": "Lets the bearer hit twice with damaging moves.  The second hit has half power."
+ },
+ "darkaura": {
+  "name": "Aura Oscura",
+  "flavorEs": "Aumenta la potencia de todos los movimientos de tipo Siniestro.",
+  "effectEn": "Strengthens Dark moves to 1.33× their power for all friendly and opposing Pokémon."
+ },
+ "fairyaura": {
+  "name": "Aura Feérica",
+  "flavorEs": "Aumenta la potencia de todos los movimientos de tipo Hada.",
+  "effectEn": "Strengthens Fairy moves to 1.33× their power for all friendly and opposing Pokémon."
+ },
+ "aurabreak": {
+  "name": "Rompeaura",
+  "flavorEs": "Invierte los efectos de las auras, por lo que baja la potencia de ciertos movimientos en vez de subirla.",
+  "effectEn": "Makes Dark Aura and Fairy Aura weaken moves of their respective types."
+ },
+ "primordialsea": {
+  "name": "Mar del Albor",
+  "flavorEs": "Altera el clima para anular los ataques de tipo Fuego.",
+  "effectEn": "Creates heavy rain, which has all the properties of Rain Dance, cannot be replaced, and causes damaging Fire moves to fail."
+ },
+ "desolateland": {
+  "name": "Tierra del Ocaso",
+  "flavorEs": "Altera el clima para anular los ataques de tipo Agua.",
+  "effectEn": "Creates extremely harsh sunlight, which has all the properties of Sunny Day, cannot be replaced, and causes damaging Water moves to fail."
+ },
+ "deltastream": {
+  "name": "Ráfaga Delta",
+  "flavorEs": "Altera el clima para anular las vulnerabilidades del tipo Volador.",
+  "effectEn": "Creates a mysterious air current, which cannot be replaced and causes moves to never be super effective against Flying Pokémon."
+ },
+ "stamina": {
+  "name": "Firmeza",
+  "flavorEs": "Aumenta su Defensa al recibir un ataque.",
+  "effectEn": "Raises this Pokémon's Defense by one stage when it takes damage from a move."
+ },
+ "wimpout": {
+  "name": "Huida",
+  "flavorEs": "Se asusta y abandona el terreno de combate cuando sus PS se ven reducidos a la mitad.",
+  "effectEn": "This Pokémon automatically switches out when its HP drops below half."
+ },
+ "emergencyexit": {
+  "name": "Retirada",
+  "flavorEs": "Abandona el terreno de combate cuando sus PS se ven reducidos a la mitad para evitar males mayores.",
+  "effectEn": "This Pokémon automatically switches out when its HP drops below half."
+ },
+ "watercompaction": {
+  "name": "Hidrorrefuerzo",
+  "flavorEs": "Aumenta mucho su Defensa si le alcanza un movimiento de tipo Agua.",
+  "effectEn": "Raises this Pokémon's Defense by two stages when it's hit by a Water move."
+ },
+ "merciless": {
+  "name": "Ensañamiento",
+  "flavorEs": "Hace que sus movimientos asesten siempre un golpe crítico si el rival está envenenado.",
+  "effectEn": "This Pokémon's moves critical hit against poisoned targets."
+ },
+ "shieldsdown": {
+  "name": "Escudo Limitado",
+  "flavorEs": "Rompe su coraza cuando sus PS se ven reducidos a la mitad y adopta una forma ofensiva.",
+  "effectEn": "Transforms this Minior between Core Form and Meteor Form.  Prevents major status ailments and drowsiness while in Meteor Form."
+ },
+ "stakeout": {
+  "name": "Vigilante",
+  "flavorEs": "Si el objetivo de su ataque es sustituido por otro, duplica el daño que infligirá.",
+  "effectEn": "This Pokémon's moves have double power against Pokémon that switched in this turn."
+ },
+ "waterbubble": {
+  "name": "Pompa",
+  "flavorEs": "Reduce el daño que le provocan los movimientos de tipo Fuego y es inmune a las quemaduras.",
+  "effectEn": "Halves damage from Fire moves, doubles damage of Water moves, and prevents burns."
+ },
+ "steelworker": {
+  "name": "Acero Templado",
+  "flavorEs": "Potencia los movimientos de tipo Acero.",
+  "effectEn": "This Pokémon's Steel moves have 1.5× power."
+ },
+ "berserk": {
+  "name": "Cólera",
+  "flavorEs": "Aumenta su Ataque Especial si sus PS se ven reducidos a la mitad debido a algún ataque.",
+  "effectEn": "Raises this Pokémon's Special Attack by one stage every time its HP drops below half."
+ },
+ "slushrush": {
+  "name": "Quitanieves",
+  "flavorEs": "Aumenta su Velocidad si está granizando.",
+  "effectEn": "During Hail, this Pokémon has double Speed."
+ },
+ "longreach": {
+  "name": "Remoto",
+  "flavorEs": "Puede usar cualquier movimiento sin entrar en contacto con el rival.",
+  "effectEn": "This Pokémon's moves do not make contact."
+ },
+ "liquidvoice": {
+  "name": "Voz Fluida",
+  "flavorEs": "Hace que todos sus movimientos que usan sonido pasen a ser de tipo Agua.",
+  "effectEn": "Sound-based moves become Water-type."
+ },
+ "triage": {
+  "name": "Primer Auxilio",
+  "flavorEs": "Da prioridad a los movimientos que restauran PS.",
+  "effectEn": "This Pokémon's healing moves have their priority increased by 3."
+ },
+ "galvanize": {
+  "name": "Piel Eléctrica",
+  "flavorEs": "Convierte los movimientos de tipo Normal en tipo Eléctrico y aumenta ligeramente su potencia.",
+  "effectEn": "This Pokémon's Normal moves are Electric and have their power increased to 1.2×."
+ },
+ "surgesurfer": {
+  "name": "Cola Surf",
+  "flavorEs": "Duplica su Velocidad si hay un campo eléctrico en el terreno de combate.",
+  "effectEn": "Doubles this Pokémon's Speed on Electric Terrain."
+ },
+ "schooling": {
+  "name": "Banco",
+  "flavorEs": "Forma bancos con sus congéneres cuando tiene muchos PS, lo cual le otorga más fuerza. Cuando le quedan pocos PS, el banco se dispersa.",
+  "effectEn": "Wishiwashi becomes Schooling Form when its HP is 25% or higher."
+ },
+ "disguise": {
+  "name": "Disfraz",
+  "flavorEs": "Puede eludir un ataque valiéndose de la tela que le cubre el cuerpo una vez por combate.",
+  "effectEn": "Prevents the first instance of battle damage."
+ },
+ "battlebond": {
+  "name": "Fuerte Afecto",
+  "flavorEs": "Al derrotar a un rival, los vínculos con su Entrenador se refuerzan y se convierte en Greninja Ash. Su Shuriken de Agua también se ve potenciado.",
+  "effectEn": "Transforms this Pokémon into Ash-Greninja after fainting an opponent.  Water Shuriken's power is 20 and always hits three times."
+ },
+ "powerconstruct": {
+  "name": "Agrupamiento",
+  "flavorEs": "Cuando sus PS se ven reducidos a la mitad, las células se reagrupan y adopta su Forma Completa.",
+  "effectEn": "Transforms 10% or 50% Zygarde into Complete Forme when its HP is below 50%."
+ },
+ "corrosion": {
+  "name": "Corrosión",
+  "flavorEs": "Puede envenenar incluso a rivales de tipo Acero o Veneno.",
+  "effectEn": "This Pokémon can inflict poison on Poison and Steel Pokémon."
+ },
+ "comatose": {
+  "name": "Letargo Perenne",
+  "flavorEs": "No despierta jamás de su profundo letargo e incluso ataca dormido.",
+  "effectEn": "This Pokémon always  acts as though it were Asleep."
+ },
+ "queenlymajesty": {
+  "name": "Regia Presencia",
+  "flavorEs": "Intimida al objetivo y le impide usar movimientos con prioridad.",
+  "effectEn": "Opposing Pokémon cannot use priority attacks."
+ },
+ "innardsout": {
+  "name": "Revés",
+  "flavorEs": "Al caer debilitado, inflige al rival un daño equivalente a los PS que le quedaran.",
+  "effectEn": "When this Pokémon faints from an opponent's move, that opponent takes damage equal to the HP this Pokémon had remaining."
+ },
+ "dancer": {
+  "name": "Pareja de Baile",
+  "flavorEs": "Puede copiar inmediatamente cualquier movimiento de baile que haya usado otro Pokémon presente en el combate.",
+  "effectEn": "Whenever another Pokémon uses a dance move, this Pokémon will use the same move immediately afterwards."
+ },
+ "battery": {
+  "name": "Batería",
+  "flavorEs": "Potencia los ataques especiales de los aliados.",
+  "effectEn": "Ally Pokémon's moves have their power increased to 1.3×."
+ },
+ "fluffy": {
+  "name": "Peluche",
+  "flavorEs": "Reduce a la mitad el daño provocado por los movimientos de contacto, pero duplica el infligido por los de tipo Fuego.",
+  "effectEn": "Damage from contact moves is halved.  Damage from Fire moves is doubled."
+ },
+ "dazzling": {
+  "name": "Cuerpo Vívido",
+  "flavorEs": "Desconcierta al rival y le impide utilizar movimientos con prioridad en su contra.",
+  "effectEn": "Opposing Pokémon cannot use priority attacks."
+ },
+ "soulheart": {
+  "name": "Coránima",
+  "flavorEs": "Aumenta su Ataque Especial cada vez que un Pokémon cae debilitado.",
+  "effectEn": "This Pokémon's Special Attack rises by one stage every time any Pokémon faints."
+ },
+ "tanglinghair": {
+  "name": "Rizos Rebeldes",
+  "flavorEs": "Baja la Velocidad del rival cuando este le ataca con un movimiento de contacto.",
+  "effectEn": "When this Pokémon takes regular damage from a contact move, the attacking Pokémon's Speed lowers by one stage."
+ },
+ "receiver": {
+  "name": "Receptor",
+  "flavorEs": "Adquiere la habilidad de un aliado debilitado.",
+  "effectEn": "When an ally faints, this Pokémon gains its Ability."
+ },
+ "powerofalchemy": {
+  "name": "Reacción Química",
+  "flavorEs": "Reacciona copiando la habilidad de un aliado debilitado.",
+  "effectEn": "When an ally faints, this Pokémon gains its Ability."
+ },
+ "beastboost": {
+  "name": "Ultraimpulso",
+  "flavorEs": "Si derrota a un rival en ese turno, aumenta su característica más fuerte.",
+  "effectEn": "Raises this Pokémon's highest stat by one stage when it faints another Pokémon."
+ },
+ "rkssystem": {
+  "name": "Sistema Alfa",
+  "flavorEs": "Cambia su tipo según el disco que lleve instalado.",
+  "effectEn": "Changes this Pokémon's type to match its held Memory."
+ },
+ "electricsurge": {
+  "name": "Electrogénesis",
+  "flavorEs": "Crea un campo eléctrico al entrar en combate.",
+  "effectEn": "When this Pokémon enters battle, it changes the terrain to Electric Terrain."
+ },
+ "psychicsurge": {
+  "name": "Psicogénesis",
+  "flavorEs": "Crea un campo psíquico al entrar en combate.",
+  "effectEn": "When this Pokémon enters battle, it changes the terrain to Psychic Terrain."
+ },
+ "mistysurge": {
+  "name": "Nebulogénesis",
+  "flavorEs": "Crea un campo de niebla al entrar en combate.",
+  "effectEn": "When this Pokémon enters battle, it changes the terrain to Misty Terrain."
+ },
+ "grassysurge": {
+  "name": "Herbogénesis",
+  "flavorEs": "Crea un campo de hierba al entrar en combate.",
+  "effectEn": "When this Pokémon enters battle, it changes the terrain to Grassy Terrain."
+ },
+ "fullmetalbody": {
+  "name": "Guardia Metálica",
+  "flavorEs": "Evita que bajen sus características a causa de movimientos o habilidades de otros Pokémon.",
+  "effectEn": "Other Pokémon cannot lower this Pokémon's stats."
+ },
+ "shadowshield": {
+  "name": "Guardia Espectro",
+  "flavorEs": "Reduce el daño que sufre si sus PS están al máximo.",
+  "effectEn": "When this Pokémon has full HP, regular damage from moves is halved."
+ },
+ "prismarmor": {
+  "name": "Armadura Prisma",
+  "flavorEs": "Mitiga el daño que le infligen los movimientos supereficaces.",
+  "effectEn": "Reduces super-effective damage to 0.75×."
+ },
+ "neuroforce": {
+  "name": "Fuerza Cerebral",
+  "flavorEs": "Potencia los ataques supereficaces.",
+  "effectEn": "Increases super-effective damage dealt to 1.25×."
+ },
+ "intrepidsword": {
+  "name": "Espada Indómita",
+  "flavorEs": "Aumenta su Ataque al entrar en combate.",
+  "effectEn": "Boosts Attack in battle."
+ },
+ "dauntlessshield": {
+  "name": "Escudo Recio",
+  "flavorEs": "Aumenta su Defensa al entrar en combate.",
+  "effectEn": "Boosts Defense in battle."
+ },
+ "libero": {
+  "name": "Líbero",
+  "flavorEs": "Cambia su tipo al del movimiento que va a usar.",
+  "effectEn": "Libero changes the Pokémon's type to that of its previously used attack."
+ },
+ "ballfetch": {
+  "name": "Recogebolas",
+  "flavorEs": "Si no lleva equipado ningún objeto, recupera la Poké Ball del primer intento de captura fallido.",
+  "effectEn": "If the Pokémon is not holding an item, it will fetch the Poké Ball from the first failed throw of the battle."
+ },
+ "cottondown": {
+  "name": "Pelusa",
+  "flavorEs": "Al ser alcanzado por un ataque, suelta una pelusa de algodón que reduce la Velocidad de todos los demás Pokémon.",
+  "effectEn": "When Ignores moves and abilities that draw in moves."
+ },
+ "propellertail": {
+  "name": "Hélice Caudal",
+  "flavorEs": "Impide que el rival pueda atraer ataques hacia sí mismo por efecto de su habilidad o sus movimientos.",
+  "effectEn": "Ignores moves and abilities that draw in moves."
+ },
+ "mirrorarmor": {
+  "name": "Coraza Reflejo",
+  "flavorEs": "Refleja los efectos que reducen las características.",
+  "effectEn": "Reflects any stat-lowering effects."
+ },
+ "gulpmissile": {
+  "name": "Tragamisil",
+  "flavorEs": "Tras usar Surf o Buceo, emerge con una presa en la boca. Al recibir daño, ataca escupiéndola al rival.",
+  "effectEn": "If a Cramorant with Gulp Missile uses Surf or Dive, it catches prey and changes its form depending on its remaining HP."
+ },
+ "stalwart": {
+  "name": "Acérrimo",
+  "flavorEs": "Impide que el rival pueda atraer ataques hacia sí mismo por efecto de su habilidad o sus movimientos.",
+  "effectEn": "Ignores moves and abilities that draw in moves."
+ },
+ "steamengine": {
+  "name": "Combustible",
+  "flavorEs": "Si le alcanza un movimiento de tipo Fuego o Agua, le sube muchísimo la Velocidad.",
+  "effectEn": "Boosts the Speed stat drastically when the Pokémon is hit by a Fire- or Water-type move."
+ },
+ "punkrock": {
+  "name": "Punk Rock",
+  "flavorEs": "Potencia los movimientos que usan sonido y reduce a la mitad el daño que le infligen dichos movimientos.",
+  "effectEn": "Boosts sound-based moves and halves damage from the same moves."
+ },
+ "sandspit": {
+  "name": "Expulsarena",
+  "flavorEs": "Provoca una tormenta de arena al recibir un ataque.",
+  "effectEn": "Creates a sandstorm when hit by an attack."
+ },
+ "icescales": {
+  "name": "Escama de Hielo",
+  "flavorEs": "Las gélidas escamas que protegen su cuerpo reducen a la mitad el daño que le infligen los ataques especiales.",
+  "effectEn": "Halves damage from Special moves."
+ },
+ "ripen": {
+  "name": "Maduración",
+  "flavorEs": "Hace madurar las bayas, por lo que duplica sus efectos.",
+  "effectEn": "Doubles the effect of berries."
+ },
+ "iceface": {
+  "name": "Cara de Hielo",
+  "flavorEs": "Absorbe el daño de un ataque físico con el hielo de la cabeza, tras lo cual cambia de forma. El hielo se regenerará la próxima vez que granice.",
+  "effectEn": "The Pokémon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokémon’s appearance. The ice will be restored when it snows."
+ },
+ "powerspot": {
+  "name": "Fuente Energía",
+  "flavorEs": "Potencia los movimientos de los Pokémon adyacentes.",
+  "effectEn": "Just being next to the Pokémon powers up moves."
+ },
+ "mimicry": {
+  "name": "Mimetismo",
+  "flavorEs": "Cambia su tipo según el campo que haya en el terreno de combate.",
+  "effectEn": "Changes type depending on the terrain."
+ },
+ "screencleaner": {
+  "name": "Antibarrera",
+  "flavorEs": "Anula los efectos de Pantalla de Luz, Reflejo y Velo Aurora tanto de rivales como de aliados al entrar en combate.",
+  "effectEn": "Nullifies effects of Light Screen, Reflect, and Aurora Veil."
+ },
+ "steelyspirit": {
+  "name": "Alma Acerada",
+  "flavorEs": "Potencia los movimientos de tipo Acero de los aliados.",
+  "effectEn": "Powers up ally Pokémon's Steel-type moves."
+ },
+ "perishbody": {
+  "name": "Cuerpo Mortal",
+  "flavorEs": "Si le alcanza un movimiento de contacto, se debilitará al cabo de 3 turnos, así como su agresor, a menos que abandonen el terreno de combate.",
+  "effectEn": "When hit by a move that makes direct contact, the Pokémon and the attacker will faint after three turns unless they switch out of battle."
+ },
+ "wanderingspirit": {
+  "name": "Alma Errante",
+  "flavorEs": "Si le alcanza un movimiento de contacto, intercambia su habilidad con la del agresor.",
+  "effectEn": "Swaps abilities with opponents on contact."
+ },
+ "gorillatactics": {
+  "name": "Monotema",
+  "flavorEs": "Potencia su Ataque, pero solo puede usar el primer movimiento escogido.",
+  "effectEn": "Boosts the Pokémon's Attack stat but only allows the use of the first selected move."
+ },
+ "neutralizinggas": {
+  "name": "Gas Reactivo",
+  "flavorEs": "Anula los efectos de las habilidades de los demás Pokémon presentes mientras esté en el terreno de combate.",
+  "effectEn": "Neutralizes abilities of all Pokémon in battle."
+ },
+ "pastelveil": {
+  "name": "Velo Pastel",
+  "flavorEs": "Se protege a sí mismo y a sus aliados del envenenamiento.",
+  "effectEn": "Prevents the Pokémon and its allies from being poisoned."
+ },
+ "hungerswitch": {
+  "name": "Mutapetito",
+  "flavorEs": "Alterna entre su Forma Saciada y Forma Voraz al final de cada turno.",
+  "effectEn": "Causes Morpeko to change its form each turn, alternating between Full Belly Mode and Hangry Mode"
+ },
+ "quickdraw": {
+  "name": "Mano Rápida",
+  "flavorEs": "A veces, puede atacar el primero.",
+  "effectEn": "Enables the Pokémon to move first occasionally."
+ },
+ "unseenfist": {
+  "name": "Puño Invisible",
+  "flavorEs": "Si usa un movimiento de contacto, puede infligir daño al objetivo aunque este se proteja.",
+  "effectEn": "Contact moves can strike through Protect/Detect."
+ },
+ "curiousmedicine": {
+  "name": "Medicina Extraña",
+  "flavorEs": "Al entrar en combate, rezuma una substancia medicinal por la caracola que revierte los cambios en las características de los aliados.",
+  "effectEn": "Resets all stat changes upon entering battlefield."
+ },
+ "transistor": {
+  "name": "Transistor",
+  "flavorEs": "Potencia los movimientos de tipo Eléctrico.",
+  "effectEn": "Powers up Electric-type moves."
+ },
+ "dragonsmaw": {
+  "name": "Mandíbula Dragón",
+  "flavorEs": "Potencia los movimientos de tipo Dragón.",
+  "effectEn": "Powers up Dragon-type moves."
+ },
+ "chillingneigh": {
+  "name": "Relincho Blanco",
+  "flavorEs": "Al derrotar a un objetivo, emite un relincho gélido y aumenta su Ataque.",
+  "effectEn": "Boosts Attack after knocking out a Pokémon."
+ },
+ "grimneigh": {
+  "name": "Relincho Negro",
+  "flavorEs": "Al derrotar a un objetivo, emite un relincho aterrador y aumenta su Ataque Especial.",
+  "effectEn": "Boosts Special Attack after knocking out a Pokémon."
+ },
+ "asoneglastrier": {
+  "name": "Unidad Ecuestre",
+  "flavorEs": "El Pokémon tiene dos habilidades: Relincho Blanco de Glastrier y Nerviosismo de Calyrex.",
+  "effectEn": "Combination of the Unnerve and Chilling Neigh Abilities."
+ },
+ "asonespectrier": {
+  "name": "Unidad Ecuestre",
+  "flavorEs": "El Pokémon tiene dos habilidades: Relincho Negro de Spectrier y Nerviosismo de Calyrex.",
+  "effectEn": "Combination of the Unnerve and Grim Neigh Abilities."
+ },
+ "lingeringaroma": {
+  "name": "Olor Persistente",
+  "effectEn": "Contact changes the attacker's Ability to Lingering Aroma."
+ },
+ "seedsower": {
+  "name": "Disemillar",
+  "effectEn": "Turns the ground into Grassy Terrain when the Pokémon is hit by an attack."
+ },
+ "thermalexchange": {
+  "name": "Termoconversión",
+  "effectEn": "Raises Attack when hit by a Fire-type move. Cannot be burned."
+ },
+ "angershell": {
+  "name": "Coraza Ira",
+  "effectEn": "When the Pokémon's HP drops below half, Anger Shell lowers its Defense and Special Defense but its Attack, Special Attack and Speed are raised."
+ },
+ "purifyingsalt": {
+  "name": "Sal Purificadora",
+  "effectEn": "Protects from status conditions and halves damage from Ghost-type moves."
+ },
+ "wellbakedbody": {
+  "name": "Cuerpo Horneado",
+  "effectEn": "Immune to Fire-type moves, and Defense is sharply boosted."
+ },
+ "windrider": {
+  "name": "Surcavientos",
+  "effectEn": "Gives immunity to wind moves, and causes the Pokémon's Attack to increase by one stage when hit by one."
+ },
+ "guarddog": {
+  "name": "Perro Guardián",
+  "effectEn": "Boosts Attack if intimidated, and prevents being forced to switch out."
+ },
+ "rockypayload": {
+  "name": "Transportarrocas",
+  "effectEn": "Powers up Rock-type moves."
+ },
+ "windpower": {
+  "name": "Energía Eólica",
+  "effectEn": "When hit by a wind move, the power of the next Electric-type move it uses is doubled."
+ },
+ "zerotohero": {
+  "name": "Cambio Heroico",
+  "effectEn": "Transforms into its Hero Form when switching out."
+ },
+ "commander": {
+  "name": "Comandar",
+  "effectEn": "Goes inside the mouth of an ally Dondozo if one is on the field."
+ },
+ "electromorphosis": {
+  "name": "Dinamo",
+  "effectEn": "When hit by an attack, the power of the next Electric-type move it uses is doubled."
+ },
+ "protosynthesis": {
+  "name": "Paleosíntesis",
+  "effectEn": "Raises highest stat in harsh sunlight, or if holding Booster Energy."
+ },
+ "quarkdrive": {
+  "name": "Carga Cuark",
+  "effectEn": "Raises highest stat on Electric Terrain, or if holding Booster Energy."
+ },
+ "goodasgold": {
+  "name": "Cuerpo Áureo",
+  "effectEn": "Gives immunity to status moves."
+ },
+ "vesselofruin": {
+  "name": "Caldero Debacle",
+  "effectEn": "Lowers Special Attack of all Pokémon except itself."
+ },
+ "swordofruin": {
+  "name": "Espada Debacle",
+  "effectEn": "Lowers Defense of all Pokémon except itself."
+ },
+ "tabletsofruin": {
+  "name": "Tablilla Debacle",
+  "effectEn": "Lowers Attack of all Pokémon except itself."
+ },
+ "beadsofruin": {
+  "name": "Abalorio Debacle",
+  "effectEn": "Lowers Special Defense of all Pokémon except itself."
+ },
+ "orichalcumpulse": {
+  "name": "Latido Oricalco",
+  "effectEn": "Turns the sunlight harsh when entering battle, and boosts Attack while active."
+ },
+ "hadronengine": {
+  "name": "Motor Hadrónico",
+  "effectEn": "Creates an Electric Terrain when entering battle, and boosts Special Attack while active."
+ },
+ "opportunist": {
+  "name": "Oportunista",
+  "effectEn": "Copies stat boosts by the opponent."
+ },
+ "cudchew": {
+  "name": "Rumia",
+  "effectEn": "Causes the Pokémon to reuse an already consumed Berry at the end of the next turn."
+ },
+ "sharpness": {
+  "name": "Cortante",
+  "effectEn": "Powers up slicing moves."
+ },
+ "supremeoverlord": {
+  "name": "General Supremo",
+  "effectEn": "Attack and Special Attack are boosted for each party Pokémon that has been defeated."
+ },
+ "costar": {
+  "name": "Unísono",
+  "effectEn": "Copies ally's stat changes on entering battle."
+ },
+ "toxicdebris": {
+  "name": "Capa Tóxica",
+  "effectEn": "Scatters poison spikes at the feet of the opposing team when the Pokémon takes damage from physical moves."
+ },
+ "armortail": {
+  "name": "Cola Armadura",
+  "effectEn": "Prevents the opponent from using any moves that have priority, such as Quick Attack."
+ },
+ "eartheater": {
+  "name": "Geofagia",
+  "effectEn": "Restores HP when hit by a Ground-type move."
+ },
+ "myceliummight": {
+  "name": "Poder Fúngico",
+  "effectEn": "Status moves go last, but are not affected by the opponent's ability."
+ },
+ "mindseye": {
+  "name": "Ojo Mental",
+  "effectEn": "The Pokémon ignores changes to opponents' evasiveness, its accuracy can't be lowered, and it can hit Ghost types with Normal- and Fighting-type moves."
+ },
+ "supersweetsyrup": {
+  "name": "Néctar Dulce",
+  "effectEn": "Once per battle, when a Pokémon with Supersweet Syrup enters the battle, it lowers the evasion stat of all adjacent opponents by one stage."
+ },
+ "hospitality": {
+  "name": "Hospitalidad",
+  "effectEn": "When a Pokémon with Hospitality enters a battle, it restores HP for an ally by 25%."
+ },
+ "toxicchain": {
+  "name": "Cadena Tóxica",
+  "effectEn": "May cause bad poisoning when the Pokémon hits an opponent with a move."
+ },
+ "embodyaspect": {
+  "name": "Evocarrecuerdos",
+  "effectEn": "Embody Aspect boosts a particular stat, depending on the form of a Terastallized Ogerpon"
+ },
+ "terashift": {
+  "name": "Teracambio",
+  "effectEn": "When Terapagos enters the battle, it turns into its Terastal Form until the end of the battle."
+ },
+ "terashell": {
+  "name": "Teracaparazón",
+  "effectEn": "All damage-dealing moves that hit the Pokémon when its HP is full will not be very effective."
+ },
+ "teraformzero": {
+  "name": "Teraformación 0",
+  "effectEn": "As soon as Terapagos assumes its Stellar Form, it will immediately neutralize weather and terrain effects."
+ },
+ "poisonpuppeteer": {
+  "name": "Títere Tóxico",
+  "effectEn": "Pokémon poisoned by Pecharunt's moves will also become confused."
+ },
+ "piercingdrill": {
+  "name": "Piercing Drill",
+  "flavorEs": "Los movimientos de contacto de este Pokémon ignoran la protección del objetivo, pero infligen 1/4 del daño habitual."
+ },
+ "dragonize": {
+  "name": "Dragonize",
+  "flavorEs": "Convierte los movimientos de tipo Normal de este Pokémon en tipo Dragón y aumenta su potencia ×1,2."
+ },
+ "megasol": {
+  "name": "Mega Sol",
+  "flavorEs": "Los movimientos de este Pokémon actúan como si el sol (Día Soleado) estuviera activo."
+ },
+ "spicyspray": {
+  "name": "Spicy Spray",
+  "flavorEs": "Si este Pokémon recibe un ataque, el atacante sufre quemadura."
+ },
+ "eelevate": {
+  "name": "Eelevate",
+  "flavorEs": "Inmuniza a este Pokémon contra los ataques de tipo Tierra (y contra Púas, Púas Tóxicas, Red Viscosa y Trampa Arena). Además, cuando debilita a un rival, sube 1 nivel su mejor característica."
+ },
+ "firemane": {
+  "name": "Fire Mane",
+  "flavorEs": "Multiplica ×1,5 la característica ofensiva de este Pokémon cuando usa un ataque de tipo Fuego."
+ },
+ "embodyaspectteal": {
+  "name": "Reflejo Máscara",
+  "flavorEs": "Al teracristalizar con la Máscara Turquesa, sube su Velocidad.",
+  "effectEn": "On Terastallization, raises the Speed of Ogerpon (Teal Mask) by 1 stage."
+ },
+ "embodyaspectwellspring": {
+  "name": "Reflejo Máscara",
+  "flavorEs": "Al teracristalizar con la Máscara Fuente, sube su Defensa Especial.",
+  "effectEn": "On Terastallization, raises the Special Defense of Ogerpon (Wellspring Mask) by 1 stage."
+ },
+ "embodyaspecthearthflame": {
+  "name": "Reflejo Máscara",
+  "flavorEs": "Al teracristalizar con la Máscara Horno, sube su Ataque.",
+  "effectEn": "On Terastallization, raises the Attack of Ogerpon (Hearthflame Mask) by 1 stage."
+ },
+ "embodyaspectcornerstone": {
+  "name": "Reflejo Máscara",
+  "flavorEs": "Al teracristalizar con la Máscara Cimiento, sube su Defensa.",
+  "effectEn": "On Terastallization, raises the Defense of Ogerpon (Cornerstone Mask) by 1 stage."
+ },
+ "mountaineer": {
+  "name": "Alpinista",
+  "flavorEs": "Es inmune a los ataques de tipo Roca y a Trampa Rocas al entrar en combate.",
+  "effectEn": "This Pokemon is immune to Rock-type attacks and Stealth Rock as it switches in."
+ },
+ "persistent": {
+  "name": "Persistente",
+  "flavorEs": "Aumenta en 2 turnos la duración de movimientos como Pantalla de Luz, Reflejo, Viento Afín, Gravedad o Espacio Raro.",
+  "effectEn": "The duration of several field moves (Light Screen, Reflect, Tailwind, Gravity, Trick Room, etc.) used by this Pokemon lasts 2 turns longer."
+ },
+ "rebound": {
+  "name": "Rebote",
+  "flavorEs": "Al entrar en combate, refleja los movimientos de estado como si fuera Espejo Mágico (solo ese turno).",
+  "effectEn": "On switch-in, this Pokemon blocks certain status moves and instead uses the move against the original user, as with Magic Bounce (only the turn it switches in)."
+ }
+}
