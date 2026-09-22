@@ -1,59 +1,72 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from '../rn';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from '../rn';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { checkForUpdate, downloadAndInstall, type UpdateInfo } from '../api/update';
+import { checkForUpdate, type UpdateInfo } from '../api/update';
+import {
+  getDownloadState,
+  installReady,
+  retryDownload,
+  startDownload,
+  subscribeDownload,
+  type DlState,
+} from '../api/updateDownload';
 import { colors } from '../theme';
 
-// Banner que aparece automáticamente cuando hay una versión más nueva en GitHub.
-// Descarga el APK e inicia el instalador de Android al pulsar "Actualizar".
+// Banner de actualización. La descarga la lleva un gestor persistente (updateDownload):
+// sigue aunque cambies de pantalla y se reanuda tras cortes o al reabrir la app.
 export default function UpdateBanner() {
   const insets = useSafeAreaInsets();
   const [info, setInfo] = useState<UpdateInfo | null>(null);
   const [dismissed, setDismissed] = useState(false);
-  const [progress, setProgress] = useState<number | null>(null); // null = sin descargar
+  const [dl, setDl] = useState<DlState>(getDownloadState());
 
   useEffect(() => {
     checkForUpdate().then(setInfo).catch(() => {});
+    return subscribeDownload(setDl);
   }, []);
 
-  if (!info || dismissed) return null;
+  const version = info?.version ?? dl.version;
+  const active = dl.status !== 'idle'; // hay descarga en curso/lista/con error
+  // Se muestra si hay actualización disponible o una descarga en marcha.
+  if ((!info || dismissed) && !active) return null;
+  if (!version) return null;
 
-  const downloading = progress !== null;
+  const pct = Math.round(dl.progress * 100);
 
-  const onUpdate = async () => {
-    if (downloading) return;
-    setProgress(0);
-    try {
-      await downloadAndInstall(info.url, setProgress);
-      // Al abrir el instalador dejamos el banner; el usuario vuelve tras instalar.
-      setProgress(null);
-    } catch (e) {
-      setProgress(null);
-      Alert.alert('No se pudo actualizar', 'Revisa tu conexión e inténtalo de nuevo.');
-    }
-  };
+  const sub =
+    dl.status === 'downloading' ? `Descargando… ${pct}%`
+    : dl.status === 'ready' ? 'Descarga lista'
+    : dl.status === 'error' ? 'Sin conexión — reanudando…'
+    : 'Toca para actualizar';
 
   return (
     <View style={[styles.wrap, { bottom: insets.bottom + 70 }]} pointerEvents="box-none">
       <View style={styles.card}>
         <Ionicons name="rocket" size={22} color={colors.accent} />
         <View style={styles.body}>
-          <Text style={styles.title}>Nueva versión {info.version}</Text>
-          <Text style={styles.sub} numberOfLines={1}>
-            {downloading ? `Descargando… ${Math.round((progress ?? 0) * 100)}%` : 'Toca para actualizar'}
-          </Text>
-          {downloading ? (
+          <Text style={styles.title}>Nueva versión {version}</Text>
+          <Text style={styles.sub} numberOfLines={1}>{sub}</Text>
+          {dl.status === 'downloading' || dl.status === 'error' ? (
             <View style={styles.track}>
-              <View style={[styles.fill, { width: `${Math.round((progress ?? 0) * 100)}%` }]} />
+              <View style={[styles.fill, { width: `${pct}%` }]} />
             </View>
           ) : null}
         </View>
-        {downloading ? (
+
+        {dl.status === 'downloading' ? (
           <ActivityIndicator color={colors.accent} />
+        ) : dl.status === 'ready' ? (
+          <Pressable style={styles.btn} onPress={installReady}>
+            <Text style={styles.btnTxt}>Instalar</Text>
+          </Pressable>
+        ) : dl.status === 'error' ? (
+          <Pressable style={styles.btn} onPress={retryDownload}>
+            <Text style={styles.btnTxt}>Reintentar</Text>
+          </Pressable>
         ) : (
           <>
-            <Pressable style={styles.btn} onPress={onUpdate}>
+            <Pressable style={styles.btn} onPress={() => info && startDownload(info.url, info.version)}>
               <Text style={styles.btnTxt}>Actualizar</Text>
             </Pressable>
             <Pressable hitSlop={10} onPress={() => setDismissed(true)}>

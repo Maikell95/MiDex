@@ -7,6 +7,7 @@ export {
   ActivityIndicator,
   Alert,
   Animated,
+  AppState,
   Dimensions,
   FlatList,
   Image,

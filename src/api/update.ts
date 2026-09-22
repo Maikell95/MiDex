@@ -7,8 +7,6 @@
 // lanzamos el instalador del sistema (el usuario confirma con un toque).
 
 import * as Application from 'expo-application';
-import * as FileSystem from 'expo-file-system/legacy';
-import * as IntentLauncher from 'expo-intent-launcher';
 import { Platform } from '../rn';
 
 const REPO = 'Maikell95/MiDex-Repo-Of';
@@ -55,26 +53,4 @@ export async function checkForUpdate(): Promise<UpdateInfo | null> {
   }
 }
 
-// Descarga el APK (con progreso 0..1) y abre el instalador de Android.
-export async function downloadAndInstall(url: string, onProgress?: (p: number) => void): Promise<void> {
-  const dest = `${FileSystem.cacheDirectory}midex-update.apk`;
-  try {
-    await FileSystem.deleteAsync(dest, { idempotent: true });
-  } catch {
-    /* no existía */
-  }
-
-  const dl = FileSystem.createDownloadResumable(url, dest, {}, (p) => {
-    if (p.totalBytesExpectedToWrite > 0) onProgress?.(p.totalBytesWritten / p.totalBytesExpectedToWrite);
-  });
-  const result = await dl.downloadAsync();
-  if (!result?.uri) throw new Error('No se pudo descargar la actualización.');
-
-  // content:// URI (vía FileProvider de Expo) que el instalador puede leer.
-  const contentUri = await FileSystem.getContentUriAsync(result.uri);
-  await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
-    data: contentUri,
-    flags: 1, // FLAG_GRANT_READ_URI_PERMISSION
-    type: 'application/vnd.android.package-archive',
-  });
-}
+// La descarga/instalación vive ahora en ./updateDownload (persistente y reanudable).

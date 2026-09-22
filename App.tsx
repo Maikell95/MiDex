@@ -4,8 +4,9 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from './src/rn';
+import { initDownloadManager, resumePendingDownload } from './src/api/updateDownload';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONTS } from './src/themedText';
 import { formatName } from './src/utils';
@@ -155,6 +156,12 @@ function RootTabs() {
 }
 
 export default function App() {
+  // Descargas de actualización persistentes: reanuda pendientes y engancha el ciclo de vida.
+  useEffect(() => {
+    initDownloadManager();
+    void resumePendingDownload();
+  }, []);
+
   const [fontsLoaded] = useFonts({
     Inter_400Regular: require('./assets/fonts/Inter_400Regular.ttf'),
     Inter_500Medium: require('./assets/fonts/Inter_500Medium.ttf'),

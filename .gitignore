@@ -42,3 +42,6 @@ yarn-error.*
 
 # assets de referencia locales (no versionar)
 *.zip
+
+# APKs de release (no versionar)
+*.apk
