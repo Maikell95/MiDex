@@ -20,6 +20,15 @@ const STAT_ES: Record<string, string> = {
 const STATUS_FULL_ES: Record<string, string> = {
   brn: 'quemado', par: 'paralizado', psn: 'envenenado', tox: 'gravemente envenenado', slp: 'dormido', frz: 'congelado',
 };
+// Habilidades que ANULAN por completo un tipo de movimiento (para que la IA no ataque en balde,
+// p. ej. Levitación bloquea Tierra en un Pokémon eléctrico como Rotom).
+const ABILITY_IMMUNE: Record<string, string> = {
+  levitate: 'ground', eartheater: 'ground',
+  flashfire: 'fire', wellbakedbody: 'fire',
+  waterabsorb: 'water', stormdrain: 'water', dryskin: 'water',
+  voltabsorb: 'electric', lightningrod: 'electric', motordrive: 'electric',
+  sapsipper: 'grass',
+};
 
 const STATS: StatKey[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -261,17 +270,38 @@ class SmartPlayer extends RandomPlayerAI {
     const bs = species ? this.dex[toId(species)]?.baseStats : undefined;
     return { atk: bs?.atk ?? 100, spa: bs?.spa ?? 100 };
   }
-  // Puntúa un golpe por daño esperado: potencia × STAB × efectividad × (stat ofensivo real) × precisión.
+  // Posibles habilidades del rival (todas las que puede tener su especie), en id.
+  private oppAbilityIds(): string[] {
+    const s = this.lastSpecies('p1a');
+    const e = s ? this.dex[toId(s)] : undefined;
+    if (!e?.abilities) return [];
+    return Object.values(e.abilities).filter(Boolean).map((a) => toId(String(a)));
+  }
+  // Factor por inmunidades de habilidad: 0 = seguro inmune (evítalo), 0.25 = puede serlo (riesgo), 1 = normal.
+  private abilityImmunityFactor(type: string, eff: number): number {
+    const abils = this.oppAbilityIds();
+    if (!abils.length) return 1;
+    // Superguarda (Wonder Guard): solo le entran golpes supereficaces.
+    if (eff < 2 && abils.includes('wonderguard')) return abils.length === 1 ? 0 : 0.25;
+    const immune = abils.filter((a) => ABILITY_IMMUNE[a] === type);
+    if (!immune.length) return 1;
+    // Si TODAS sus habilidades posibles dan inmunidad a este tipo -> inmune seguro; si solo alguna -> riesgo.
+    return immune.length === abils.length ? 0 : 0.25;
+  }
+  // Puntúa un golpe por daño esperado: potencia × STAB × efectividad × (stat ofensivo real) × precisión,
+  // descontando inmunidades por habilidad del rival (Levitación, Absorbe Agua, etc.).
   private scoreMove(m: AiMove, myTypes: string[], oppT: string[], mySpecies?: string): number {
     const mv = this.movesData[m.id];
     if (!mv || mv.category === 'Status' || !mv.basePower) return -1;
     const type = mv.type.toLowerCase();
     const eff = oppT.length ? defensiveMultipliers(oppT)[type] ?? 1 : 1;
-    if (eff === 0) return -1; // inmune: inútil
+    if (eff === 0) return -1; // inmune por tipo
+    const immF = this.abilityImmunityFactor(type, eff);
+    if (immF === 0) return -1; // inmune por habilidad (seguro)
     const stats = this.statsOf(mySpecies);
     const atkStat = mv.category === 'Physical' ? stats.atk : stats.spa;
     const acc = typeof mv.accuracy === 'number' ? mv.accuracy / 100 : 1;
-    return mv.basePower * (myTypes.includes(type) ? 1.5 : 1) * eff * (atkStat / 100) * acc;
+    return mv.basePower * (myTypes.includes(type) ? 1.5 : 1) * eff * (atkStat / 100) * acc * immF;
   }
 
   receiveRequest(rawRequest: Parameters<RandomPlayerAI['receiveRequest']>[0]): void {
@@ -305,10 +335,15 @@ class SmartPlayer extends RandomPlayerAI {
 
     if (!legal.length) return this.choose(canSwitch.length ? `switch ${this.bestSwitch(canSwitch, pokemon)}` : 'default');
 
-    // Mejor golpe.
+    // Mejor golpe (por daño esperado, ya descontando inmunidades por tipo y habilidad).
     let pick = legal[0];
     let bs = -Infinity;
     for (const x of legal) { const sc = this.scoreMove(x.m, myTypes, oppT, mySpecies); if (sc > bs) { bs = sc; pick = x; } }
+
+    // Si tengo golpes pero TODOS quedan anulados (p. ej. solo ataques de Tierra contra un
+    // Levitación), no ataco en balde: cambio al mejor relevo si puedo.
+    const hasDamaging = legal.some((x) => { const mv = this.movesData[x.m.id]; return !!(mv && mv.category !== 'Status' && mv.basePower); });
+    if (hasDamaging && bs <= 0 && canSwitch.length) return this.choose(`switch ${this.bestSwitch(canSwitch, pokemon)}`);
 
     // Gimmick: mega siempre; dinamax si puede; tera si mejora el STAB del golpe elegido.
     let choice = `move ${pick.i}`;

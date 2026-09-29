@@ -103,6 +103,7 @@ export default function DamageCalcScreen() {
   const [loc, setLoc] = useState<CompLocale | null>(null); // traducción de habilidades a ES
   const [copied, setCopied] = useState(false);
   const [detailKey, setDetailKey] = useState<string | null>(null); // mov cuyo cálculo se muestra
+  const [crit, setCrit] = useState(false); // los golpes del atacante son críticos
 
   useEffect(() => {
     loadSpeciesList().then(setSpecies);
@@ -186,6 +187,7 @@ export default function DamageCalcScreen() {
     const mkMove = (sm: SelMove) => {
       const opts: Record<string, unknown> = {};
       if (sm.hits != null) opts.hits = sm.hits;
+      if (crit) opts.isCrit = true; // golpe crítico
       if (isHP(sm.name)) {
         opts.overrides = { type: cap(sm.hpType || 'ice'), basePower: 60 };
         return new Move(GEN, 'Hidden Power', opts as never);
@@ -239,7 +241,7 @@ export default function DamageCalcScreen() {
 
     out.sort((a, b) => a.n - b.n || b.chance - a.chance || b.maxDmg - a.maxDmg);
     return out;
-  }, [attacker, defender, moves, field, atkMoves]);
+  }, [attacker, defender, moves, field, atkMoves, crit]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -279,7 +281,10 @@ export default function DamageCalcScreen() {
           onPickItem={() => { setItemQuery(''); setPickingItem('attacker'); }}
           moveSlot={
             <View style={styles.moveBox}>
-              <Text style={styles.moveBoxTitle}>Movimientos · {moves.length}/4</Text>
+              <View style={styles.moveBoxHead}>
+                <Text style={styles.moveBoxTitle}>Movimientos · {moves.length}/4</Text>
+                <Chip label="⚡ Golpe crítico" on={crit} onPress={() => setCrit((v) => !v)} />
+              </View>
               {moves.map((sm) => {
                 const lm = atkMoves.find((m) => m.move.name === sm.name);
                 const mh = lm?.move.multihit;
@@ -546,6 +551,10 @@ function SideCard({
   const sel = side.item ? items.find((i) => i.calc === side.item) : undefined;
   const evKeys: StatKey[] = offensive ? ['atk', 'spa'] : ['hp', 'def', 'spd'];
   const evLbl: Record<string, string> = { atk: 'Atk', spa: 'AtEsp', hp: 'PS', def: 'Def', spd: 'DefEsp' };
+  // Solo naturalezas útiles para cada lado: atacante -> suben Atk o At. Esp.; defensor -> Def o Def. Esp.
+  const natureList = offensive
+    ? NATURES.filter((n) => n.plus === 'atk' || n.plus === 'spa')
+    : NATURES.filter((n) => n.plus === 'def' || n.plus === 'spd');
   return (
     <View style={styles.card}>
       <View style={styles.cardHead}>
@@ -573,7 +582,7 @@ function SideCard({
       {side.entry ? (
         <>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
-            {NATURES.map((n) => (
+            {natureList.map((n) => (
               <Chip key={n.name} label={n.es} on={side.nature === n.name} onPress={() => setSide({ ...side, nature: n.name })} />
             ))}
           </ScrollView>
@@ -693,7 +702,8 @@ const styles = StyleSheet.create({
 
   // Gestor de movimientos del atacante
   moveBox: { marginTop: 8, borderTopWidth: 1, borderColor: colors.border, paddingTop: 8 },
-  moveBoxTitle: { color: colors.textDim, fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 6 },
+  moveBoxHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
+  moveBoxTitle: { color: colors.textDim, fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
   mvRow: { backgroundColor: colors.cardAlt, borderRadius: 10, padding: 8, marginBottom: 6 },
   mvHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   mvName: { flex: 1, color: colors.text, fontSize: 14, fontWeight: '800' },
