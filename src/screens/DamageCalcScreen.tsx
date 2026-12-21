@@ -24,7 +24,7 @@ import { NATURES } from '../natures';
 import { colors } from '../theme';
 import { ALL_TYPES, defensiveMultipliers } from '../typeChart';
 import type { DexEntry, LearnedMove, StatKey } from '../types';
-import { formatName, spriteCandidates, toId } from '../utils';
+import { formatName, spriteCandidates, STAT_ABBR, toId } from '../utils';
 
 const GEN = Generations.get(9);
 // @smogon/calc espera tipos capitalizados (Fire, Water…); nuestros tipos son en minúscula.
@@ -550,7 +550,7 @@ function SideCard({
 }) {
   const sel = side.item ? items.find((i) => i.calc === side.item) : undefined;
   const evKeys: StatKey[] = offensive ? ['atk', 'spa'] : ['hp', 'def', 'spd'];
-  const evLbl: Record<string, string> = { atk: 'Atk', spa: 'AtEsp', hp: 'PS', def: 'Def', spd: 'DefEsp' };
+  const evLbl = STAT_ABBR;
   // Solo naturalezas útiles para cada lado: atacante -> suben Atk o At. Esp.; defensor -> Def o Def. Esp.
   const natureList = offensive
     ? NATURES.filter((n) => n.plus === 'atk' || n.plus === 'spa')

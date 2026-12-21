@@ -10,7 +10,7 @@ import {
   TextInput,
   View,
 } from '../rn';
-import { getCompetitive, type CompSet } from '../api/competitive';
+import { formatLabel, getCompetitive, type CompSet } from '../api/competitive';
 import { getLearnedMoves } from '../api/dex';
 import { loadItemIndex, resolveItem, type ItemIndex } from '../api/itemIndex';
 import BottomSheet from '../components/BottomSheet';
@@ -26,11 +26,11 @@ import { defaultSet, getTeam, HAZARD_REMOVAL_IDS, HAZARD_SETTER_IDS, upsertTeam,
 import { colors, typeColor } from '../theme';
 import type { LearnedMove, StatKey } from '../types';
 import { ALL_TYPES } from '../typeChart';
-import { abilityList, formatName, spriteCandidates, STAT_ORDER, toId } from '../utils';
+import { abilityList, formatName, spriteCandidates, STAT_ABBR, STAT_ORDER, toId } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'TeamMemberEdit'>;
 
-const SHORT: Record<string, string> = { hp: 'PS', atk: 'Atk', def: 'Def', spa: 'AtEsp', spd: 'DefEsp', spe: 'Vel' };
+const SHORT = STAT_ABBR;
 // Tipos posibles del Poder Oculto (todos menos Normal y Hada). Orden ajustado para que la
 // cuadrícula quede simétrica (Lucha va en penúltimo lugar).
 const HP_TYPES = ['flying', 'poison', 'ground', 'rock', 'bug', 'ghost', 'steel', 'fire', 'water', 'grass', 'electric', 'psychic', 'ice', 'dragon', 'fighting', 'dark'];
@@ -44,6 +44,8 @@ export default function TeamMemberEditScreen({ route }: Props) {
   const [learned, setLearned] = useState<LearnedMove[]>([]);
   const [loc, setLoc] = useState<CompLocale | null>(null);
   const [recommended, setRecommended] = useState<CompSet | undefined>();
+  const [setsFrom, setSetsFrom] = useState<string | undefined>(); // formato real del set (si hubo fallback a tier inferior)
+  const [setsSynth, setSetsSynth] = useState(false); // set generado desde las estadísticas de uso
   const [statMoves, setStatMoves] = useState<string[]>([]); // movs por uso, para rellenar huecos
   const [pickSlot, setPickSlot] = useState<number | null>(null);
   const [moveQuery, setMoveQuery] = useState('');
@@ -64,6 +66,8 @@ export default function TeamMemberEditScreen({ route }: Props) {
       loadCompetitiveLocale().then(setLoc);
       getCompetitive(m.entry.name, t.format).then((c) => {
         setRecommended(c.sets ? Object.values(c.sets)[0] : undefined);
+        setSetsFrom(c.sets && c.setsFormat !== t.format ? c.setsFormat : undefined);
+        setSetsSynth(!!c.sets && !!c.synthesized && c.setsFormat === t.format);
         setStatMoves(Object.entries(c.stat?.moves ?? {}).sort((a, b) => b[1] - a[1]).map(([n]) => n));
       });
     });
@@ -141,11 +145,13 @@ export default function TeamMemberEditScreen({ route }: Props) {
     update({
       ...set,
       moves: [chosen[0] ?? null, chosen[1] ?? null, chosen[2] ?? null, chosen[3] ?? null],
-      ability: arr(recommended.ability)[0],
+      // Smogon omite la habilidad cuando el Pokémon tiene una sola (p. ej. Great Tusk);
+      // en ese caso usamos su habilidad principal para que el set quede completo.
+      ability: arr(recommended.ability)[0] ?? (member ? abilityList(member.entry)[0]?.name : undefined) ?? set.ability,
       item: arr(recommended.item)[0],
       nature: arr(recommended.nature)[0] ?? set.nature,
       tera: arr(recommended.teratypes)[0]?.toLowerCase(), // la UI usa tipos en minúscula
-      evs: (recommended.evs ?? {}) as Partial<Record<StatKey, number>>,
+      evs: ((Array.isArray(recommended.evs) ? recommended.evs[0] : recommended.evs) ?? {}) as Partial<Record<StatKey, number>>,
     });
   };
 
@@ -188,10 +194,17 @@ export default function TeamMemberEditScreen({ route }: Props) {
         </View>
 
         {recommended ? (
-          <Pressable style={styles.recBtn} onPress={applyRecommended}>
-            <Ionicons name="sparkles" size={15} color="#fff" />
-            <Text style={styles.recText}>Usar set recomendado</Text>
-          </Pressable>
+          <>
+            <Pressable style={styles.recBtn} onPress={applyRecommended}>
+              <Ionicons name="sparkles" size={15} color="#fff" />
+              <Text style={styles.recText}>Usar set recomendado</Text>
+            </Pressable>
+            {setsFrom ? (
+              <Text style={styles.recNote}>Sin set en este formato; se usa el de {formatLabel(setsFrom)}.</Text>
+            ) : setsSynth ? (
+              <Text style={styles.recNote}>Set generado a partir de las estadísticas de uso.</Text>
+            ) : null}
+          </>
         ) : null}
 
         {/* Movimientos */}
@@ -422,6 +435,7 @@ const styles = StyleSheet.create({
 
   recBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.accent, borderRadius: 10, paddingVertical: 10, marginTop: 12 },
   recText: { color: '#fff', fontWeight: '800' },
+  recNote: { color: colors.textDim, fontSize: 11.5, textAlign: 'center', marginTop: 5 },
 
   section: { color: colors.text, fontSize: 16, fontWeight: '800', marginTop: 20, marginBottom: 8 },
   itemBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderRadius: 10, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 10 },

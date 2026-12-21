@@ -13,6 +13,8 @@ export type TeamStackParamList = {
   TeamPicker: { teamId: string };
   TeamMemberEdit: { teamId: string; memberId: string };
   Battle: { teamId: string };
+  Community: undefined; // explorar equipos subidos por la comunidad
+  CommunityDetail: { team: import('./api/community').SharedTeam };
 };
 
 // Stack de la pestaña Competitivo.

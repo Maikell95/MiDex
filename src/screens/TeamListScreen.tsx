@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useState } from 'react';
-import { FlatList, Modal, Pressable, StyleSheet, Text, View } from '../rn';
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from '../rn';
 import { formatLabel } from '../api/competitive';
+import { communityEnabled, getSavedAuthor, LIMIT_ERROR, setSavedAuthor, TEAM_LIMIT_PER_FORMAT, uploadTeam } from '../api/community';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
 import type { TeamStackParamList } from '../navigation';
@@ -18,12 +19,43 @@ const hasMoves = (t: SavedTeam) => t.members.some((m) => (m.set?.moves ?? []).so
 export default function TeamListScreen({ navigation }: Props) {
   const [teams, setTeams] = useState<SavedTeam[]>([]);
   const [pendingDelete, setPendingDelete] = useState<SavedTeam | null>(null);
+  const [uploadFor, setUploadFor] = useState<SavedTeam | null>(null);
+  const [author, setAuthor] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [authorError, setAuthorError] = useState(false);
+  const [uploadResult, setUploadResult] = useState<{ ok: boolean; title: string; msg: string } | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       loadTeams().then(setTeams);
     }, []),
   );
+  useEffect(() => { getSavedAuthor().then(setAuthor); }, []);
+
+  const doUpload = async () => {
+    if (!uploadFor || uploading) return;
+    const name = author.trim();
+    if (!name) { setAuthorError(true); return; }
+    setAuthorError(false);
+    setUploading(true);
+    try {
+      await setSavedAuthor(name);
+      await uploadTeam(uploadFor, name);
+      setUploadFor(null);
+      setUploadResult({ ok: true, title: '¡Equipo subido!', msg: 'Tu equipo ya está en la comunidad para que otros lo vean y copien.' });
+    } catch (e) {
+      const msg = String((e as Error)?.message ?? e);
+      if (msg.includes(LIMIT_ERROR)) {
+        setUploadResult({
+          ok: false,
+          title: 'Límite alcanzado',
+          msg: `Solo puedes tener ${TEAM_LIMIT_PER_FORMAT} equipos en ${formatLabel(uploadFor!.format)}. Borra uno tuyo en la Comunidad para subir otro.`,
+        });
+      } else {
+        setUploadResult({ ok: false, title: 'No se pudo subir', msg });
+      }
+    } finally { setUploading(false); }
+  };
 
   const create = async () => {
     const t = newTeam();
@@ -39,10 +71,16 @@ export default function TeamListScreen({ navigation }: Props) {
 
   return (
     <ScreenBackground>
-      <Pressable style={styles.newBtn} onPress={create}>
-        <Ionicons name="add" size={22} color="#fff" />
-        <Text style={styles.newText}>Nuevo equipo</Text>
-      </Pressable>
+      <View style={styles.headerRow}>
+        <Pressable style={[styles.newBtn, { flex: 1, margin: 0 }]} onPress={create}>
+          <Ionicons name="add" size={22} color="#fff" />
+          <Text style={styles.newText}>Nuevo equipo</Text>
+        </Pressable>
+        <Pressable style={styles.commBtn} onPress={() => navigation.navigate('Community')}>
+          <Ionicons name="people" size={19} color={colors.accent} />
+          <Text style={styles.commTxt}>Comunidad</Text>
+        </Pressable>
+      </View>
       <FlatList
         data={teams}
         keyExtractor={(t) => t.id}
@@ -71,15 +109,23 @@ export default function TeamListScreen({ navigation }: Props) {
                 <Text style={styles.dim}>Equipo vacío</Text>
               )}
             </View>
-            {hasMoves(item) ? (
-              <Pressable
-                style={({ pressed }) => [styles.battleBtn, pressed && { opacity: 0.8 }]}
-                onPress={() => navigation.navigate('Battle', { teamId: item.id })}
-              >
-                <Ionicons name="flash" size={17} color="#fff" />
-                <Text style={styles.battleTxt}>Combatir vs IA</Text>
-              </Pressable>
-            ) : null}
+            <View style={styles.actions}>
+              {hasMoves(item) ? (
+                <Pressable
+                  style={({ pressed }) => [styles.battleBtn, { flex: 1 }, pressed && { opacity: 0.8 }]}
+                  onPress={() => navigation.navigate('Battle', { teamId: item.id })}
+                >
+                  <Ionicons name="flash" size={17} color="#fff" />
+                  <Text style={styles.battleTxt}>Combatir vs IA</Text>
+                </Pressable>
+              ) : null}
+              {item.members.length > 0 && communityEnabled() ? (
+                <Pressable style={styles.uploadBtn} onPress={() => setUploadFor(item)}>
+                  <Ionicons name="cloud-upload" size={17} color={colors.accent} />
+                  <Text style={styles.uploadTxt}>Subir</Text>
+                </Pressable>
+              ) : null}
+            </View>
           </Pressable>
         )}
       />
@@ -106,11 +152,66 @@ export default function TeamListScreen({ navigation }: Props) {
           </Pressable>
         </Pressable>
       </Modal>
+
+      {/* Subir a la comunidad */}
+      <Modal visible={!!uploadFor} transparent animationType="fade" onRequestClose={() => setUploadFor(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setUploadFor(null)}>
+          <Pressable style={styles.dialog} onPress={() => {}}>
+            <View style={styles.dialogIcon}>
+              <Ionicons name="cloud-upload" size={26} color={colors.accent} />
+            </View>
+            <Text style={styles.dialogTitle}>Subir a la comunidad</Text>
+            <Text style={styles.dialogMsg}>Comparte “{uploadFor?.name}” para que otros lo vean y copien (EVs, naturaleza, objeto, habilidad y movimientos).</Text>
+            <TextInput
+              style={[styles.authorInput, authorError && styles.authorInputErr]}
+              placeholder="Hecho por (tu nombre)"
+              placeholderTextColor={colors.textDim}
+              value={author}
+              onChangeText={(t) => { setAuthor(t); if (authorError) setAuthorError(false); }}
+              maxLength={24}
+            />
+            {authorError ? <Text style={styles.authorErrTxt}>Escribe quién hizo el equipo (“Hecho por”).</Text> : null}
+            <View style={styles.dialogBtns}>
+              <Pressable style={[styles.dialogBtn, styles.cancelBtn]} onPress={() => setUploadFor(null)}>
+                <Text style={styles.cancelText}>Cancelar</Text>
+              </Pressable>
+              <Pressable style={[styles.dialogBtn, styles.deleteBtn]} onPress={doUpload} disabled={uploading}>
+                {uploading ? <ActivityIndicator color="#fff" /> : <Text style={styles.deleteText}>Subir</Text>}
+              </Pressable>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* Resultado de la subida (estilo de la app) */}
+      <Modal visible={!!uploadResult} transparent animationType="fade" onRequestClose={() => setUploadResult(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setUploadResult(null)}>
+          <Pressable style={styles.dialog} onPress={() => {}}>
+            <View style={[styles.dialogIcon, uploadResult?.ok ? styles.dialogIconOk : styles.dialogIconErr]}>
+              <Ionicons name={uploadResult?.ok ? 'checkmark-circle' : 'alert-circle'} size={30} color={uploadResult?.ok ? '#2ecc71' : colors.accent} />
+            </View>
+            <Text style={styles.dialogTitle}>{uploadResult?.title}</Text>
+            <Text style={styles.dialogMsg}>{uploadResult?.msg}</Text>
+            <View style={styles.dialogBtns}>
+              <Pressable style={[styles.dialogBtn, styles.okBtn]} onPress={() => setUploadResult(null)}>
+                <Text style={styles.okText}>{uploadResult?.ok ? 'Genial' : 'Entendido'}</Text>
+              </Pressable>
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, margin: 12 },
+  commBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12 },
+  commTxt: { color: colors.accent, fontWeight: '800', fontSize: 14 },
+  actions: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  uploadBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 11 },
+  uploadTxt: { color: colors.accent, fontWeight: '800', fontSize: 13 },
+  authorInput: { width: '100%', backgroundColor: colors.cardAlt, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: colors.text, fontSize: 15, marginBottom: 16 },
   newBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -171,4 +272,10 @@ const styles = StyleSheet.create({
   cancelText: { color: colors.text, fontWeight: '800', fontSize: 15 },
   deleteBtn: { backgroundColor: colors.accent },
   deleteText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  dialogIconOk: { backgroundColor: '#2ecc7122' },
+  dialogIconErr: { backgroundColor: colors.accent + '22' },
+  okBtn: { backgroundColor: colors.accent },
+  okText: { color: '#fff', fontWeight: '800', fontSize: 15 },
+  authorInputErr: { borderColor: colors.accent },
+  authorErrTxt: { color: colors.accent, fontSize: 13, alignSelf: 'flex-start', marginTop: -10, marginBottom: 14, fontWeight: '700' },
 });

@@ -24,6 +24,8 @@ import SpeedTiersScreen from './src/screens/SpeedTiersScreen';
 import TeamBuilderScreen from './src/screens/TeamBuilderScreen';
 import TeamListScreen from './src/screens/TeamListScreen';
 import BattleScreen from './src/screens/BattleScreen';
+import CommunityScreen from './src/screens/CommunityScreen';
+import CommunityDetailScreen from './src/screens/CommunityDetailScreen';
 import TeamMemberEditScreen from './src/screens/TeamMemberEditScreen';
 import TeamPickerScreen from './src/screens/TeamPickerScreen';
 import TeraTypesScreen from './src/screens/TeraTypesScreen';
@@ -81,6 +83,8 @@ function TeamStackScreen() {
       <TeamStack.Screen name="TeamPicker" component={TeamPickerScreen} options={{ title: 'Añadir Pokémon' }} />
       <TeamStack.Screen name="TeamMemberEdit" component={TeamMemberEditScreen} options={{ title: 'Set del Pokémon' }} />
       <TeamStack.Screen name="Battle" component={BattleScreen} options={{ title: 'Combate' }} />
+      <TeamStack.Screen name="Community" component={CommunityScreen} options={{ title: 'Comunidad' }} />
+      <TeamStack.Screen name="CommunityDetail" component={CommunityDetailScreen} options={{ title: 'Equipo de la comunidad' }} />
     </TeamStack.Navigator>
   );
 }

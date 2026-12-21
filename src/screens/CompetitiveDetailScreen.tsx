@@ -15,11 +15,11 @@ import { loadCompetitiveLocale, type CompLocale } from '../localize';
 import type { CompetitiveStackParamList } from '../navigation';
 import { colors, typeColor } from '../theme';
 import type { DexEntry } from '../types';
-import { dexNumber, formatName, spriteCandidates, stripHtml } from '../utils';
+import { dexNumber, formatName, spriteCandidates, STAT_ABBR, stripHtml } from '../utils';
 
 type Props = NativeStackScreenProps<CompetitiveStackParamList, 'CompetitiveDetail'>;
 
-const EV_SHORT: Record<string, string> = { hp: 'PS', atk: 'Atk', def: 'Def', spa: 'AtEsp', spd: 'DefEsp', spe: 'Vel' };
+const EV_SHORT = STAT_ABBR;
 const EV_ORDER = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'] as const;
 
 function formatEvs(evs?: Partial<Record<string, number>>): string {
@@ -190,7 +190,7 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
                 {set.ability ? <Meta label="Habilidad" value={arr(set.ability).map(L.ability).join(' / ')} /> : null}
                 {set.nature ? <Meta label="Naturaleza" value={arr(set.nature).map(L.nature).join(' / ')} /> : null}
                 {set.teratypes ? <Meta label="Teratipo" value={arr(set.teratypes).map(L.type).join(' / ')} /> : null}
-                {set.evs ? <Meta label="EVs" value={formatEvs(set.evs)} /> : null}
+                {set.evs ? <Meta label="EVs" value={formatEvs(Array.isArray(set.evs) ? set.evs[0] : set.evs)} /> : null}
               </View>
             </View>
           ))}

@@ -7,6 +7,10 @@ const CARD = [26, 29, 39];
 const MUTE = 0.4;
 
 const lerp = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+// tonos para añadir detalle (sombra / luz) conservando el color base
+const dk = (c, t = 0.22) => lerp(c, [0, 0, 0], t);
+const lt = (c, t = 0.22) => lerp(c, [255, 255, 255], t);
+const nse = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
 
 function Canvas() {
   const buf = new Uint8ClampedArray(W * H * 4);
@@ -64,13 +68,33 @@ const SCENES = {
     g.poly([28,72,31,56,35,56,38,72],p.path);
     g.speck([[14,60,p.flowerA],[40,62,p.flowerB],[52,58,p.flowerA],[8,64,p.flowerB],[48,66,p.flowerA]]); },
 
-  fire(g,p){ g.grad(0,34,p.s1,p.s2,7); g.circle(32,20,10,p.glow);
+  fire(g,p){ g.grad(0,34,p.s1,p.s2,7);
+    // halo del cráter suave (anillos tenues) + sol
+    for(const ra of [[18,0.14],[14,0.26],[10,0.46]]) g.circle(32,20,ra[0],p.glow,ra[1]);
+    g.circle(32,20,9,p.glow);
+    // montaña (misma silueta) con caras luz/sombra
     g.poly([2,72,20,28,32,20,44,28,62,72],p.mountain);
     g.poly([44,28,50,44,56,72,62,72],p.mount2);
+    g.poly([2,72,20,28,32,20,32,72], lt(p.mountain,0.12));
+    g.poly([32,72,32,20,44,28,56,72], dk(p.mountain,0.16));
+    // rim-light del borde izq + textura de roca, clipeado a la silueta
+    const xl=y=>2+30*(72-y)/52, xr=y=>32+30*(y-20)/52;
+    for(let y=21;y<72;y++){ const a=Math.round(xl(y)), b=Math.round(xr(y));
+      g.put(a,y, lt(p.mountain,0.38));
+      for(let x=a+1;x<b;x++){ const n=nse(x,y);
+        if(n>0.5) g.put(x,y, lt(p.mountain, x<32?0.2:0.09), 0.55);
+        else if(n<-0.5) g.put(x,y, dk(p.mountain,0.24), 0.55); } }
+    // lava: cauce + bordes oscuros + núcleo brillante
     g.poly([32,21,29,34,25,52,23,72,41,72,39,52,35,34],p.lava);
     g.poly([32,22,34,34,37,52,39,72,33,72,31,52,30,34],p.lava2);
-    g.poly([28,24,32,20,36,24,34,32,30,32],p.lava2); g.rect(0,64,64,8,p.lava);
-    g.speck([[14,16,p.ember],[48,12,p.ember],[9,30,p.ember],[54,26,p.ember,2],[20,8,p.ember]]); },
+    g.poly([32,21,29,34,25,52,23,72,26,72,28,52,31,34], dk(p.lava,0.28),0.5);
+    for(let y=24;y<72;y++) g.put(32,y, lt(p.lava2,0.4));
+    g.poly([28,24,32,20,36,24,34,32,30,32],p.lava2);
+    // base de lava con brillo y burbujas
+    g.rect(0,64,64,8,p.lava);
+    for(let x=0;x<64;x++) g.put(x,64, lt(p.lava2,0.22));
+    g.circle(14,68,2,lt(p.lava2,0.3)); g.circle(40,69,2,lt(p.lava2,0.3)); g.circle(52,67,1,lt(p.lava2,0.35));
+    g.speck([[14,16,p.ember],[48,12,p.ember],[9,30,p.ember],[54,26,p.ember,2],[20,8,p.ember],[44,40,p.ember],[22,48,p.ember],[52,52,p.ember]]); },
 
   water(g,p){ g.grad(0,32,p.s1,p.s2,7); g.circle(46,12,6,p.sun);
     g.rect(0,32,64,10,p.sea1); g.rect(0,42,64,12,p.sea2); g.rect(0,54,64,18,p.sea3);

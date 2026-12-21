@@ -66,6 +66,11 @@ export function defaultFormatForTier(tier?: string): string {
   return (tier && TIER_TO_FORMAT[tier]) || 'gen9ou';
 }
 
+// Escala de tiers singles de alto a bajo. Un Pokémon es LEGAL en un tier si juega en ese
+// tier o en uno INFERIOR (nunca en uno superior/baneado). El fallback de sets solo baja por
+// esta escala, para no ofrecer en OU un Pokémon de Ubers (Mewtwo, Kyogre…).
+const TIER_LADDER = ['anythinggoes', 'ubers', 'ou', 'uu', 'ru', 'nu', 'pu', 'zu'];
+
 // Etiqueta legible de un id de formato, p. ej. "gen9nationaldex" -> "Gen 9 · Nat Dex".
 const SUFFIX_LABEL: Record<string, string> = {
   ou: 'OU', uu: 'UU', ru: 'RU', nu: 'NU', pu: 'PU', zu: 'ZU', ubers: 'Ubers', lc: 'LC',
@@ -86,8 +91,9 @@ export interface CompSet {
   ability?: string;
   item?: string | string[];
   nature?: string | string[];
-  evs?: Partial<Record<StatKey, number>>;
-  ivs?: Partial<Record<StatKey, number>>;
+  // Smogon puede dar varias alternativas de EVs/IVs (array de spreads); usamos la primera.
+  evs?: Partial<Record<StatKey, number>> | Partial<Record<StatKey, number>>[];
+  ivs?: Partial<Record<StatKey, number>> | Partial<Record<StatKey, number>>[];
   teratypes?: string | string[];
   level?: number;
 }
@@ -334,6 +340,25 @@ export async function autoTeam(format: string, current: ArchSeed[]): Promise<str
     team.push(best);
     onAdd(best);
   }
+
+  // Equilibrio: garantiza un ponedor de Trampa Rocas en formatos singles (si ninguno la lleva).
+  // Sustituye al miembro de MENOR uso por el mejor ponedor del pool, sin romper el arquetipo.
+  const isSingles = /^gen\d+(ou|ubers|uu|ru|nu|pu|zu|anythinggoes|nationaldex|monotype)$/.test(format);
+  const canSR = (n: string) => Object.keys(pokes[n]?.moves ?? {}).some((m) => toId(m) === 'stealthrock');
+  if (isSingles && team.length >= 6 && !team.some(canSR)) {
+    const srUser = pool.find((n) => !team.includes(n) && canSR(n));
+    if (srUser) {
+      const isAbuser = (n: string) => !!arch && abilityIdsOf(resolve(n)).some((ab) => arch.abusers.has(ab));
+      let worst = -1;
+      let wu = Infinity;
+      for (let i = 0; i < team.length; i++) {
+        if (isAbuser(team[i])) continue; // no quites un abusador del clima
+        const u = usageOf(team[i]);
+        if (u < wu) { wu = u; worst = i; }
+      }
+      if (worst >= 0) team[worst] = srUser;
+    }
+  }
   return team;
 }
 
@@ -343,20 +368,109 @@ export interface CompetitiveData {
   setDescriptions?: Record<string, string>;
   sets?: PokemonSets;
   stat?: UsageStat;
+  setsFormat?: string; // formato del que salieron los sets (≠ al pedido si hubo fallback legal)
+  synthesized?: boolean; // true si el set se generó a partir de las estadísticas de uso
 }
+
+const SKIP_VALUES = new Set(['', 'Nothing', 'Other', 'No Item', 'Nothing/Other']);
+const EV_KEYS: StatKey[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+
+// Clave más frecuente de un histograma de uso (abilities/items/teraTypes…), ignorando ruido.
+function topKey(hist?: Record<string, number>, skip: Set<string> = SKIP_VALUES): string | undefined {
+  let best: string | undefined;
+  let bv = -Infinity;
+  for (const [k, v] of Object.entries(hist ?? {})) {
+    if (skip.has(k)) continue;
+    if (v > bv) { bv = v; best = k; }
+  }
+  return best;
+}
+
+// Parsea un spread de Smogon "Naturaleza:HP/Atq/Def/AtE/DfE/Vel" (p. ej. "Jolly:0/252/0/0/4/252").
+function parseSpread(spread?: string): { nature?: string; evs?: Partial<Record<StatKey, number>> } {
+  if (!spread) return {};
+  const [nature, evstr] = spread.split(':');
+  if (!evstr) return { nature };
+  const parts = evstr.split('/').map((n) => parseInt(n, 10) || 0);
+  const evs: Partial<Record<StatKey, number>> = {};
+  EV_KEYS.forEach((k, i) => { if (parts[i]) evs[k] = parts[i]; });
+  return { nature: nature || undefined, evs };
+}
+
+// Genera un set a partir de las estadísticas de uso: lo más usado en habilidad, objeto,
+// naturaleza, EVs, tera y los 4 movimientos más frecuentes. Para Pokémon que se juegan en el
+// tier pero aún no tienen un análisis escrito en Smogon (p. ej. Roaring Moon en OU).
+function synthFromStats(stat: UsageStat): CompSet | undefined {
+  const moves = Object.entries(stat.moves ?? {})
+    .filter(([k]) => k && !SKIP_VALUES.has(k))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([k]) => k);
+  if (!moves.length) return undefined;
+  const { nature, evs } = parseSpread(topKey(stat.spreads, new Set()));
+  return {
+    moves,
+    ability: topKey(stat.abilities, new Set()),
+    item: topKey(stat.items),
+    nature,
+    evs,
+    teratypes: topKey(stat.teraTypes),
+  };
+}
+
+// Resuelve los sets de un Pokémon para un formato, de forma coherente con el USO (fuente
+// primaria) y respetando la legalidad del tier:
+//   1. Set publicado por Smogon en el formato pedido.
+//   2. Si no hay pero el Pokémon se JUEGA en ese formato (aparece en las estadísticas de uso),
+//      se sintetiza un set desde el uso. Así el uso manda sobre el "tier" del pokedex.
+//   3. Si no, se baja por tiers INFERIORES (legales en este tier): set publicado o sintetizado.
+//      Nunca sube a tiers superiores, para no ofrecer Pokémon baneados.
+// loadSets/loadStats cachean cada formato, así que el coste es acotado globalmente.
+async function resolveSets(
+  name: string,
+  format: string,
+  primaryStats: FormatStats,
+): Promise<{ sets?: PokemonSets; from: string; synthesized: boolean }> {
+  const published = (await loadSets(format).catch(() => ({})) as Record<string, PokemonSets>)[name];
+  if (published) return { sets: published, from: format, synthesized: false };
+
+  const own = primaryStats.pokemon?.[name];
+  if (own) {
+    const s = synthFromStats(own);
+    if (s) return { sets: { 'Más usado': s }, from: format, synthesized: true };
+  }
+
+  // Fallback solo hacia tiers inferiores (legales). Si el formato no está en la escala singles
+  // (VGC, dobles, nat dex, monotype…), no se hace fallback cruzado.
+  const gm = format.match(/^(gen\d+)(.*)$/);
+  const idx = gm ? TIER_LADDER.indexOf(gm[2]) : -1;
+  if (gm && idx >= 0) {
+    for (const suf of TIER_LADDER.slice(idx + 1)) {
+      const lf = gm[1] + suf;
+      const pub = (await loadSets(lf).catch(() => ({})) as Record<string, PokemonSets>)[name];
+      if (pub) return { sets: pub, from: lf, synthesized: false };
+      const ls = (await loadStats(lf).catch(() => ({ battles: 0, pokemon: {} } as FormatStats))).pokemon?.[name];
+      if (ls) { const s = synthFromStats(ls); if (s) return { sets: { 'Más usado': s }, from: lf, synthesized: true }; }
+    }
+  }
+  return { from: format, synthesized: false };
+}
+
 export async function getCompetitive(name: string, format: string): Promise<CompetitiveData> {
-  const [analyses, sets, stats] = await Promise.all([
+  const [analyses, stats] = await Promise.all([
     loadAnalyses(format).catch(() => ({})),
-    loadSets(format).catch(() => ({})),
     loadStats(format).catch(() => ({ battles: 0, pokemon: {} } as FormatStats)),
   ]);
+  const resolved = await resolveSets(name, format, stats as FormatStats);
   const a = (analyses as Record<string, { overview?: string; sets?: Record<string, { description?: string }> }>)[name];
   const setDescriptions: Record<string, string> = {};
   if (a?.sets) for (const [k, v] of Object.entries(a.sets)) if (v.description) setDescriptions[k] = v.description;
   return {
     overview: a?.overview,
     setDescriptions,
-    sets: (sets as Record<string, PokemonSets>)[name],
+    sets: resolved.sets,
     stat: (stats as FormatStats).pokemon?.[name],
+    setsFormat: resolved.from,
+    synthesized: resolved.synthesized,
   };
 }

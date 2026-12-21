@@ -45,3 +45,9 @@ yarn-error.*
 
 # APKs de release (no versionar)
 *.apk
+
+# Playwright MCP snapshots (pueden contener datos sensibles)
+.playwright-mcp/
+
+# Scratch de generación de pixel-art (no forma parte de la app)
+pixel-art/

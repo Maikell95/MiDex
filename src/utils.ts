@@ -1,5 +1,13 @@
 import type { DexEntry, StatKey } from './types';
 
+// Abreviaturas cortas de estadísticas, unificadas para TODA la UI (EVs, stats, cambios
+// de combate). Mantener en español y coherentes en todas las pantallas. OJO: esto es solo
+// para mostrar; el formato Showdown/Smogon (Atk/SpA/SpD…) va aparte y NO usa este mapa.
+export const STAT_ABBR: Record<string, string> = {
+  hp: 'PS', atk: 'Atq', def: 'Def', spa: 'AtE', spd: 'DfE', spe: 'Vel',
+  accuracy: 'Prec', evasion: 'Eva',
+};
+
 // URL del artwork oficial (repo público de sprites de PokéAPI). Usa `artId` si está
 // (megaevoluciones tienen su propio id); si no, el número de Pokédex.
 // Con `shiny` devuelve la versión variocolor.
@@ -43,7 +51,11 @@ export function spriteCandidates(entry: DexEntry, boxIcon = false): string[] {
   // Formas sin arte propio en PokéAPI (p. ej. los tipos de Arceus): PokéAPI solo tiene el
   // sprite de la especie base, así que usamos el de Showdown por slug (correcto por forma).
   if (entry.baseSpecies && entry.artId == null) {
-    out.push(`https://play.pokemonshowdown.com/sprites/dex/${spriteSlug(entry.name)}.png`);
+    const slug = spriteSlug(entry.name);
+    out.push(`https://play.pokemonshowdown.com/sprites/dex/${slug}.png`);
+    // Formas nuevas (p. ej. megas de gen 9) que aún no están en `dex/` sí existen en `gen5/`.
+    // Así se ve la forma correcta en vez del sprite de la especie base.
+    out.push(`https://play.pokemonshowdown.com/sprites/gen5/${slug}.png`);
   }
   // Preferimos SIEMPRE el sprite pixel pequeño (`front`); el artwork HD queda como respaldo.
   // Así la Pokédex y las miniaturas se ven en pixel-art (el HD se reserva para la foto grande).

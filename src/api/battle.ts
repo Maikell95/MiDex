@@ -138,6 +138,7 @@ export interface BattleMon {
   fainted: boolean;
   tera?: string; // tipo Tera activo (si teracristalizado)
   dynamax?: boolean; // dinamaxizado
+  boosts?: Record<string, number>; // cambios de estadística activos (atk/def/spa/spd/spe/accuracy/evasion → -6..+6)
 }
 
 // Gimmick disponible este turno (según la generación del combate).
@@ -211,7 +212,19 @@ interface AiReq {
   active?: Array<{ moves: AiMove[]; trapped?: boolean; canMegaEvo?: boolean; canDynamax?: boolean; canTerastallize?: string }>;
   side?: { pokemon: AiMon[] };
 }
-class SmartPlayer extends RandomPlayerAI {
+// Movimiento con los metadatos extra que trae moves.json (no están en el tipo base MoveEntry).
+type RichMove = Moves[string] & {
+  boosts?: Record<string, number>;
+  heal?: [number, number];
+  status?: string;
+  sideCondition?: string;
+  volatileStatus?: string;
+  self?: { boosts?: Record<string, number>; volatileStatus?: string };
+  target?: string;
+};
+type AiActive = NonNullable<AiReq['active']>[number];
+
+export class SmartPlayer extends RandomPlayerAI {
   private dex: Pokedex;
   private movesData: Moves;
   constructor(stream: ConstructorParameters<typeof RandomPlayerAI>[0], dex: Pokedex, moves: Moves) {
@@ -266,9 +279,92 @@ class SmartPlayer extends RandomPlayerAI {
     }
     return best;
   }
-  private statsOf(species?: string): { atk: number; spa: number } {
+  private baseStat(species: string | undefined, key: 'atk' | 'def' | 'spa' | 'spd' | 'spe' | 'hp'): number {
     const bs = species ? this.dex[toId(species)]?.baseStats : undefined;
-    return { atk: bs?.atk ?? 100, spa: bs?.spa ?? 100 };
+    return (bs?.[key] as number) ?? 100;
+  }
+  // Estadística real aproximada a nivel 100: con inversión (252 EV) o neutra (0 EV). Es una
+  // estimación para pesar el daño/KO sin conocer el set exacto del rival.
+  private stat100(base: number, invested: boolean): number { return invested ? 2 * base + 100 : 2 * base + 36; }
+  private hp100(base: number): number { return 2 * base + 110; }
+
+  // ¿soy más rápido que el rival? (proxy por velocidad base; ignora EVs/objetos/parálisis).
+  private fasterThanOpp(mySpecies?: string): number {
+    const mine = this.baseStat(mySpecies, 'spe');
+    const opp = this.baseStat(this.lastSpecies('p1a'), 'spe');
+    return mine > opp ? 1 : mine < opp ? -1 : 0;
+  }
+  // Última condición de PS del rival (p1a) desde el log -> fracción 0..1.
+  private oppHpFrac(): number {
+    const log = (this as unknown as { log: string[] }).log;
+    for (let i = log.length - 1; i >= 0; i--) {
+      const l = log[i];
+      if (/^\|(switch|drag|replace|-damage|-heal|-sethp)\|p1a/.test(l)) {
+        const cond = l.split('|').pop() ?? '';
+        if (/0 fnt/.test(cond)) return 0;
+        const m = cond.match(/(\d+)\/(\d+)/);
+        if (m) return Math.max(0, Math.min(1, parseInt(m[1], 10) / (parseInt(m[2], 10) || 100)));
+      }
+    }
+    return 1;
+  }
+  private latestTurn(): number {
+    const log = (this as unknown as { log: string[] }).log;
+    for (let i = log.length - 1; i >= 0; i--) { const m = log[i].match(/^\|turn\|(\d+)/); if (m) return parseInt(m[1], 10); }
+    return 1;
+  }
+  // ¿Ya está puesto este hazard en el lado del rival (p1)? (la IA es p2, sus hazards van a p1).
+  private hazardOnOpp(sideCond: string): boolean {
+    const want = toId(sideCond);
+    const log = (this as unknown as { log: string[] }).log;
+    return log.some((l) => /^\|-sidestart\|p1/.test(l) && toId(l.split('|').pop() ?? '').includes(want));
+  }
+  // ¿El rival (p1a) ya tiene un estado (brn/par/tox/slp/frz)?
+  private oppHasStatus(): boolean {
+    const log = (this as unknown as { log: string[] }).log;
+    for (let i = log.length - 1; i >= 0; i--) {
+      const l = log[i];
+      if (/^\|-curestatus\|p1a/.test(l)) return false;
+      if (/^\|(switch|drag|replace)\|p1a/.test(l)) return / (brn|par|tox|psn|slp|frz)\b/.test(l.split('|').pop() ?? '');
+      if (/^\|-status\|p1a/.test(l)) return true;
+    }
+    return false;
+  }
+  // Daño estimado como FRACCIÓN de los PS máximos del rival (para rankear golpes y detectar KO).
+  private estDmgFrac(mv: RichMove, myTypes: string[], oppT: string[], mySpecies?: string): number {
+    if (!mv.basePower || mv.category === 'Status') return 0;
+    const type = mv.type.toLowerCase();
+    const eff = oppT.length ? defensiveMultipliers(oppT)[type] ?? 1 : 1;
+    if (eff === 0) return 0;
+    const immF = this.abilityImmunityFactor(type, eff);
+    if (immF === 0) return 0;
+    const oppSpecies = this.lastSpecies('p1a');
+    const phys = mv.category === 'Physical';
+    const A = this.stat100(this.baseStat(mySpecies, phys ? 'atk' : 'spa'), true);
+    const D = this.stat100(this.baseStat(oppSpecies, phys ? 'def' : 'spd'), false);
+    const Hopp = this.hp100(this.baseStat(oppSpecies, 'hp'));
+    const hits = Array.isArray(mv.multihit) ? mv.multihit[0] : (mv.multihit ?? 1);
+    const bp = mv.basePower * (hits || 1);
+    const stab = myTypes.includes(type) ? 1.5 : 1;
+    const acc = typeof mv.accuracy === 'number' ? mv.accuracy / 100 : 1;
+    const dmg = (0.84 * bp * (A / D) + 2) * stab * eff * immF;
+    return (dmg / Hopp) * acc;
+  }
+  // Valor de un movimiento de estado según la situación (0 = inútil ahora).
+  private scoreStatus(mv: RichMove, myHp: number, incoming: number, faster: number, turn: number): number {
+    // Curación (Roost/Recover/Síntesis…): útil si estoy tocado y el rival no me va a tumbar ya.
+    if (mv.heal && mv.target === 'self') return myHp < 0.55 && incoming < 2 ? 0.5 + (0.55 - myHp) : (myHp < 0.4 ? 0.45 : 0);
+    // Setup (boosts a uno mismo): solo si es seguro (el rival no pega fuerte) y estoy sano.
+    const selfBoost = mv.boosts && (mv.target === 'self' || !mv.target) ? mv.boosts : mv.self?.boosts;
+    if (selfBoost && Object.values(selfBoost).some((v) => (v ?? 0) > 0)) {
+      if (myHp > 0.6 && incoming < 2) return 0.5 + (faster > 0 ? 0.15 : 0);
+      return 0;
+    }
+    // Hazards (Trampa Rocas/Púas…): pronto y si no están puestos.
+    if (mv.sideCondition && mv.target === 'foeSide') return !this.hazardOnOpp(mv.sideCondition) && turn <= 3 ? 0.6 : 0;
+    // Estado al rival (quemar/paralizar/envenenar): si aún no tiene estado.
+    if (mv.status && mv.target !== 'self') return !this.oppHasStatus() ? 0.4 : 0;
+    return 0;
   }
   // Posibles habilidades del rival (todas las que puede tener su especie), en id.
   private oppAbilityIds(): string[] {
@@ -288,20 +384,34 @@ class SmartPlayer extends RandomPlayerAI {
     // Si TODAS sus habilidades posibles dan inmunidad a este tipo -> inmune seguro; si solo alguna -> riesgo.
     return immune.length === abils.length ? 0 : 0.25;
   }
-  // Puntúa un golpe por daño esperado: potencia × STAB × efectividad × (stat ofensivo real) × precisión,
-  // descontando inmunidades por habilidad del rival (Levitación, Absorbe Agua, etc.).
+  // Daño esperado de un golpe como fracción de los PS máximos del rival (0 si no daña o es inmune).
   private scoreMove(m: AiMove, myTypes: string[], oppT: string[], mySpecies?: string): number {
-    const mv = this.movesData[m.id];
-    if (!mv || mv.category === 'Status' || !mv.basePower) return -1;
-    const type = mv.type.toLowerCase();
-    const eff = oppT.length ? defensiveMultipliers(oppT)[type] ?? 1 : 1;
-    if (eff === 0) return -1; // inmune por tipo
-    const immF = this.abilityImmunityFactor(type, eff);
-    if (immF === 0) return -1; // inmune por habilidad (seguro)
-    const stats = this.statsOf(mySpecies);
-    const atkStat = mv.category === 'Physical' ? stats.atk : stats.spa;
-    const acc = typeof mv.accuracy === 'number' ? mv.accuracy / 100 : 1;
-    return mv.basePower * (myTypes.includes(type) ? 1.5 : 1) * eff * (atkStat / 100) * acc * immF;
+    const mv = this.movesData[m.id] as RichMove | undefined;
+    if (!mv) return 0;
+    return this.estDmgFrac(mv, myTypes, oppT, mySpecies);
+  }
+  // Fracción de PS propios del Pokémon activo (desde la condición de la petición).
+  private activeHpFrac(pokemon: AiMon[]): number {
+    const a = pokemon.find((p) => p.active);
+    if (!a || /0 fnt/.test(a.condition)) return a ? 0 : 1;
+    const m = a.condition.match(/(\d+)\/(\d+)/);
+    return m ? Math.max(0, Math.min(1, parseInt(m[1], 10) / (parseInt(m[2], 10) || 1))) : 1;
+  }
+  // Elección con azar ponderado (peso ∝ valor²): casi siempre la mejor opción, pero no 100% predecible.
+  private weightedPick<T extends { w: number }>(arr: T[]): T {
+    const weights = arr.map((c) => Math.max(0.0001, c.w) ** 2);
+    const total = weights.reduce((s, w) => s + w, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < arr.length; i++) { r -= weights[i]; if (r <= 0) return arr[i]; }
+    return arr[arr.length - 1];
+  }
+  // Emite la orden del movimiento añadiendo el gimmick disponible (mega/dinamax/tera).
+  private emit(moveCmd: string, active: AiActive, mv?: RichMove): void {
+    let choice = moveCmd;
+    if (active.canMegaEvo) choice += ' mega';
+    else if (active.canDynamax) choice += ' dynamax';
+    else if (active.canTerastallize && mv && toId(mv.type) === toId(active.canTerastallize)) choice += ' terastallize';
+    this.choose(choice);
   }
 
   receiveRequest(rawRequest: Parameters<RandomPlayerAI['receiveRequest']>[0]): void {
@@ -324,36 +434,60 @@ class SmartPlayer extends RandomPlayerAI {
     const myTypes = this.typesOf(mySpecies);
     const oppT = this.oppTypes();
 
-    // ¿cambiar? Si estoy amenazado (entra x2+) y no golpeo fuerte, y hay un mejor pivote.
-    let bestEff = 0;
-    for (const x of legal) { const mv = this.movesData[x.m.id]; if (!mv || !mv.basePower) continue; const e = oppT.length ? defensiveMultipliers(oppT)[mv.type.toLowerCase()] ?? 1 : 1; if (e > bestEff) bestEff = e; }
-    if (canSwitch.length && myTypes.length && this.incoming(myTypes) >= 2 && bestEff < 2) {
-      const slot = this.bestSwitch(canSwitch, pokemon);
-      const switchInTypes = this.typesOf(nameFromDetails(pokemon[slot - 1].details));
-      if (this.incoming(switchInTypes) < this.incoming(myTypes)) return this.choose(`switch ${slot}`);
-    }
-
     if (!legal.length) return this.choose(canSwitch.length ? `switch ${this.bestSwitch(canSwitch, pokemon)}` : 'default');
 
-    // Mejor golpe (por daño esperado, ya descontando inmunidades por tipo y habilidad).
-    let pick = legal[0];
-    let bs = -Infinity;
-    for (const x of legal) { const sc = this.scoreMove(x.m, myTypes, oppT, mySpecies); if (sc > bs) { bs = sc; pick = x; } }
+    const myHp = this.activeHpFrac(pokemon);
+    const oppHp = this.oppHpFrac();
+    const faster = this.fasterThanOpp(mySpecies);
+    const turn = this.latestTurn();
+    const incoming = myTypes.length ? this.incoming(myTypes) : 1;
 
-    // Si tengo golpes pero TODOS quedan anulados (p. ej. solo ataques de Tierra contra un
-    // Levitación), no ataco en balde: cambio al mejor relevo si puedo.
-    const hasDamaging = legal.some((x) => { const mv = this.movesData[x.m.id]; return !!(mv && mv.category !== 'Status' && mv.basePower); });
-    if (hasDamaging && bs <= 0 && canSwitch.length) return this.choose(`switch ${this.bestSwitch(canSwitch, pokemon)}`);
+    // Golpes legales ordenados por daño estimado (fracción de PS del rival).
+    const damaging = legal
+      .map((x) => ({ x, frac: this.scoreMove(x.m, myTypes, oppT, mySpecies), mv: this.movesData[x.m.id] as RichMove | undefined }))
+      .filter((d) => d.mv && d.mv.category !== 'Status' && d.mv.basePower);
+    damaging.sort((a, b) => b.frac - a.frac);
+    const best = damaging[0];
 
-    // Gimmick: mega siempre; dinamax si puede; tera si mejora el STAB del golpe elegido.
-    let choice = `move ${pick.i}`;
-    if (active.canMegaEvo) choice += ' mega';
-    else if (active.canDynamax) choice += ' dynamax';
-    else if (active.canTerastallize) {
-      const mv = this.movesData[pick.m.id];
-      if (mv && toId(mv.type) === toId(active.canTerastallize)) choice += ' terastallize';
+    // 1) KO disponible: rematar sin malgastar turnos. Entre los que matan, prioriza prioridad y precisión.
+    if (best && oppHp > 0 && best.frac >= oppHp) {
+      const killers = damaging.filter((d) => d.frac >= oppHp);
+      killers.sort((a, b) => ((b.mv!.priority ?? 0) - (a.mv!.priority ?? 0)) || (b.frac - a.frac));
+      return this.emit(`move ${killers[0].x.i}`, active, killers[0].mv);
     }
-    this.choose(choice);
+
+    // 2) ¿cambiar? Amenazado (entra x2+), no golpeo fuerte y hay un pivote que recibe menos.
+    if (canSwitch.length && incoming >= 2 && (!best || best.frac < 0.4)) {
+      const slot = this.bestSwitch(canSwitch, pokemon);
+      const switchInTypes = this.typesOf(nameFromDetails(pokemon[slot - 1].details));
+      if (this.incoming(switchInTypes) < incoming) return this.choose(`switch ${slot}`);
+    }
+
+    // 3) Todos los golpes anulados (p. ej. solo ataques de Tierra contra Levitación): cambiar.
+    if (damaging.length && (!best || best.frac <= 0) && canSwitch.length) {
+      return this.choose(`switch ${this.bestSwitch(canSwitch, pokemon)}`);
+    }
+
+    // 4) Mejor movimiento de estado útil (setup/hazard/recuperación/estado).
+    let bestStatus: { i: number; val: number } | null = null;
+    for (const x of legal) {
+      const mv = this.movesData[x.m.id] as RichMove | undefined;
+      if (!mv || mv.category !== 'Status') continue;
+      const val = this.scoreStatus(mv, myHp, incoming, faster, turn);
+      if (val > 0 && (!bestStatus || val > bestStatus.val)) bestStatus = { i: x.i, val };
+    }
+
+    // 5) Elegir entre el mejor golpe y el mejor estado, con algo de azar ponderado.
+    const candidates: { i: number; w: number; mv?: RichMove }[] = [];
+    if (best) for (const d of damaging) if (d.frac >= best.frac * 0.85) candidates.push({ i: d.x.i, w: d.frac, mv: d.mv });
+    if (bestStatus && (!best || bestStatus.val > best.frac)) candidates.push({ i: bestStatus.i, w: bestStatus.val + 0.3 });
+
+    if (!candidates.length) {
+      const fb = best ?? { x: legal[0], mv: this.movesData[legal[0].m.id] as RichMove | undefined };
+      return this.emit(`move ${fb.x.i}`, active, fb.mv);
+    }
+    const chosen = this.weightedPick(candidates);
+    return this.emit(`move ${chosen.i}`, active, chosen.mv);
   }
 }
 
@@ -557,6 +691,32 @@ export class BattleController {
         const up = tag === '-boost';
         const much = amt >= 3 ? ' muchísimo' : amt === 2 ? ' mucho' : '';
         this.state.log.push(`   ${up ? '▲' : '▼'} ${stat} de ${name} ${up ? 'subió' : 'bajó'}${much}.`);
+        // Acumula el cambio en el Pokémon afectado (para mostrarlo en su caja de PS).
+        const t = parts[2].startsWith('p2') ? this.state.oppActive : this.state.myActive;
+        if (t) {
+          const b = t.boosts ?? (t.boosts = {});
+          b[parts[3]] = Math.max(-6, Math.min(6, (b[parts[3]] ?? 0) + (up ? amt : -amt)));
+          if (b[parts[3]] === 0) delete b[parts[3]];
+        }
+        break;
+      }
+      case '-setboost': {
+        const t = parts[2].startsWith('p2') ? this.state.oppActive : this.state.myActive;
+        if (t) { const b = t.boosts ?? (t.boosts = {}); const v = parseInt(parts[4] ?? '0', 10) || 0; if (v === 0) delete b[parts[3]]; else b[parts[3]] = Math.max(-6, Math.min(6, v)); }
+        break;
+      }
+      case '-clearboost':
+      case '-clearnegativeboost': {
+        const t = parts[2].startsWith('p2') ? this.state.oppActive : this.state.myActive;
+        if (t && t.boosts) {
+          if (tag === '-clearboost') t.boosts = {};
+          else for (const k of Object.keys(t.boosts)) if (t.boosts[k] < 0) delete t.boosts[k];
+        }
+        break;
+      }
+      case '-clearallboost': {
+        if (this.state.myActive) this.state.myActive.boosts = {};
+        if (this.state.oppActive) this.state.oppActive.boosts = {};
         break;
       }
       case '-status': {

@@ -18,7 +18,7 @@ import { typeEs } from '../localize';
 import type { TeamStackParamList } from '../navigation';
 import { getTeam, loadTeams, type SavedTeam } from '../team';
 import { colors, typeColor } from '../theme';
-import { formatName, toId } from '../utils';
+import { formatName, STAT_ABBR, toId } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'Battle'>;
 
@@ -30,7 +30,7 @@ const GIMMICK_FORMATS = [
   { id: 'gen7customgame', label: 'Megas + Z (Gen 7)' },
 ];
 
-const FIELD_BG = require('../../assets/battlebg/field.jpg');
+const FIELD_BG = require('../../assets/battlebg/arena-ia.jpg');
 
 // Barra de PS animada (estilo caja de combate).
 function HpFill({ pct }: { pct: number }) {
@@ -76,6 +76,29 @@ function HpBox({ mon, side }: { mon?: BattleMon; side: 'top' | 'bottom' }) {
         <HpFill pct={pct} />
       </View>
       {side === 'bottom' ? <Text style={styles.hpNums}>{mon.hp}/{mon.maxhp}</Text> : null}
+      <BoostRow boosts={mon.boosts} />
+    </View>
+  );
+}
+
+// Etiquetas discretas de los cambios de estadística activos (solo las modificadas).
+const BOOST_ABBR = STAT_ABBR;
+const BOOST_ORDER = ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion'];
+function BoostRow({ boosts }: { boosts?: Record<string, number> }) {
+  if (!boosts) return null;
+  const items = BOOST_ORDER.filter((k) => boosts[k]);
+  if (!items.length) return null;
+  return (
+    <View style={styles.boostRow}>
+      {items.map((k) => {
+        const n = boosts[k];
+        const up = n > 0;
+        return (
+          <View key={k} style={[styles.boostChip, up ? styles.boostUp : styles.boostDown]}>
+            <Text style={[styles.boostTxt, { color: up ? '#8EF2B0' : '#FF9C9C' }]}>{BOOST_ABBR[k] ?? k} {up ? '+' : '−'}{Math.abs(n)}</Text>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -370,16 +393,19 @@ const styles = StyleSheet.create({
   // Campo de combate (imagen 4:3 con las plataformas ya incluidas). El tamaño lo fija
   // BattleField según el ancho de pantalla; aquí solo el recorte.
   field: { alignSelf: 'center', position: 'relative', overflow: 'hidden' },
-  combatantOpp: { position: 'absolute', top: '13%', right: '6%', alignItems: 'center' },
+  // Posiciones en % del campo: rival recolocado hacia el centro y sobre el campo (no las
+  // gradas); jugador en su posición original abajo-izquierda.
+  combatantOpp: { position: 'absolute', top: '22%', right: '14%', alignItems: 'center' },
+  // Sprite propio en su posición original (a Maikel le gustaba más abajo-izquierda).
   combatantPlayer: { position: 'absolute', bottom: '10%', left: '18%', alignItems: 'center' },
-  spriteOpp: { width: 82, height: 82 },
+  spriteOpp: { width: 94, height: 94 },
   spritePlayer: { width: 118, height: 118 },
   spriteFaint: { opacity: 0.3 },
   spriteDyna: { borderWidth: 2, borderColor: '#E3350D', borderRadius: 60 },
   teraGem: { position: 'absolute', top: 2, right: 2, width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#fff' },
 
   // Cajas de PS
-  hpBox: { position: 'absolute', backgroundColor: 'rgba(20,24,34,0.86)', borderRadius: 10, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 10, paddingVertical: 6, minWidth: '44%', maxWidth: '58%' },
+  hpBox: { position: 'absolute', backgroundColor: 'rgba(20,24,34,0.86)', borderRadius: 10, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 10, paddingVertical: 6, minWidth: '44%', maxWidth: '54%' },
   hpBoxTop: { top: 10, left: 10 },
   hpBoxBottom: { bottom: 10, right: 10 },
   hpBoxHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -394,6 +420,11 @@ const styles = StyleSheet.create({
   hpTrack: { flex: 1, height: 7, borderRadius: 4, backgroundColor: 'rgba(0,0,0,0.55)', overflow: 'hidden' },
   hpFill: { height: '100%', borderRadius: 4 },
   hpNums: { color: '#e8ecf3', fontSize: 10, fontWeight: '800', textAlign: 'right', marginTop: 2 },
+  boostRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4 },
+  boostChip: { paddingHorizontal: 5, paddingVertical: 1, borderRadius: 5, borderWidth: 1 },
+  boostUp: { backgroundColor: 'rgba(46,204,113,0.16)', borderColor: 'rgba(46,204,113,0.5)' },
+  boostDown: { backgroundColor: 'rgba(227,53,13,0.16)', borderColor: 'rgba(227,53,13,0.5)' },
+  boostTxt: { fontSize: 10, fontWeight: '900' },
 
   log: { flex: 1, marginHorizontal: 12, marginTop: 8, backgroundColor: colors.card + 'cc', borderRadius: 12, borderWidth: 1, borderColor: colors.border },
   logLine: { color: colors.textDim, fontSize: 11.5, lineHeight: 15 },

@@ -28,16 +28,17 @@ import ScreenBackground from '../components/ScreenBackground';
 import TypeBadge from '../components/TypeBadge';
 import { calcStat, natureEs } from '../natures';
 import type { TeamStackParamList } from '../navigation';
-import { getTeam, HAZARD_REMOVAL, HAZARD_SETTERS, upsertTeam, type SavedTeam, type TeamMember } from '../team';
+import { buildMemberSet } from '../api/autoset';
+import { getTeam, HAZARD_REMOVAL, HAZARD_SETTER_IDS, HAZARD_SETTERS, upsertTeam, type SavedTeam, type TeamMember } from '../team';
 import { colors } from '../theme';
 import type { StatKey } from '../types';
 import { ALL_TYPES, defensiveMultipliers } from '../typeChart';
-import { formatName, spriteCandidates, STAT_ORDER } from '../utils';
+import { formatName, spriteCandidates, STAT_ABBR, STAT_ORDER } from '../utils';
 
 type Props = NativeStackScreenProps<TeamStackParamList, 'TeamEdit'>;
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const STAT_SHORT: Record<string, string> = { hp: 'PS', atk: 'Atk', def: 'Def', spa: 'AtS', spd: 'DefS', spe: 'Vel' };
+const STAT_SHORT = STAT_ABBR;
 
 export default function TeamBuilderScreen({ route, navigation }: Props) {
   const { teamId } = route.params;
@@ -102,10 +103,23 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
       );
       const resolve = await loadEntryResolver();
       const existing = new Map(team.members.map((m) => [m.id, m]));
-      const members = names
+      // Trampas ya presentes en miembros con set, para no repetir la misma al rellenar.
+      const takenHazards = new Set<string>();
+      for (const m of team.members) for (const mv of m.set?.moves ?? []) if (mv && HAZARD_SETTER_IDS.has(mv.id)) takenHazards.add(mv.id);
+
+      const picked = names
         .map((n) => existing.get(toId(n)) ?? { id: toId(n), entry: resolve(n) })
         .filter((m): m is TeamMember => !!m.entry)
         .slice(0, 6);
+
+      // Rellena el set completo (habilidad, naturaleza, movs, EVs, objeto, tera) de los
+      // miembros que aún no lo tienen, dejando el equipo listo para combatir.
+      const members: TeamMember[] = [];
+      for (const m of picked) {
+        if (m.set) { members.push(m); continue; }
+        const set = await buildMemberSet(m.entry, team.format, takenHazards).catch(() => null);
+        members.push(set ? { ...m, set } : m);
+      }
       update({ ...team, members });
     } finally {
       setBuilding(false);

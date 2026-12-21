@@ -17,6 +17,7 @@ export {
   PanResponder,
   Platform,
   Pressable,
+  RefreshControl,
   ScrollView,
   SectionList,
   StyleSheet,
