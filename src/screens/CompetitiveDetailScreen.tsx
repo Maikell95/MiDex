@@ -5,6 +5,7 @@ import {
   formatLabel,
   getCompetitive,
   loadEntryResolver,
+  SKIP_VALUES,
   type CompSet,
   type CompetitiveData,
 } from '../api/competitive';
@@ -42,8 +43,8 @@ interface CompView {
   counters: Ranked[];
 }
 
-const top = (obj: Record<string, number> | undefined, n: number): [string, number][] =>
-  obj ? Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n) : [];
+const top = (obj: Record<string, number> | undefined, n: number, skip?: Set<string>): [string, number][] =>
+  obj ? Object.entries(obj).filter(([k]) => !skip?.has(k)).sort((a, b) => b[1] - a[1]).slice(0, n) : [];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -72,6 +73,9 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
   const [view, setView] = useState<CompView | null>(null);
   const [loc, setLoc] = useState<CompLocale | null>(null);
   const [overviewEs, setOverviewEs] = useState<string | null>(null);
+  const [overviewRaw, setOverviewRaw] = useState<string>('');
+  const [translated, setTranslated] = useState(true); // false = falló la traducción (se muestra inglés)
+  const [retrying, setRetrying] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -97,9 +101,9 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
         sets: d.sets
           ? Object.entries(d.sets).map(([sn, set]) => ({ name: sn, set, desc: d.setDescriptions?.[sn] }))
           : [],
-        items: top(s?.items, 6),
+        items: top(s?.items, 6, SKIP_VALUES), // sin "Nothing"/"Other"
         moves: top(s?.moves, 10),
-        abilities: top(s?.abilities, 4),
+        abilities: top(s?.abilities, 4, SKIP_VALUES),
         tera: top(s?.teraTypes, 6),
         spreads: top(s?.spreads, 5),
         teammates: ranked(s?.teammates, 8),
@@ -108,7 +112,15 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
       setLoc(l);
       setView(v);
       setLoading(false);
-      if (d.overview) translateEs(stripHtml(d.overview)).then((t) => !cancelled && setOverviewEs(t));
+      if (d.overview) {
+        const raw = stripHtml(d.overview);
+        setOverviewRaw(raw);
+        translateEs(raw).then((t) => {
+          if (cancelled) return;
+          setOverviewEs(t.text);
+          setTranslated(t.translated);
+        });
+      }
     })();
     return () => {
       cancelled = true;
@@ -125,6 +137,14 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
   }
 
   const L = loc;
+
+  async function retryTranslate() {
+    setRetrying(true);
+    const t = await translateEs(overviewRaw);
+    setOverviewEs(t.text);
+    setTranslated(t.translated);
+    setRetrying(false);
+  }
   const arr = (x?: string | string[]) => (Array.isArray(x) ? x : x ? [x] : []);
 
   return (
@@ -169,7 +189,16 @@ export default function CompetitiveDetailScreen({ route, navigation }: Props) {
       {overviewEs ? (
         <Section title="Resumen">
           <Text style={styles.body}>{overviewEs}</Text>
-          <Text style={styles.mt}>Traducción automática (EN→ES).</Text>
+          {translated ? (
+            <Text style={styles.mt}>Traducción automática (EN→ES).</Text>
+          ) : (
+            <View>
+              <Text style={styles.mt}>No se pudo traducir; texto original en inglés.</Text>
+              <Pressable onPress={retryTranslate} disabled={retrying} style={styles.retryBtn}>
+                <Text style={styles.retryText}>{retrying ? 'Traduciendo…' : 'Reintentar'}</Text>
+              </Pressable>
+            </View>
+          )}
         </Section>
       ) : null}
 
@@ -327,6 +356,8 @@ const styles = StyleSheet.create({
   sectionTitle: { color: colors.text, fontSize: 17, fontWeight: '800', marginBottom: 10 },
   body: { color: colors.text, fontSize: 14, lineHeight: 21 },
   mt: { color: colors.textDim, fontSize: 11, fontStyle: 'italic', marginTop: 8 },
+  retryBtn: { alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.accent },
+  retryText: { color: colors.accent, fontSize: 12, fontWeight: '700' },
 
   setCard: { backgroundColor: colors.card, borderRadius: 12, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: colors.border },
   setName: { color: colors.text, fontWeight: '800', fontSize: 15, marginBottom: 8 },

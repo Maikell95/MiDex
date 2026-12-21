@@ -4,7 +4,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from '../rn';
 import { formatLabel } from '../api/competitive';
-import { communityEnabled, getSavedAuthor, LIMIT_ERROR, setSavedAuthor, TEAM_LIMIT_PER_FORMAT, uploadTeam } from '../api/community';
+import { communityEnabled, getSavedAuthor, LIMIT_ERROR, SATURATED_ERROR, setSavedAuthor, TEAM_LIMIT_PER_FORMAT, uploadTeam } from '../api/community';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
 import type { TeamStackParamList } from '../navigation';
@@ -50,6 +50,12 @@ export default function TeamListScreen({ navigation }: Props) {
           ok: false,
           title: 'Límite alcanzado',
           msg: `Solo puedes tener ${TEAM_LIMIT_PER_FORMAT} equipos en ${formatLabel(uploadFor!.format)}. Borra uno tuyo en la Comunidad para subir otro.`,
+        });
+      } else if (msg.includes(SATURATED_ERROR)) {
+        setUploadResult({
+          ok: false,
+          title: 'Comunidad saturada',
+          msg: 'La Comunidad está saturada ahora mismo. Inténtalo de nuevo más tarde.',
         });
       } else {
         setUploadResult({ ok: false, title: 'No se pudo subir', msg });

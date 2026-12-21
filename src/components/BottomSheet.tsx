@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   Dimensions,
+  Easing,
+  Keyboard,
   Modal,
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -21,9 +23,10 @@ export interface SheetScrollProps {
   scrollEventThrottle: number;
 }
 
-// Hoja inferior reutilizable: se ajusta a su contenido (hasta un máximo), sin fondo
-// oscuro (se ve la pantalla de detrás). Se cierra tocando fuera, deslizando el asa, o
-// deslizando hacia abajo cuando la lista interior está en su tope superior.
+// Hoja inferior reutilizable: se ajusta a su contenido (hasta un máximo), con un velo muy
+// suave detrás que aparece y desaparece en fundido. Se cierra en cuanto se toca fuera (al
+// tocar, sin esperar a soltar, para que no falle si el dedo se mueve un poco), deslizando
+// el asa, o deslizando hacia abajo cuando la lista interior está en su tope superior.
 export default function BottomSheet({
   visible,
   onClose,
@@ -34,6 +37,7 @@ export default function BottomSheet({
   children: React.ReactNode | ((scroll: SheetScrollProps) => React.ReactNode);
 }) {
   const translateY = useRef(new Animated.Value(SCREEN_H)).current;
+  const fade = useRef(new Animated.Value(0)).current; // opacidad del velo de fondo
   const atTop = useRef(true);
   // Mantenemos montada la hoja mientras dura la animación de salida. El desmontaje se
   // dispara con un timeout garantizado (NO con el callback de la animación, que dentro
@@ -49,20 +53,28 @@ export default function BottomSheet({
     if (visible) {
       setRender(true);
       atTop.current = true;
-      Animated.spring(translateY, { toValue: 0, useNativeDriver: true, speed: 16, bounciness: 3 }).start();
+      // Entrada suave y sin rebote (deceleración), con el velo en fundido a la vez.
+      Animated.parallel([
+        Animated.timing(translateY, { toValue: 0, duration: 280, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+        Animated.timing(fade, { toValue: 1, duration: 280, useNativeDriver: true }),
+      ]).start();
     } else {
-      Animated.timing(translateY, { toValue: SCREEN_H, duration: 220, useNativeDriver: true }).start();
-      timer.current = setTimeout(() => setRender(false), 230);
+      Keyboard.dismiss(); // evita el salto de la hoja si el teclado estaba abierto
+      Animated.parallel([
+        Animated.timing(translateY, { toValue: SCREEN_H, duration: 240, easing: Easing.in(Easing.cubic), useNativeDriver: true }),
+        Animated.timing(fade, { toValue: 0, duration: 240, useNativeDriver: true }),
+      ]).start();
+      timer.current = setTimeout(() => setRender(false), 260);
     }
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [visible, translateY]);
+  }, [visible, translateY, fade]);
 
   const onMove = (dy: number) => translateY.setValue(dy > 0 ? dy : dy / 6); // resistencia al subir
   const onRelease = (dy: number, vy: number) => {
     if (dy > 90 || vy > 0.8) onClose(); // el efecto de arriba anima la salida al cambiar `visible`
-    else Animated.spring(translateY, { toValue: 0, useNativeDriver: true, bounciness: 0 }).start();
+    else Animated.timing(translateY, { toValue: 0, duration: 180, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   };
 
   // Arrastre desde el asa (siempre activo).
@@ -94,9 +106,12 @@ export default function BottomSheet({
   };
 
   return (
-    <Modal visible={render} transparent animationType="none" onRequestClose={onClose}>
+    <Modal visible={render} transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
       <View style={styles.root}>
-        <Pressable style={styles.bg} onPress={onClose} />
+        {/* Toque fuera = cerrar (en onPressIn: basta con apoyar el dedo). */}
+        <Pressable style={styles.bg} onPressIn={onClose}>
+          <Animated.View style={[styles.veil, { opacity: fade }]} />
+        </Pressable>
         <Animated.View style={[styles.sheet, { transform: [{ translateY }] }]} {...listPan.panHandlers}>
           <View style={styles.handleZone} {...handlePan.panHandlers}>
             <View style={styles.handle} />
@@ -111,6 +126,7 @@ export default function BottomSheet({
 const styles = StyleSheet.create({
   root: { flex: 1, justifyContent: 'flex-end' },
   bg: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  veil: { flex: 1, backgroundColor: 'rgba(0,0,0,0.28)' },
   sheet: {
     backgroundColor: colors.bg,
     borderTopLeftRadius: 22,

@@ -22,6 +22,16 @@ import type { DexEntry } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Pokedex'>;
 type Species = [string, DexEntry];
 
+// Generación de una especie: la del propio dato si lo trae (formas nuevas, megas Z-A…),
+// si no, por el rango de su número de Pokédex nacional.
+const GEN_LAST_NUM = [151, 251, 386, 493, 649, 721, 809, 905, 1025];
+function genOf(e: DexEntry): number {
+  if (e.gen) return e.gen;
+  const i = GEN_LAST_NUM.findIndex((last) => e.num <= last);
+  return i === -1 ? 9 : i + 1;
+}
+const GENS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
 export default function PokedexListScreen({ navigation }: Props) {
   const [species, setSpecies] = useState<Species[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,6 +43,8 @@ export default function PokedexListScreen({ navigation }: Props) {
   const [moveList, setMoveList] = useState<MoveListItem[]>([]);
   const [pickingMove, setPickingMove] = useState(false);
   const [moveQuery, setMoveQuery] = useState('');
+  // Filtro por generación (null = todas).
+  const [genFilter, setGenFilter] = useState<number | null>(null);
 
   useEffect(() => {
     loadSpeciesList()
@@ -46,6 +58,7 @@ export default function PokedexListScreen({ navigation }: Props) {
 
   const filtered = useMemo(() => {
     let list = species;
+    if (genFilter) list = list.filter(([, e]) => genOf(e) === genFilter);
     if (moveFilter && learners) {
       const set = learners.get(moveFilter.id);
       list = set ? list.filter(([id]) => set.has(id)) : [];
@@ -56,7 +69,8 @@ export default function PokedexListScreen({ navigation }: Props) {
     return list.filter(([, e]) =>
       isNum ? String(e.num).includes(q) : e.name.toLowerCase().includes(q),
     );
-  }, [species, query, moveFilter, learners]);
+  }, [species, query, moveFilter, learners, genFilter]);
+  const anyFilter = !!moveFilter || genFilter !== null;
 
   const filteredMoves = useMemo(() => {
     const q = moveQuery.trim().toLowerCase();
@@ -109,23 +123,34 @@ export default function PokedexListScreen({ navigation }: Props) {
           autoCorrect={false}
         />
         <Pressable
-          style={[styles.filterBtn, moveFilter && styles.filterBtnOn]}
+          style={[styles.filterBtn, anyFilter && styles.filterBtnOn]}
           onPress={() => { setMoveQuery(''); setPickingMove(true); }}
         >
-          <Ionicons name="options" size={20} color={moveFilter ? '#fff' : colors.accent} />
+          <Ionicons name="options" size={20} color={anyFilter ? '#fff' : colors.accent} />
         </Pressable>
       </View>
 
-      {moveFilter ? (
+      {anyFilter ? (
         <View style={styles.filterChipRow}>
-          <View style={styles.filterChip}>
-            <Text style={styles.filterChipText}>Aprenden: {moveFilter.nameEs}</Text>
-            <TypeBadge type={moveFilter.type} bare />
-            <Text style={styles.filterCount}>{filtered.length}</Text>
-            <Pressable hitSlop={8} onPress={() => setMoveFilter(null)}>
-              <Ionicons name="close-circle" size={18} color={colors.accent} />
-            </Pressable>
-          </View>
+          {genFilter !== null ? (
+            <View style={styles.filterChip}>
+              <Text style={styles.filterChipText}>Generación {genFilter}</Text>
+              {!moveFilter ? <Text style={styles.filterCount}>{filtered.length}</Text> : <View style={{ marginLeft: 'auto' }} />}
+              <Pressable hitSlop={8} onPress={() => setGenFilter(null)}>
+                <Ionicons name="close-circle" size={18} color={colors.accent} />
+              </Pressable>
+            </View>
+          ) : null}
+          {moveFilter ? (
+            <View style={styles.filterChip}>
+              <Text style={styles.filterChipText}>Aprenden: {moveFilter.nameEs}</Text>
+              <TypeBadge type={moveFilter.type} bare />
+              <Text style={styles.filterCount}>{filtered.length}</Text>
+              <Pressable hitSlop={8} onPress={() => setMoveFilter(null)}>
+                <Ionicons name="close-circle" size={18} color={colors.accent} />
+              </Pressable>
+            </View>
+          ) : null}
         </View>
       ) : (
         <Text style={styles.tierNote}>
@@ -146,15 +171,32 @@ export default function PokedexListScreen({ navigation }: Props) {
         renderItem={renderItem}
         ListEmptyComponent={
           <Text style={[styles.dim, { textAlign: 'center', marginTop: 40 }]}>
-            {moveFilter ? `Ningún Pokémon aprende ${moveFilter.nameEs}${query ? ` que coincida con “${query}”` : ''}.` : `Sin resultados para “${query}”.`}
+            {moveFilter
+              ? `Ningún Pokémon${genFilter ? ` de la ${genFilter}.ª generación` : ''} aprende ${moveFilter.nameEs}${query ? ` que coincida con “${query}”` : ''}.`
+              : query ? `Sin resultados para “${query}”.` : 'Sin resultados.'}
           </Text>
         }
       />
 
-      {/* Hoja: elegir movimiento para filtrar */}
+      {/* Hoja de filtros: generación + movimiento */}
       <BottomSheet visible={pickingMove} onClose={() => setPickingMove(false)}>
         {(scroll) => (
           <>
+            <Text style={styles.sheetTitle}>Filtrar por generación</Text>
+            <View style={styles.genRow}>
+              <Pressable style={[styles.genChip, genFilter === null && styles.genChipOn]} onPress={() => setGenFilter(null)}>
+                <Text style={[styles.genChipText, genFilter === null && styles.genChipTextOn]}>Todas</Text>
+              </Pressable>
+              {GENS.map((g) => (
+                <Pressable
+                  key={g}
+                  style={[styles.genChip, genFilter === g && styles.genChipOn]}
+                  onPress={() => setGenFilter(genFilter === g ? null : g)}
+                >
+                  <Text style={[styles.genChipText, genFilter === g && styles.genChipTextOn]}>{g}</Text>
+                </Pressable>
+              ))}
+            </View>
             <Text style={styles.sheetTitle}>Filtrar por movimiento</Text>
             <TextInput
               style={styles.moveSearch}
@@ -202,7 +244,7 @@ const styles = StyleSheet.create({
   },
   filterBtn: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
   filterBtnOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-  filterChipRow: { paddingHorizontal: 12, paddingBottom: 8 },
+  filterChipRow: { paddingHorizontal: 12, paddingBottom: 8, gap: 6 },
   filterChip: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, borderRadius: 12, paddingLeft: 12, paddingRight: 8, paddingVertical: 8 },
   filterChipText: { color: colors.text, fontWeight: '800', fontSize: 13 },
   filterCount: { color: colors.accent, fontWeight: '900', fontSize: 13, marginLeft: 'auto' },
@@ -210,6 +252,11 @@ const styles = StyleSheet.create({
   list: { padding: 8 },
   column: { gap: 10, paddingHorizontal: 4 },
 
+  genRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 2, paddingBottom: 12 },
+  genChip: { minWidth: 34, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, alignItems: 'center' },
+  genChipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  genChipText: { color: colors.text, fontWeight: '800', fontSize: 13 },
+  genChipTextOn: { color: '#fff' },
   sheetTitle: { color: colors.text, fontSize: 16, fontWeight: '800', paddingHorizontal: 4, paddingBottom: 8 },
   moveSearch: { backgroundColor: colors.card, color: colors.text, marginBottom: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border },
   moveOpt: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9, paddingHorizontal: 6, borderBottomWidth: 1, borderColor: colors.border },

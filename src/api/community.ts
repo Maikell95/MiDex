@@ -35,6 +35,10 @@ export interface SharedTeam {
 export const TEAM_LIMIT_PER_FORMAT = 4;
 // Error que lanza el trigger de la BD cuando se alcanza el límite.
 export const LIMIT_ERROR = 'LIMIT_TIER';
+// La BD frena la inundación con un tope global (inserts/min) y un tope total de filas.
+// NOTA (a revisar): al ser topes globales, un abusador podría saturar la Comunidad y
+// bloquear subidas de todos. Aceptable para una app de afición; mensaje aparte en la app.
+export const SATURATED_ERROR = 'COMMUNITY_SATURATED';
 
 export function communityEnabled(): boolean {
   return /^https?:\/\//.test(SUPABASE_URL) && SUPABASE_ANON.length > 20;
@@ -78,6 +82,18 @@ async function getMine(): Promise<string[]> {
 async function setMine(ids: string[]): Promise<void> {
   try { await AsyncStorage.setItem(MINE_KEY, JSON.stringify(ids)); } catch { /* ignora */ }
 }
+// IDs de equipos a los que ESTE dispositivo ya dio like: se guardan en el móvil para que el
+// corazón siga marcado al volver a entrar (la BD además deduplica por token, ver likeTeam).
+const LIKED_KEY = 'pkdx.community.liked';
+export async function getLikedIds(): Promise<Set<string>> {
+  try { return new Set(JSON.parse((await AsyncStorage.getItem(LIKED_KEY)) ?? '[]') as string[]); } catch { return new Set(); }
+}
+async function addLikedId(id: string): Promise<void> {
+  const ids = await getLikedIds();
+  ids.add(id);
+  try { await AsyncStorage.setItem(LIKED_KEY, JSON.stringify([...ids])); } catch { /* ignora */ }
+}
+
 // IDs de equipos subidos desde ESTE dispositivo (para mostrar el botón de borrar).
 export async function getMyTeamIds(): Promise<Set<string>> {
   return new Set(await getMine());
@@ -118,6 +134,8 @@ export async function uploadTeam(t: SavedTeam, author: string): Promise<void> {
   if (!res.ok) {
     const txt = await res.text().catch(() => '');
     if (txt.includes(LIMIT_ERROR)) throw new Error(LIMIT_ERROR);
+    // Topes globales de la BD (freno a la inundación): saturación temporal.
+    if (txt.includes('RATE_GLOBAL') || txt.includes('DB_FULL')) throw new Error(SATURATED_ERROR);
     throw new Error(`Error ${res.status} al subir el equipo.`);
   }
   // Recuerda que este equipo es propio (para poder borrarlo luego).
@@ -159,10 +177,14 @@ export async function listShared(
 
 export async function likeTeam(id: string): Promise<void> {
   if (!communityEnabled()) return;
+  await addLikedId(id);
+  // Pasa el token de dispositivo como "voter_token": la BD deduplica el like
+  // (tabla team_likes con UNIQUE), así que repetir no infla el contador.
+  const token = await getOwnerToken();
   await fetch(`${SUPABASE_URL}/rest/v1/rpc/like_team`, {
     method: 'POST',
     headers: headers(),
-    body: JSON.stringify({ team_id: id }),
+    body: JSON.stringify({ team_id: id, token }),
   }).catch(() => {});
 }
 

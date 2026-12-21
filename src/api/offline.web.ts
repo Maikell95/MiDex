@@ -88,3 +88,8 @@ export function cachedJson<T>(key: string, fetchFresh: () => Promise<T>): Promis
   p.catch(() => delete memCache[key]);
   return p as Promise<T>;
 }
+
+// Guarda `data` bajo la misma clave que usa cachedJson (para cachés que se actualizan desde la app).
+export async function saveCachedJson(key: string, data: unknown): Promise<void> {
+  await putEntry('comp_' + key.replace(/[^a-z0-9]+/gi, '_'), data);
+}

@@ -56,14 +56,21 @@ export async function getFormatsForGen(gen: number): Promise<FormatInfo[]> {
   return out;
 }
 
-// Mapa tier del pokedex -> formato por defecto.
-const TIER_TO_FORMAT: Record<string, string> = {
-  AG: 'gen9anythinggoes', Uber: 'gen9ubers', OU: 'gen9ou', UUBL: 'gen9ou', UU: 'gen9uu',
-  RUBL: 'gen9uu', RU: 'gen9ru', NUBL: 'gen9ru', NU: 'gen9nu', PUBL: 'gen9nu', PU: 'gen9pu',
-  ZUBL: 'gen9pu', ZU: 'gen9zu', LC: 'gen9lc',
+// Tier (del pokedex o derivado del uso) -> formato de la generación indicada. Única tabla de
+// verdad: la usan el formato por defecto del detalle competitivo y el análisis de la Pokédex.
+// Los tiers "BL" (borderline) juegan en el tier superior. Devuelve null si no hay formato
+// (Illegal, CAP, sin tier). NFE devuelve el formato nfe; si no tiene datos, las capas
+// superiores lo tratan como "sin análisis".
+const TIER_SUFFIX: Record<string, string> = {
+  AG: 'anythinggoes', Uber: 'ubers', OU: 'ou', UUBL: 'ou', UU: 'uu', RUBL: 'uu', RU: 'ru',
+  NUBL: 'ru', NU: 'nu', PUBL: 'nu', PU: 'pu', ZUBL: 'pu', ZU: 'zu', LC: 'lc', NFE: 'nfe',
 };
+export function tierToFormat(tier?: string, gen = 9): string | null {
+  const suf = tier ? TIER_SUFFIX[tier] : undefined;
+  return suf ? `gen${gen}${suf}` : null;
+}
 export function defaultFormatForTier(tier?: string): string {
-  return (tier && TIER_TO_FORMAT[tier]) || 'gen9ou';
+  return tierToFormat(tier) ?? 'gen9ou';
 }
 
 // Escala de tiers singles de alto a bajo. Un Pokémon es LEGAL en un tier si juega en ese
@@ -372,7 +379,7 @@ export interface CompetitiveData {
   synthesized?: boolean; // true si el set se generó a partir de las estadísticas de uso
 }
 
-const SKIP_VALUES = new Set(['', 'Nothing', 'Other', 'No Item', 'Nothing/Other']);
+export const SKIP_VALUES = new Set(['', 'Nothing', 'Other', 'No Item', 'No Ability', 'Nothing/Other']);
 const EV_KEYS: StatKey[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
 // Clave más frecuente de un histograma de uso (abilities/items/teraTypes…), ignorando ruido.
@@ -457,6 +464,18 @@ async function resolveSets(
 }
 
 export async function getCompetitive(name: string, format: string): Promise<CompetitiveData> {
+  const data = await getCompetitiveRaw(name, format);
+  if (data.overview || data.sets || data.stat) return data;
+  // Megas/formas sin datos propios: probamos con la especie base (Gengar-Mega -> Gengar).
+  const base = (await loadPokedex().catch(() => null))?.[toId(name)]?.baseSpecies;
+  if (base && base !== name) {
+    const b = await getCompetitiveRaw(base, format);
+    if (b.overview || b.sets || b.stat) return b;
+  }
+  return data;
+}
+
+async function getCompetitiveRaw(name: string, format: string): Promise<CompetitiveData> {
   const [analyses, stats] = await Promise.all([
     loadAnalyses(format).catch(() => ({})),
     loadStats(format).catch(() => ({ battles: 0, pokemon: {} } as FormatStats)),

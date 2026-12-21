@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -17,6 +18,7 @@ import { spriteCandidates } from '../utils';
 
 interface Row extends GmaxInfo {
   desc: string;
+  untranslated?: boolean; // true si falló la traducción automática (desc está en inglés)
 }
 
 function Reference() {
@@ -75,11 +77,12 @@ export default function GmaxScreen() {
     loadGmaxList()
       .then(async (list) => {
         const translated = await Promise.all(
-          list.map(async (g) => ({
-            ...g,
+          list.map(async (g): Promise<Row> => {
             // Preferimos la descripción clara curada; si faltara, traducimos la de Showdown.
-            desc: g.descEs ?? (g.descEn ? await translateEs(g.descEn) : ''),
-          })),
+            if (g.descEs || !g.descEn) return { ...g, desc: g.descEs ?? '' };
+            const t = await translateEs(g.descEn);
+            return { ...g, desc: t.text, untranslated: !t.translated };
+          }),
         );
         if (!cancelled) setRows(translated);
       })
@@ -88,6 +91,14 @@ export default function GmaxScreen() {
       cancelled = true;
     };
   }, []);
+
+  // Reintenta la traducción de una fila que falló.
+  async function retry(id: string) {
+    const row = rows?.find((r) => r.id === id);
+    if (!row?.descEn) return;
+    const t = await translateEs(row.descEn);
+    setRows((cur) => cur && cur.map((r) => (r.id === id ? { ...r, desc: t.text, untranslated: !t.translated } : r)));
+  }
 
   const filtered = useMemo(() => {
     if (!rows) return [];
@@ -143,6 +154,11 @@ export default function GmaxScreen() {
                 {item.moveType ? <TypeBadge type={item.moveType} small /> : null}
               </View>
               {item.desc ? <Text style={styles.desc}>{item.desc}</Text> : null}
+              {item.untranslated ? (
+                <Pressable onPress={() => retry(item.id)}>
+                  <Text style={styles.untranslated}>No se pudo traducir; texto original en inglés. Reintentar</Text>
+                </Pressable>
+              ) : null}
             </View>
           </View>
         )}
@@ -200,4 +216,5 @@ const styles = StyleSheet.create({
   moveRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 1, flexWrap: 'wrap' },
   moveName: { color: colors.text, fontSize: 16, fontWeight: '800' },
   desc: { color: colors.textDim, fontSize: 13, lineHeight: 18, marginTop: 4 },
+  untranslated: { color: colors.accent, fontSize: 11, fontWeight: '700', marginTop: 4 },
 });

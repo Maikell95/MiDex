@@ -3,7 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, Modal, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from '../rn';
 import { formatLabel } from '../api/competitive';
-import { communityEnabled, deleteShared, getMyTeamIds, likeTeam, listShared, type SharedTeam } from '../api/community';
+import { communityEnabled, deleteShared, getLikedIds, getMyTeamIds, likeTeam, listShared, type SharedTeam } from '../api/community';
 import { loadPokedex } from '../api/dex';
 import PokeImage from '../components/PokeImage';
 import ScreenBackground from '../components/ScreenBackground';
@@ -35,6 +35,7 @@ export default function CommunityScreen({ navigation }: Props) {
       setById(m);
     });
     getMyTeamIds().then(setMine).catch(() => {});
+    getLikedIds().then(setLiked).catch(() => {});
   }, []);
 
   const doDelete = async () => {

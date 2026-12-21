@@ -48,11 +48,16 @@ export default function SpeedTiersScreen({ navigation }: Props) {
     Promise.all([getUsageRanking(format), loadSpeciesList()])
       .then(([list, species]) => {
         if (cancelled) return;
-        // Añadimos TODAS las megaevoluciones (con su Velocidad base y sprite correcto),
-        // aunque no tengan datos de uso en este formato, para ver sus speed tiers.
+        // Añadimos las megaevoluciones de la generación elegida (con su Velocidad base y sprite
+        // correcto), aunque no tengan datos de uso en este formato, para ver sus speed tiers:
+        //  - megas clásicas (X/Y y ROZA, marcadas "Past"): de 6.ª generación en adelante;
+        //  - megas nuevas (marcadas "Future"): solo en 9.ª generación.
+        // Las CAP (fanmade) no se incluyen nunca.
+        const megaAllowed = (e: { isNonstandard?: string }) =>
+          e.isNonstandard === 'Future' ? gen >= 9 : e.isNonstandard === 'CAP' ? false : gen >= 6;
         const byName = new Map(list.filter((m) => m.entry).map((m) => [m.name, m] as const));
         for (const [, e] of species) {
-          if (e.forme?.startsWith('Mega') && !byName.has(e.name)) {
+          if (e.forme?.startsWith('Mega') && megaAllowed(e) && !byName.has(e.name)) {
             byName.set(e.name, { name: e.name, usage: 0, entry: e });
           }
         }
@@ -65,7 +70,7 @@ export default function SpeedTiersScreen({ navigation }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [format]);
+  }, [format, gen]);
 
   const filtered = useMemo(() => {
     if (!mons) return [];

@@ -4,7 +4,7 @@
 import type { DexEntry, Learnsets, LearnedMove, Moves, Pokedex } from '../types';
 import { describeEvolution } from '../evoText';
 import { loadFormArtIds, loadMoveNamesEs } from './i18n';
-import { offlineJson } from './offline';
+import { cachedJson, offlineJson } from './offline';
 
 // Una forma es oficial si no es CAP (Create-A-Pokémon de Smogon) ni Custom.
 // OJO: "Past" = megas de gen 6/7; "Future" = megas nuevas de Pokémon Legends: Z-A.
@@ -34,8 +34,57 @@ export function loadPokedex(): Promise<Pokedex> {
       'pokedex',
       () => require('../../assets/data/pokedex.json'),
       fetchSD<Pokedex>('pokedex.json'),
-    );
+    ).then(async (dex) => applyUsageTiers(dex, await loadUsageTiers()));
   return pokedexPromise;
+}
+
+// El tier estático de Showdown está desfasado (Roaring Moon figura como Uber y se juega en OU).
+// Lo sustituimos por el tier derivado del uso real (tiers-gen9.json, generado con
+// scripts/build-tiers.mjs). Si el Pokémon no está en ese fichero se conserva el tier del dex.
+function applyUsageTiers(dex: Pokedex, tiers: Record<string, string>): Pokedex {
+  for (const e of Object.values(dex)) {
+    const t = tiers[e.name];
+    if (t) e.tier = t;
+  }
+  return dex;
+}
+
+// Tiers por uso, siempre al día sin sacar versión nueva: una GitHub Action
+// (.github/workflows/update-tiers.yml) regenera cada mes el fichero en main y la app lo
+// descarga de ahí (~12 KB). Se guarda en el móvil y se refresca en segundo plano cada día.
+// Si no hay conexión ni copia descargada, se usa la que va empaquetada en la app.
+type TiersFile = { _meta?: { generatedAt?: string }; tiers: Record<string, string> };
+const TIERS_URL = 'https://raw.githubusercontent.com/Maikell95/MiDex-Repo-Of/main/assets/data/tiers-gen9.json';
+
+async function fetchRemoteTiers(): Promise<TiersFile> {
+  const res = await fetch(TIERS_URL);
+  if (!res.ok) throw new Error(`tiers ${res.status}`);
+  const j = (await res.json()) as TiersFile;
+  // Validación mínima: un fichero vacío o roto no debe pisar los tiers buenos.
+  if (!j?.tiers || Object.keys(j.tiers).length < 200) throw new Error('tiers inválidos');
+  return j;
+}
+
+async function loadUsageTiers(): Promise<Record<string, string>> {
+  let bundled: TiersFile = { tiers: {} };
+  try {
+    bundled = require('../../assets/data/tiers-gen9.json') as TiersFile;
+  } catch {
+    /* sin fichero empaquetado */
+  }
+  try {
+    // La primera vez (sin copia en el móvil) no se espera más de 1,5 s a la red: se arranca
+    // con la empaquetada y la descarga termina y se guarda para el siguiente arranque.
+    const remote = await Promise.race([
+      cachedJson<TiersFile>('usage-tiers-gen9', fetchRemoteTiers),
+      new Promise<null>((r) => setTimeout(() => r(null), 1500)),
+    ]);
+    const newer = (remote?._meta?.generatedAt ?? '') >= (bundled._meta?.generatedAt ?? '');
+    if (remote?.tiers && Object.keys(remote.tiers).length >= 200 && newer) return remote.tiers;
+  } catch {
+    /* sin red ni caché: empaquetada */
+  }
+  return bundled.tiers;
 }
 
 export function loadMoves(): Promise<Moves> {

@@ -102,3 +102,15 @@ export function cachedJson<T>(key: string, fetchFresh: () => Promise<T>): Promis
   p.catch(() => delete memCache[key]); // si falla (sin caché + sin internet), permitir reintento
   return p as Promise<T>;
 }
+
+// Guarda `data` bajo la misma clave que usa cachedJson (para cachés que se actualizan desde
+// la app, como las traducciones). Falla en silencio si no se puede escribir.
+export async function saveCachedJson(key: string, data: unknown): Promise<void> {
+  const safe = key.replace(/[^a-z0-9]+/gi, '_');
+  try {
+    await ensureDir();
+    await FileSystem.writeAsStringAsync(`${DIR}comp_${safe}.json`, JSON.stringify(data));
+  } catch {
+    /* ignora */
+  }
+}

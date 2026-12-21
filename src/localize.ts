@@ -15,11 +15,33 @@ const TYPE_ES: Record<string, string> = {
   ice: 'Hielo', fighting: 'Lucha', poison: 'Veneno', ground: 'Tierra', flying: 'Volador',
   psychic: 'Psíquico', bug: 'Bicho', rock: 'Roca', ghost: 'Fantasma', dragon: 'Dragón',
   dark: 'Siniestro', steel: 'Acero', fairy: 'Hada',
+  stellar: 'Astral', // teratipo Astral (solo existe como Teratipo)
 };
 
 const toId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+// Slug estilo PokéAPI: sin diacríticos ("Poké Ball" -> poke-ball), sin apóstrofos ni puntos.
 const slug = (s: string) =>
-  s.toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Nombres de objeto de Showdown que PokéAPI llama distinto (slug Showdown -> slug PokéAPI).
+const ITEM_ALIASES: Record<string, string> = {
+  leek: 'stick', // Puerro (Farfetch'd)
+  'pretty-feather': 'pretty-wing',
+};
+
+// Busca el objeto en español: slug directo, alias Showdown->PokéAPI y variante "--held"
+// (los cristales Z de PokéAPI se llaman "electrium-z--held").
+function itemEs(items: Map<string, string>, n: string): string {
+  const s = slug(n);
+  return items.get(s) ?? items.get(ITEM_ALIASES[s] ?? '') ?? items.get(`${s}--held`) ?? n;
+}
+
+// "Hidden Power Ice" / hiddenpowerice60 -> tipo en español (o null si no es Poder Oculto tipado).
+function hiddenPowerType(n: string): string | null {
+  const m = toId(n).match(/^hiddenpower([a-z]+?)\d*$/);
+  return m && TYPE_ES[m[1]] ? TYPE_ES[m[1]] : null;
+}
 
 export function typeEs(name: string): string {
   return TYPE_ES[name.toLowerCase()] ?? name;
@@ -52,8 +74,13 @@ export function loadCompetitiveLocale(): Promise<CompLocale> {
         if (t) moveMap.set(id, t);
       }
       const result: CompLocale = {
-        move: (n: string) => moveMap.get(toId(n)) ?? n,
-        item: (n: string) => items.get(slug(n)) ?? n,
+        move: (n: string) => {
+          // Poder Oculto: moves.json mapea todos los tipos al nº 237; conservamos el tipo.
+          const hp = hiddenPowerType(n);
+          if (hp) return `${moveMap.get('hiddenpower') ?? 'Poder Oculto'} ${hp}`;
+          return moveMap.get(toId(n)) ?? n;
+        },
+        item: (n: string) => itemEs(items, n),
         ability: (n: string) => abil.get(toId(n))?.name ?? n,
         nature: (n: string) => NATURE_ES[n] ?? n,
         type: (n: string) => typeEs(n),

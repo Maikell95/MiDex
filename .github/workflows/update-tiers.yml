@@ -1,0 +1,44 @@
+# Actualiza cada mes los tiers por uso (assets/data/tiers-gen9.json) a partir de las
+# estadísticas de Smogon. La app descarga este fichero desde main, así que los tiers se
+# mantienen al día sin publicar una versión nueva.
+name: Actualizar tiers por uso
+
+on:
+  schedule:
+    # Smogon publica las estadísticas del mes anterior en los primeros días del mes:
+    # se comprueba los días 3 y 10 a las 06:00 UTC.
+    - cron: '0 6 3,10 * *'
+  workflow_dispatch: # permite lanzarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-tiers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generar tiers por uso
+        run: node scripts/build-tiers.mjs
+
+      - name: Subir cambios (solo si los tiers han cambiado)
+        run: |
+          if git diff --quiet -- assets/data/tiers-gen9.json; then
+            echo "Tiers sin cambios."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/tiers-gen9.json
+          git commit -m "datos: tiers por uso actualizados ($(date -u +%Y-%m))"
+          git push

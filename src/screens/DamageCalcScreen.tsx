@@ -78,7 +78,7 @@ interface Side {
   status?: string; // '' = sano; 'brn' | 'par' | 'psn' | 'tox' | 'slp' | 'frz'
   boosts?: Partial<Record<StatKey, number>>; // niveles de característica -6..+6
 }
-const emptySide = (): Side => ({ name: '', level: 100, nature: 'Hardy', evs: {} });
+const emptySide = (): Side => ({ name: '', level: 100, nature: 'Quirky', evs: {} });
 
 export default function DamageCalcScreen() {
   const [species, setSpecies] = useState<Array<[string, DexEntry]>>([]);
@@ -551,10 +551,18 @@ function SideCard({
   const sel = side.item ? items.find((i) => i.calc === side.item) : undefined;
   const evKeys: StatKey[] = offensive ? ['atk', 'spa'] : ['hp', 'def', 'spd'];
   const evLbl = STAT_ABBR;
-  // Solo naturalezas útiles para cada lado: atacante -> suben Atk o At. Esp.; defensor -> Def o Def. Esp.
+  // Naturalezas útiles para cada lado, y en ambos "Rara" (neutra, no modifica nada):
+  //  - atacante: las 4 de referencia en competitivo (Alegre, Firme, Miedosa, Modesta);
+  //  - defensor: todas las que tocan Def o Def. Esp. (primero las que las suben, luego las que las bajan).
+  const byName = (n: string) => NATURES.find((x) => x.name === n)!;
+  const touchesDef = (s?: string) => s === 'def' || s === 'spd';
   const natureList = offensive
-    ? NATURES.filter((n) => n.plus === 'atk' || n.plus === 'spa')
-    : NATURES.filter((n) => n.plus === 'def' || n.plus === 'spd');
+    ? ['Jolly', 'Adamant', 'Timid', 'Modest', 'Quirky'].map(byName)
+    : [
+        ...NATURES.filter((n) => touchesDef(n.plus)),
+        ...NATURES.filter((n) => touchesDef(n.minus) && !touchesDef(n.plus)),
+        byName('Quirky'),
+      ];
   return (
     <View style={styles.card}>
       <View style={styles.cardHead}>

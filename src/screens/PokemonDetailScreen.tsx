@@ -9,7 +9,7 @@ import {
   View,
 } from '../rn';
 import { smoothLayout } from '../anim';
-import { defaultFormatForTier } from '../api/competitive';
+import { getFormatsForGen, tierToFormat } from '../api/competitive';
 import { getEvolutionStages, getLearnedMoves, type EvoNode } from '../api/dex';
 import { loadAbilitiesEs, loadEvYield, type AbilityEs } from '../api/i18n';
 import { getAnalysis } from '../api/smogon';
@@ -59,7 +59,10 @@ const EV_ORDER = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 // Resumen competitivo (un solo párrafo) ya traducido para la Pokédex.
 interface CompText {
   label: string;
-  overview: string;
+  overview: string; // traducido (o el original en inglés si no se pudo traducir)
+  raw: string; // texto original en inglés (para reintentar)
+  translated: boolean;
+  notice?: string; // aviso si no es el formato propio del Pokémon
   format: string; // formato donde se encontró (para el análisis completo)
   name: string; // nombre con el que se encontró (base para megas)
 }
@@ -86,6 +89,8 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
   const [evo, setEvo] = useState<{ stages: EvoNode[][]; currentId: string } | null>(null);
   const [comp, setComp] = useState<CompText | null>(null);
   const [compLoading, setCompLoading] = useState(true);
+  const [ownFormat, setOwnFormat] = useState<string | null>(null); // formato propio con datos (para el CTA)
+  const [retrying, setRetrying] = useState(false);
 
   useEffect(() => {
     // Habilidades: mostramos la CONDICIÓN EXACTA (short_effect de PokéAPI, preciso)
@@ -101,8 +106,8 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
             if (!info) return;
             if (info.effectEn) {
               // Traducción online del efecto preciso; si falla/queda vacía, usamos flavor ES o el inglés.
-              const t = await translateEs(info.effectEn).catch(() => '');
-              out[key] = t || info.flavorEs || info.effectEn;
+              const t = await translateEs(info.effectEn).catch(() => null);
+              out[key] = t?.translated && t.text ? t.text : info.flavorEs || info.effectEn;
             } else if (info.flavorEs) {
               out[key] = info.flavorEs;
             }
@@ -121,20 +126,39 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
       try {
         const res = await getAnalysis(entry);
         if (res) {
-          const overview = await translateEs(stripHtml(res.summary));
-          setComp({ label: res.label, overview, format: res.format, name: res.name });
+          const raw = stripHtml(res.summary);
+          const tr = await translateEs(raw);
+          setComp({
+            label: res.label, overview: tr.text, raw, translated: tr.translated,
+            notice: res.notice, format: res.format, name: res.name,
+          });
         } else {
           setComp(null);
         }
       } catch {
         setComp(null);
-      } finally {
-        setCompLoading(false);
       }
+      // Formato propio del Pokémon (según su tier) solo si hay datos de uso: así el botón no
+      // lleva a una pantalla vacía (LC/NFE/Illegal sin datos -> se oculta).
+      const own = tierToFormat(entry.tier);
+      if (own) {
+        const avail = await getFormatsForGen(9).catch(() => []);
+        if (avail.some((f) => f.id === own)) setOwnFormat(own);
+      }
+      setCompLoading(false);
     })();
   }, [id]);
 
   const total = statTotal(entry);
+
+  // Reintenta la traducción del resumen cuando falló (sin red).
+  async function retryTranslate() {
+    if (!comp) return;
+    setRetrying(true);
+    const tr = await translateEs(comp.raw);
+    setComp((c) => (c ? { ...c, overview: tr.text, translated: tr.translated } : c));
+    setRetrying(false);
+  }
 
   function toggleAbility(key: string) {
     smoothLayout();
@@ -153,7 +177,7 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
       <View style={[styles.header, { backgroundColor: typeColor(entry.types[0]) + '22' }]}>
         <View style={styles.headerTop}>
           <Text style={styles.num}>{dexNumber(entry.num)}</Text>
-          <TierBadge tier={entry.tier} />
+          <TierBadge tier={entry.tier} large />
         </View>
         <ArtworkCarousel entry={entry} />
         <Text style={styles.name}>{formatName(entry.name)}</Text>
@@ -252,23 +276,27 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
         })}
       </Section>
 
-      {/* Resumen competitivo (Smogon, traducido) */}
+      {/* Resumen competitivo (Smogon, traducido). Se oculta si no hay análisis ni formato con datos. */}
+      {compLoading || comp || ownFormat ? (
       <Section title="Resumen competitivo">
+        {comp || ownFormat ? (
         <Pressable
           style={styles.compLink}
           onPress={() =>
             (navigation as any).navigate('CompetitivoTab', {
               screen: 'CompetitiveDetail',
               initial: false, // deja la lista "Meta" debajo para poder volver a ella
+              // Nombre resuelto (p. ej. Gengar para Gengar-Mega) y el formato donde hay datos.
               params: comp
-                ? { name: entry.name, format: comp.format }
-                : { name: entry.name, format: defaultFormatForTier(entry.tier) },
+                ? { name: comp.name, format: comp.format }
+                : { name: entry.name, format: ownFormat },
             })
           }
         >
           <Text style={styles.compLinkText}>Ver análisis competitivo completo</Text>
           <Text style={styles.compLinkArrow}>→</Text>
         </Pressable>
+        ) : null}
         {compLoading ? (
           <View style={styles.compLoading}>
             <ActivityIndicator color={colors.accent} />
@@ -279,11 +307,22 @@ export default function PokemonDetailScreen({ route, navigation }: Props) {
             <View style={[styles.formatTag, { borderColor: tierColor(entry.tier) }]}>
               <Text style={[styles.formatTagText, { color: tierColor(entry.tier) }]}>{comp.label}</Text>
             </View>
+            {comp.notice ? <Text style={styles.mtNote}>{comp.notice}</Text> : null}
             <Text style={styles.body}>{comp.overview}</Text>
-            <Text style={styles.mtNote}>Traducción automática (EN→ES).</Text>
+            {comp.translated ? (
+              <Text style={styles.mtNote}>Traducción automática (EN→ES).</Text>
+            ) : (
+              <View>
+                <Text style={styles.mtNote}>No se pudo traducir; texto original en inglés.</Text>
+                <Pressable onPress={retryTranslate} disabled={retrying} style={styles.retryBtn}>
+                  <Text style={styles.retryText}>{retrying ? 'Traduciendo…' : 'Reintentar'}</Text>
+                </Pressable>
+              </View>
+            )}
           </View>
         ) : null}
       </Section>
+      ) : null}
 
       {/* Movimientos (clicables: muestran qué hacen) */}
       <Section title={`Movimientos que aprende${moves ? ` (${moves.length})` : ''}`}>
@@ -412,6 +451,8 @@ const styles = StyleSheet.create({
   set: { marginTop: 14, borderLeftWidth: 3, borderColor: colors.accent, paddingLeft: 10 },
   setName: { color: colors.text, fontWeight: '800', fontSize: 15, marginBottom: 4 },
   mtNote: { color: colors.textDim, fontSize: 11, fontStyle: 'italic', marginTop: 12 },
+  retryBtn: { alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.accent },
+  retryText: { color: colors.accent, fontSize: 12, fontWeight: '700' },
   dim: { color: colors.textDim, fontSize: 13, lineHeight: 19 },
 
   moveItem: { borderBottomWidth: 1, borderColor: colors.border },
