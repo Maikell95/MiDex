@@ -20,7 +20,7 @@ export interface UpdateInfo {
 const parseVer = (v: string): number[] => v.replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
 
 // ¿remote > local?
-function isNewer(remote: string, local: string): boolean {
+export function isNewer(remote: string, local: string): boolean {
   const r = parseVer(remote);
   const l = parseVer(local);
   for (let i = 0; i < Math.max(r.length, l.length); i++) {

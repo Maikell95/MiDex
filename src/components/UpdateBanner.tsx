@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from '../rn';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { checkForUpdate, type UpdateInfo } from '../api/update';
+import * as Application from 'expo-application';
+import { checkForUpdate, isNewer, type UpdateInfo } from '../api/update';
 import {
   getDownloadState,
   installReady,
@@ -27,7 +28,10 @@ export default function UpdateBanner() {
   }, []);
 
   const version = info?.version ?? dl.version;
-  const active = dl.status !== 'idle'; // hay descarga en curso/lista/con error
+  // 'active' solo cuenta si la descarga es de una versión REALMENTE más nueva que la instalada;
+  // así un resto 'ready'/'downloading' de una versión ya instalada no muestra el banner.
+  const native = Application.nativeApplicationVersion ?? '0.0.0';
+  const active = dl.status !== 'idle' && !!dl.version && isNewer(dl.version, native);
   // Se muestra si hay actualización disponible o una descarga en marcha.
   if ((!info || dismissed) && !active) return null;
   if (!version) return null;

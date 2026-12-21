@@ -14,9 +14,11 @@
 // pantalla, y reanudar automáticamente tras cortes o al reabrir la app.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Application from 'expo-application';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as IntentLauncher from 'expo-intent-launcher';
 import { AppState, Platform } from '../rn';
+import { isNewer } from './update';
 
 const KEY = 'update.download.v1';
 const FILE = `${FileSystem.documentDirectory}midex-update.apk`; // persiste entre arranques
@@ -58,11 +60,31 @@ async function load(): Promise<Record<string, unknown> | null> {
   try { const raw = await AsyncStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
 }
 
+// ¿La versión guardada ya NO es más nueva que la instalada? (p. ej. un APK que se descargó
+// con una versión anterior y que ya se instaló). En ese caso es un resto obsoleto.
+function isStaleVersion(version: unknown): boolean {
+  if (typeof version !== 'string' || !version) return true;
+  return !isNewer(version, Application.nativeApplicationVersion ?? '0.0.0');
+}
+
+// Borra el APK descargado, limpia el estado persistido y vuelve a 'idle' sin emitir "ready".
+// Evita que un resto de una actualización ya instalada relance el instalador o deje el banner.
+async function discardStale() {
+  clearRetry();
+  target = null;
+  running = false;
+  try { await FileSystem.deleteAsync(FILE, { idempotent: true }); } catch { /* ignore */ }
+  try { await AsyncStorage.removeItem(KEY); } catch { /* ignore */ }
+  emit({ status: 'idle', progress: 0, version: null });
+}
+
 // Lanza el instalador si hay un APK listo y la app está en primer plano.
 async function maybeInstall() {
   if (state.status !== 'ready' || AppState.currentState !== 'active') return;
+  const saved = await load();
+  // Nunca lances el instalador de una versión que ya no es más nueva que la instalada.
+  if (isStaleVersion((saved?.version as string) ?? state.version)) { await discardStale(); return; }
   try {
-    const saved = await load();
     const uri = (saved?.fileUri as string) ?? FILE;
     const contentUri = await FileSystem.getContentUriAsync(uri);
     await IntentLauncher.startActivityAsync('android.intent.action.VIEW', {
@@ -138,6 +160,9 @@ export async function resumePendingDownload() {
   if (Platform.OS !== 'android') return;
   const saved = await load();
   if (!saved?.url || !saved?.version) return;
+  // Si lo guardado corresponde a una versión que ya está instalada (o más vieja), es un
+  // resto: bórralo y no muestres el banner ni relances el instalador.
+  if (isStaleVersion(saved.version)) { await discardStale(); return; }
   target = { url: saved.url as string, version: saved.version as string };
   if (saved.ready) {
     emit({ status: 'ready', progress: 1, version: target.version });
