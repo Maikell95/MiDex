@@ -85,6 +85,7 @@ function TeamStackScreen() {
       <TeamStack.Screen name="Battle" component={BattleScreen} options={{ title: 'Combate' }} />
       <TeamStack.Screen name="Community" component={CommunityScreen} options={{ title: 'Comunidad' }} />
       <TeamStack.Screen name="CommunityDetail" component={CommunityDetailScreen} options={{ title: 'Equipo de la comunidad' }} />
+      <TeamStack.Screen name="DamageCalc" component={DamageCalcScreen} options={{ title: 'Calculadora de daño' }} />
     </TeamStack.Navigator>
   );
 }

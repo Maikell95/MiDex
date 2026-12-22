@@ -24,6 +24,7 @@ import { loadItemIndex, resolveItem, type ItemIndex } from '../api/itemIndex';
 import FormatBars from '../components/FormatBars';
 import ItemIcon from '../components/ItemIcon';
 import PokeImage from '../components/PokeImage';
+import SendToCalcSheet from '../components/SendToCalcSheet';
 import ScreenBackground from '../components/ScreenBackground';
 import TypeBadge from '../components/TypeBadge';
 import { calcStat, natureEs } from '../natures';
@@ -43,6 +44,8 @@ const STAT_SHORT = STAT_ABBR;
 export default function TeamBuilderScreen({ route, navigation }: Props) {
   const { teamId } = route.params;
   const [team, setTeam] = useState<SavedTeam | null>(null);
+  // Miembro que se va a mandar a la calculadora (abre la hoja para elegir atacante/defensor).
+  const [toCalc, setToCalc] = useState<TeamMember | null>(null);
   const [formats, setFormats] = useState<FormatInfo[]>([]);
   const [suggestions, setSuggestions] = useState<RankedMon[]>([]);
   const [building, setBuilding] = useState(false);
@@ -244,6 +247,14 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
           </Pressable>
         ) : null}
 
+        {/* Calculadora con lo que ya se haya cargado (se conserva al volver) */}
+        {team.members.length ? (
+          <Pressable style={styles.calcBtn} onPress={() => navigation.navigate('DamageCalc')}>
+            <Ionicons name="calculator" size={18} color={colors.accent} />
+            <Text style={styles.calcText}>Abrir calculadora de daño</Text>
+          </Pressable>
+        ) : null}
+
         {/* Miembros (lista con movs, mejores stats y naturaleza) */}
         <View style={styles.countRow}>
           <Text style={styles.count}>{team.members.length}/6</Text>
@@ -294,13 +305,18 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
                   {moves.length ? moves.map((mv) => mv!.name).join(' / ') : 'Sin movimientos — toca para editar'}
                 </Text>
               </View>
-              <Pressable
-                style={styles.mRemove}
-                hitSlop={8}
-                onPress={() => update({ ...team, members: team.members.filter((x) => x.id !== m.id) })}
-              >
-                <Ionicons name="close-circle" size={22} color={colors.accent} />
-              </Pressable>
+              <View style={styles.mActions}>
+                <Pressable style={styles.mRemove} hitSlop={8} onPress={() => setToCalc(m)}>
+                  <Ionicons name="calculator" size={21} color={colors.accent} />
+                </Pressable>
+                <Pressable
+                  style={styles.mRemove}
+                  hitSlop={8}
+                  onPress={() => update({ ...team, members: team.members.filter((x) => x.id !== m.id) })}
+                >
+                  <Ionicons name="close-circle" size={22} color={colors.accent} />
+                </Pressable>
+              </View>
             </Pressable>
           );
         })}
@@ -386,6 +402,13 @@ export default function TeamBuilderScreen({ route, navigation }: Props) {
           </>
         )}
       </ScrollView>
+
+      <SendToCalcSheet
+        member={toCalc}
+        teamLevel={team.level ?? 100}
+        onClose={() => setToCalc(null)}
+        onSent={() => navigation.navigate('DamageCalc')}
+      />
     </ScreenBackground>
   );
 }
@@ -458,6 +481,9 @@ const styles = StyleSheet.create({
   mNature: { color: colors.accent, fontWeight: '800', fontSize: 12 },
   mMoves: { color: colors.text, fontSize: 12, lineHeight: 16 },
   mRemove: { paddingLeft: 10 },
+  mActions: { alignItems: 'center', gap: 14 },
+  calcBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.accent, borderRadius: 12, paddingVertical: 11, marginTop: 8 },
+  calcText: { color: colors.accent, fontWeight: '800', fontSize: 14 },
   addRow: {
     flexDirection: 'row',
     alignItems: 'center',

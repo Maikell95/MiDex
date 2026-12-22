@@ -21,6 +21,7 @@ import TypeBadge from '../components/TypeBadge';
 import TypeCircle from '../components/TypeCircle';
 import { loadCompetitiveLocale, typeEs, type CompLocale } from '../localize';
 import type { TeamStackParamList } from '../navigation';
+import SendToCalcSheet from '../components/SendToCalcSheet';
 import { calcStat, natureEs, NATURES } from '../natures';
 import { defaultSet, getTeam, HAZARD_REMOVAL_IDS, HAZARD_SETTER_IDS, upsertTeam, type MemberSet, type MoveRef, type SavedTeam } from '../team';
 import { colors, typeColor } from '../theme';
@@ -37,7 +38,8 @@ const HP_TYPES = ['flying', 'poison', 'ground', 'rock', 'bug', 'ghost', 'steel',
 const arr = (x?: string | string[]) => (Array.isArray(x) ? x : x ? [x] : []);
 const clamp = (n: number, max: number) => Math.max(0, Math.min(max, isNaN(n) ? 0 : n));
 
-export default function TeamMemberEditScreen({ route }: Props) {
+export default function TeamMemberEditScreen({ route, navigation }: Props) {
+  const [toCalc, setToCalc] = useState(false);
   const { teamId, memberId } = route.params;
   const [team, setTeam] = useState<SavedTeam | null>(null);
   const [set, setSet] = useState<MemberSet>(defaultSet());
@@ -191,6 +193,10 @@ export default function TeamMemberEditScreen({ route }: Props) {
             </View>
             <Text style={styles.lvNote}>Nivel del equipo: {level}</Text>
           </View>
+          {/* Mandar este Pokémon, con el set tal como está, a la calculadora de daño */}
+          <Pressable style={styles.calcIcon} hitSlop={8} onPress={() => setToCalc(true)}>
+            <Ionicons name="calculator" size={24} color={colors.accent} />
+          </Pressable>
         </View>
 
         {recommended ? (
@@ -419,11 +425,18 @@ export default function TeamMemberEditScreen({ route }: Props) {
           </>
         )}
       </BottomSheet>
+      <SendToCalcSheet
+        member={toCalc && member ? { ...member, set } : null}
+        teamLevel={level}
+        onClose={() => setToCalc(false)}
+        onSent={() => navigation.navigate('DamageCalc')}
+      />
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  calcIcon: { padding: 6, alignSelf: 'flex-start' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   dim: { color: colors.textDim },
   head: { flexDirection: 'row', alignItems: 'center', gap: 10 },

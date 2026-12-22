@@ -23,6 +23,7 @@ import { loadCompetitiveLocale, type CompLocale } from '../localize';
 import { NATURES } from '../natures';
 import { colors } from '../theme';
 import { ALL_TYPES, defensiveMultipliers } from '../typeChart';
+import { emptySide, getCalcState, setCalcState, useCalcValue, type CalcSide, type SelMove } from '../calcStore';
 import type { DexEntry, LearnedMove, StatKey } from '../types';
 import { formatName, spriteCandidates, STAT_ABBR, toId } from '../utils';
 
@@ -44,8 +45,6 @@ const HEAL_BERRY_FRAC: Record<string, number> = {
 };
 const HEAL_BERRY_FLAT: Record<string, number> = { 'Oran Berry': 10, 'Berry Juice': 20 };
 
-// Movimiento seleccionado para el cálculo (varios a la vez, con opciones por mov).
-interface SelMove { name: string; hpType?: string; hits?: number }
 // Tipos elegibles para el Poder Oculto (todos menos Normal y Hada).
 const HP_TYPES = ['fighting', 'flying', 'poison', 'ground', 'rock', 'bug', 'ghost', 'steel', 'fire', 'water', 'grass', 'electric', 'psychic', 'ice', 'dragon', 'dark'];
 const isHP = (name: string) => /hidden\s*power/i.test(name);
@@ -66,35 +65,17 @@ const STATUSES: Array<{ k: string; es: string }> = [
   { k: 'frz', es: 'Congelado' },
 ];
 
-interface Side {
-  name: string;
-  entry?: DexEntry;
-  level: number;
-  nature: string;
-  evs: Partial<Record<StatKey, number>>;
-  item?: string;
-  ability?: string;
-  tera?: string; // tipo Tera activo (minúscula), undefined = sin teracristalizar
-  status?: string; // '' = sano; 'brn' | 'par' | 'psn' | 'tox' | 'slp' | 'frz'
-  boosts?: Partial<Record<StatKey, number>>; // niveles de característica -6..+6
-}
-const emptySide = (): Side => ({ name: '', level: 100, nature: 'Quirky', evs: {} });
+// Side / SelMove / estado: viven en calcStore para que la calculadora conserve lo cargado
+// al salir y volver (y para poder recibir Pokémon desde los equipos).
+type Side = CalcSide;
 
 export default function DamageCalcScreen() {
   const [species, setSpecies] = useState<Array<[string, DexEntry]>>([]);
-  const [attacker, setAttacker] = useState<Side>(emptySide());
-  const [defender, setDefender] = useState<Side>(emptySide());
-  const [moves, setMoves] = useState<SelMove[]>([]);
+  const [attacker, setAttacker] = useCalcValue('attacker');
+  const [defender, setDefender] = useCalcValue('defender');
+  const [moves, setMoves] = useCalcValue('moves');
   const [atkMoves, setAtkMoves] = useState<LearnedMove[]>([]);
-  const [field, setField] = useState<{
-    weather?: string;
-    terrain?: string;
-    sr?: boolean;
-    spikes?: number;
-    reflect?: boolean;
-    lightScreen?: boolean;
-    auroraVeil?: boolean;
-  }>({});
+  const [field, setField] = useCalcValue('field');
   const [picking, setPicking] = useState<'attacker' | 'defender' | 'move' | null>(null);
   const [pickingItem, setPickingItem] = useState<'attacker' | 'defender' | null>(null);
   const [query, setQuery] = useState('');
@@ -103,7 +84,7 @@ export default function DamageCalcScreen() {
   const [loc, setLoc] = useState<CompLocale | null>(null); // traducción de habilidades a ES
   const [copied, setCopied] = useState(false);
   const [detailKey, setDetailKey] = useState<string | null>(null); // mov cuyo cálculo se muestra
-  const [crit, setCrit] = useState(false); // los golpes del atacante son críticos
+  const [crit, setCrit] = useCalcValue('crit'); // los golpes del atacante son críticos
 
   useEffect(() => {
     loadSpeciesList().then(setSpecies);
@@ -133,7 +114,9 @@ export default function DamageCalcScreen() {
     getLearnedMoves(attacker.name, attacker.entry).then((ms) =>
       setAtkMoves(ms.filter((m) => m.move.category !== 'Status')),
     );
-    setMoves([]);
+    // Solo se vacían los movimientos si el atacante es OTRO: al volver a la calculadora o al
+    // recibir un Pokémon desde un equipo (que ya trae sus movimientos) se conservan.
+    if (getCalcState().movesFor !== attacker.name) setCalcState({ moves: [], movesFor: attacker.name });
   }, [attacker.entry?.name]);
 
   // Añade/quita un movimiento de la lista (máx. 4), con opciones por defecto.
@@ -160,6 +143,7 @@ export default function DamageCalcScreen() {
           level: s.level,
           nature: s.nature,
           evs: s.evs,
+          ivs: s.ivs,
           item: s.item || undefined,
           ability: s.ability || undefined,
           teraType: s.tera ? (cap(s.tera) as never) : undefined,
@@ -270,6 +254,19 @@ export default function DamageCalcScreen() {
   return (
     <ScreenBackground>
       <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
+        {/* Lo cargado se conserva al salir y volver; este botón lo vacía todo. */}
+        {attacker.entry || defender.entry ? (
+          <Pressable
+            style={styles.clearBtn}
+            hitSlop={6}
+            onPress={() =>
+              setCalcState({ attacker: emptySide(), defender: emptySide(), moves: [], movesFor: '', field: {}, crit: false })
+            }
+          >
+            <Ionicons name="trash-outline" size={14} color={colors.textDim} />
+            <Text style={styles.clearTxt}>Vaciar calculadora</Text>
+          </Pressable>
+        ) : null}
         <SideCard
           title="Atacante"
           side={attacker}
@@ -677,6 +674,8 @@ function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 }
 
 const styles = StyleSheet.create({
+  clearBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-end', marginBottom: 6, paddingHorizontal: 4 },
+  clearTxt: { color: colors.textDim, fontSize: 12, fontWeight: '700' },
   card: { backgroundColor: colors.card, borderRadius: 14, borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 12 },
   cardHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
   cardTitle: { color: colors.text, fontSize: 16, fontWeight: '900' },

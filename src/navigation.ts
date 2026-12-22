@@ -15,6 +15,7 @@ export type TeamStackParamList = {
   Battle: { teamId: string };
   Community: undefined; // explorar equipos subidos por la comunidad
   CommunityDetail: { team: import('./api/community').SharedTeam };
+  DamageCalc: undefined; // la misma calculadora, abierta desde un equipo (atrás vuelve al equipo)
 };
 
 // Stack de la pestaña Competitivo.
